@@ -1,0 +1,9 @@
+VTC_REG_PID_SET_CH1=\
+<pid_settings type="probehead">
+   <standard_pid proportional="0.861" integral="77.490" differential="12.915" />
+   <temperature selftune="298.000" min="248.000" max="348.000" />
+   <vta type="2" sensor="2" connected_sensors="1" />
+   <gasflow selftune="400.000" min="350.000" max="450.000" />
+   <pics checksum="" name=" PA BBO 300S1 BB-H-D-10 Z" />
+   <checksum value="8FB56DC4" />
+</pid_settings>

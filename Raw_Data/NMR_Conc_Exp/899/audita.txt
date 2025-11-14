@@ -1,0 +1,50 @@
+##TITLE= Audit trail, TopSpin 3.6.5
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= MRSL
+$$ D:\nmrdata\MRSL/20251031_remedial_HDO/899/audita.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2025-10-31 14:03:49.317 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 1 9>)
+(   2,<2025-10-31 14:03:54.925 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 2 9>)
+(   3,<2025-10-31 14:04:00.595 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 3 9>)
+(   4,<2025-10-31 14:04:06.250 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 4 9>)
+(   5,<2025-10-31 14:04:11.978 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 5 9>)
+(   6,<2025-10-31 14:04:17.679 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 6 9>)
+(   7,<2025-10-31 14:04:23.391 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 7 9>)
+(   8,<2025-10-31 14:04:29.046 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 8 9>)
+(   9,<2025-10-31 14:04:34.733 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 9 9>)
+(  10,<2025-10-31 14:04:40.427 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 10 9>)
+(  11,<2025-10-31 14:04:46.129 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 11 9>)
+(  12,<2025-10-31 14:04:51.799 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 12 9>)
+(  13,<2025-10-31 14:04:57.454 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 13 9>)
+(  14,<2025-10-31 14:05:03.172 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 14 9>)
+(  15,<2025-10-31 14:05:08.905 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 15 9>)
+(  16,<2025-10-31 14:05:14.575 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 16 9>)
+(  17,<2025-10-31 14:05:20.293 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 17 9>)
+(  18,<2025-10-31 14:05:25.973 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 18 9>)
+(  19,<2025-10-31 14:05:31.703 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 19 9>)
+(  20,<2025-10-31 14:05:37.342 -0500>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 20 9>)
+##END=
+
+$$ hash MD5
+$$ DA 7C 4E 11 D0 E0 0D 19 F7 B5 78 40 34 4E 2A A6

@@ -1,0 +1,64 @@
+# Fri Oct 31 12:51:32 2025
+#$$PROBEIDENTIFIER=Z873301_0011
+#$$PROBENAME=PA BBO 300S1 BB-H-D-10 Z
+#$$SHIMID=313232
+#
+# Active Shim Gradients
+#
+Z           		843             
+Z2          		-1904           
+Z3          		2509            
+Z4          		-2176           
+Z5          		1815            
+Z6          		-24001          
+X           		-2641           
+XZ          		3393            
+XZ2         		3648            
+XZ3         		1678            
+Y           		-2527           
+YZ          		2836            
+YZ2         		3109            
+YZ3         		-2633           
+XY          		17701           
+XYZ         		3697            
+(X2-Y2)     		9296            
+(X2-Y2)Z    		3095            
+X3          		1121            
+Y3          		-5175           
+#
+# Lock Parameter
+#
+FIELD		7116.105
+LOCKPHASE		350.000 
+LOCKPOWER		-8.000  
+LOCKGAIN		125.589 
+LOCKDC		-75.000 
+LOCKSHIFT		4.700   
+LOOPGAIN		-5.000  
+LOOPTIME		0.350   
+LOOPFILTER		100.000 
+#
+IEEE64_VERSION_CODE 1
+#
+# Shim currents 
+#
+SHIM_SETTING [1 ]  408.86900000    
+SHIM_SETTING [2 ]  -942.67900000   
+SHIM_SETTING [3 ]  1319.67600000   
+SHIM_SETTING [4 ]  -1144.79400000  
+SHIM_SETTING [5 ]  954.47200000    
+SHIM_SETTING [6 ]  -1389.20600000  
+SHIM_SETTING [7 ]  1784.76200000   
+SHIM_SETTING [8 ]  1918.81300000   
+SHIM_SETTING [9 ]  4889.46900000   
+SHIM_SETTING [10]  9310.92200000   
+SHIM_SETTING [11]  -1329.00600000  
+SHIM_SETTING [12]  1491.76400000   
+SHIM_SETTING [13]  1635.48900000   
+SHIM_SETTING [14]  -1385.06300000  
+SHIM_SETTING [15]  -12624.38700000 
+SHIM_SETTING [16]  1627.74600000   
+SHIM_SETTING [17]  882.56000000    
+SHIM_SETTING [18]  1944.46600000   
+SHIM_SETTING [19]  589.65200000    
+SHIM_SETTING [20]  -2721.95700000  

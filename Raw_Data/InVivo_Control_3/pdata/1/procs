@@ -1,0 +1,11 @@
+##TITLE=Parameter List, ParaVision 6.0.1
+##JCAMPDX=4.24
+##DATATYPE=Parameter Values
+##ORIGIN=Bruker BioSpin MRI GmbH
+##OWNER=mrsl
+$$ 2025-05-23 18:30:00.829 -0500  mrsl@CZC4170WSK
+$$ /opt/PV6.0.1/data/mrsl/20250523_161926_mice_2h_rtb_1_22/11/pdata/1/procs
+$$ process /opt/PV6.0.1/prog/bin/parxserver
+##$OFFSET=12.3595809731568
+##$SF=46.1003205849509
+##END=

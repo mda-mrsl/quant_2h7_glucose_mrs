@@ -1,0 +1,112 @@
+##TITLE=Parameter List, ParaVision 6.0.1
+##JCAMPDX=4.24
+##DATATYPE=Parameter Values
+##ORIGIN=Bruker BioSpin MRI GmbH
+##OWNER=mrsl
+$$ 2025-05-15 09:55:52.812 -0500  mrsl@CZC4170WSK
+$$ /opt/PV6.0.1/data/mrsl/20250515_091302_Development_rtb_1_107/7/visu_pars
+$$ process /opt/PV6.0.1/prog/mod/acq_out
+##$VisuVersion=3
+##$VisuUid=( 65 )
+<2.16.756.5.5.100.8323328.30203.1747320952.1>
+##$VisuCreator=( 65 )
+<ParaVision>
+##$VisuCreatorVersion=( 65 )
+<6.0.1>
+##$VisuCreationDate=<2025-05-15T09:55:52,479-0500>
+##$VisuInstanceModality=( 65 )
+<MR>
+##$VisuCoreFrameCount=1
+##$VisuCoreDim=1
+##$VisuCoreSize=( 1 )
+128
+##$VisuCoreDimDesc=( 1 )
+spectroscopic
+##$VisuCoreExtent=( 1 )
+14.0055195646144
+##$VisuCoreUnits=( 1, 65 )
+<[ppm]>
+##$VisuCoreDataMin=( 1 )
+137.179604113092
+##$VisuCoreDataMax=( 1 )
+32766.5
+##$VisuCoreDataOffs=( 1 )
+0
+##$VisuCoreDataSlope=( 1 )
+29.8033886756654
+##$VisuCoreFrameType=( 1 )
+MAGNITUDE_IMAGE
+##$VisuCoreWordType=_16BIT_SGN_INT
+##$VisuCoreByteOrder=littleEndian
+##$VisuSubjectName=( 65 )
+<Phantom>
+##$VisuSubjectId=( 65 )
+<Development_rtb>
+##$VisuSubjectUid=( 65 )
+<2.16.756.5.5.100.8323328.11270.1703257615.3>
+##$VisuSubjectInstanceCreationDate=(1703257615, 30, -360)
+##$VisuSubjectBirthDate=( 9 )
+<20250515>
+##$VisuSubjectSex=UNDEFINED
+##$VisuSubjectType=Other
+##$VisuStudyUid=( 65 )
+<2.16.756.5.5.100.8323328.23655.1747318382.3>
+##$VisuStudyDate=<2025-05-15T09:13:02,350-0500>
+##$VisuStudyId=( 65 )
+<d7g_spectrum>
+##$VisuStudyNumber=107
+##$VisuSubjectWeight=0.001
+##$VisuStudyReferringPhysician=( 65 )
+<mrsl>
+##$VisuStudyDescription=( 2048 )
+<\
+>
+##$VisuExperimentNumber=7
+##$VisuProcessingNumber=1
+##$VisuSeriesDate=<2025-05-15T09:55:52,479-0500>
+##$VisuSubjectPosition=Head_Supine
+##$VisuSeriesTypeId=( 65 )
+<ACQ_BRUKER_PVM>
+##$VisuSeriesComment=( 65 )
+<MRS Experiment 2H>
+##$VisuManufacturer=( 65 )
+<Bruker BioSpin MRI GmbH>
+##$VisuAcqSoftwareVersion=( 65 )
+<6.0.1>
+##$VisuInstitution=( 65 )
+<MD Anderson>
+##$VisuStation=( 65 )
+<spect>
+##$VisuSystemOrderNumber=( 65 )
+<10102460>
+##$VisuAcqDate=<2025-05-15T09:50:17,973-0500>
+##$VisuAcqEchoTrainLength=1
+##$VisuAcqSequenceName=( 40 )
+<Bruker:SINGLEPULSE>
+##$VisuAcqNumberOfAverages=1600
+##$VisuAcqImagingFrequency=46.1004787466853
+##$VisuAcqImagedNucleus=( 8 )
+<2H>
+##$VisuAcqRepetitionTime=( 1 )
+205.4794
+##$VisuAcqFlipAngle=51
+##$VisuAcqEchoTime=( 1 )
+0
+##$VisuAcquisitionProtocol=( 65 )
+<SINGLEPULSE>
+##$VisuAcqScanTime=328767.04
+##$VisuAcqEchoSequenceType=Both
+##$VisuAcqSpinsVelocityEncoded=No
+##$VisuAcqHasTimeOfFlightContrast=No
+##$VisuAcqIsEpiSequence=No
+##$VisuAcqSpectralSuppression=NoSuppression
+##$VisuAcqKSpaceTraversal=RectilinearTraversal
+##$VisuAcqKSpaceTrajectoryCnt=1
+##$VisuAcqFlowCompensation=FlowNone
+##$VisuAcqSpoiling=GradientSpoiled
+##$VisuAcqMagnetizationTransfer=No
+##$VisuAcqBloodSignalNulling=No
+##$VisuCardiacSynchUsed=No
+##$VisuRespSynchUsed=No
+##END=
+$$ File finished by PARX at 2025-05-15 09:55:52.813 -0500

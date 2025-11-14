@@ -1,0 +1,85 @@
+close all;
+clear;
+
+addpath('../BrukerIO');
+addpath('./constr_spec_model_e');
+
+%{
+    Figure 8 -- Nov. 12 2025
+
+The point: the kinetic model gives us quantitative metrics of tumor glycolysis. 
+%}
+
+na_conc = 10.12; % mM
+n_time_avgs = 300; % About a minute of averaging
+t1_hdo = 250;  % ms
+t1_d7g = 35;   % ms
+t_inj = [3,3.5];  % Start and end of glucose infusion in minutes
+line_broad = 15; % Amount of line broadening to apply in Hz
+verbose = 0;
+n_fits = 10;
+
+figure('Name','Constrained recon summary', 'Position',[1038, 312, 748, 603]);
+fig3 = tiledlayout(3,2, 'TileSpacing','tight', 'Padding','none');
+fontsize = 15;
+
+data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
+             'InVivo_Control_2', 'InVivo_DAOY_2',...
+             'InVivo_Control_3', 'InVivo_DAOY_3'}; 
+
+popts = zeros( length(data_dirs),5 );
+for i = 1:length(data_dirs)
+    data_dir = fullfile('..\Raw_Data\', data_dirs{i});
+    method = readBrukerHeader( fullfile(data_dir,'method') );
+   
+    % Kinetic constrained spectral fitting
+    t_inj = 0.5;
+    [specs,fit_specs, conc_curves,taxis,ppm_ax, popt,popt_key] = ...
+        constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, 0.5, n_fits);
+    popts( i,: ) = popt(end-4:end);
+
+    nexttile(fig3);
+    plot(taxis, conc_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','[Glc.]');
+    hold on;
+    plot(taxis, conc_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','[HDO]');
+    hold off; 
+    grid on;
+    xlim([-3,60]);
+    ylim([0,45]);
+    drawnow;
+end
+nexttile(1);
+title('Healthy Models', 'FontSize',fontsize);
+% ylabel('Conc. (mM)', 'FontSize',fontsize);
+nexttile(2);
+title('DAOY Models', 'FontSize',fontsize);
+nexttile(3);
+% ylabel('Conc. (mM)', 'FontSize',fontsize);
+ylabel('Concentration (mM)', 'FontSize',fontsize);
+nexttile(5);
+% ylabel('Conc. (mM)', 'FontSize',fontsize);
+xlabel('Time (min)', 'FontSize',fontsize);
+nexttile(6);
+xlabel('Time (min)', 'FontSize',fontsize);
+legend('FontSize',fontsize/1.5);
+
+
+%%
+fig = figure('Name','Kinetic POPT Summary', 'Position',[10, 303, 1133, 420]);
+fontsize = 15;
+tiledlayout(1,5, 'TileSpacing','tight','Padding','tight'); 
+
+for parm_to_plot = 1:5
+    nexttile;
+    for i = 1:length(data_dirs)
+        hold on;
+        plot(rem(i+1,2)+1, popts(i,parm_to_plot), 'k^', 'MarkerSize',10);
+        xlim([0,3]);
+        title(popt_key(parm_to_plot+5), 'FontSize',fontsize);
+    end
+end
+
+
+%%
+save('kinetic_parms.mat',...
+    'data_dirs', 'popts', 'popt_key');

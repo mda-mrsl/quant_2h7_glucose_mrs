@@ -1,0 +1,29 @@
+##TITLE= Audit trail, TopSpin 3.6.5
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= MRSL
+$$ D:\nmrdata\MRSL/20251031_remedial_HDO/8/pdata/1/auditp.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2025-10-31 13:54:26.809 -0500>,<MRSL>,<CZC3068XRR>,<go4>,<TopSpin 3.6.5>,
+      <created by zg on data set with UUID 'ebac8faa-b689-11f0-b511-5c60ba3c266b'
+       started at 2025-10-31 13:46:32.968 -0500,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2025-10-31 13:54:26.809 -0500
+
+       configuration hash MD5:
+       92 E5 C8 E6 B2 D3 76 85 6E DF 30 3E 76 0E 1A 4B
+       data hash MD5: 1K
+       A9 CE 12 91 7C F6 02 E8 6D 6F F3 FC 3F 12 39 9B>)
+(   2,<2025-10-31 13:54:39.135 -0500>,<MRSL>,<CZC3068XRR>,<proc1d>,<TopSpin 3.6.5>,
+      <Start of raw data processing
+       efp LB = 0.3 FT_mod = 6 PKNL = 1 PHC0 = 0 PHC1 = 0 SI = 32K 
+       data hash MD5: 32K
+       41 8C 50 86 31 61 1F 6F E9 E2 53 F7 62 2C CF B3>)
+(   3,<2025-10-31 13:54:40.697 -0500>,<MRSL>,<CZC3068XRR>,<proc1d>,<TopSpin 3.6.5>,
+      <apk 
+       data hash MD5: 32K
+       F6 EA 42 A1 76 17 0F 0E 58 16 C7 95 08 34 50 EC>)
+##END=
+
+$$ hash MD5
+$$ D2 DE CD A2 E3 C8 4B E0 EA 50 2B 41 87 79 7D 5C

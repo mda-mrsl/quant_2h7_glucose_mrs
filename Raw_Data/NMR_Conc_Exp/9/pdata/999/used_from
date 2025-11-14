@@ -1,0 +1,15 @@
+##TITLE= Parameter file, TopSpin 3.6.5
+##JCAMPDX= 5.0
+##DATATYPE= Parameter Values
+##NPOINTS= 1	$$ modification sequence number
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= MRSL
+$$ 2025-10-31 14:03:44.333 -0500  MRSL@CZC3068XRR
+$$ D:\nmrdata\MRSL/20251031_remedial_HDO/9/pdata/999/used_from
+$$ process C:\Bruker\TopSpin3.6.5\prog\au\bin\poptau.exe
+##$CUREXP= <poptau>
+##$DATPATH= <D:\nmrdata\MRSL>
+##$EXPNO= 9
+##$NAME= <20251031_remedial_HDO>
+##$PROCNO= 1
+##END=

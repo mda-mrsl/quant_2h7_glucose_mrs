@@ -1,0 +1,112 @@
+close all;
+clear;
+
+addpath('../BrukerIO');
+addpath('./constr_spec_model_e');
+
+%{
+    Figure 7 -- Nov. 11 2025
+
+The point: Integrating the full kinetic model as prior, we can completely
+eliminate the artifacts. 
+%}
+
+na_conc = 10.12; % mM
+n_time_avgs = 300; % About a minute of averaging
+t1_hdo = 250;  % ms
+t1_d7g = 35;   % ms
+line_broad = 15; % Amount of line broadening to apply in Hz
+verbose = 0;
+n_fits = 5;
+times_to_plot = [1,4,30,56];
+
+
+figure('Name','Paper Figure 7', 'Position',[42, 136, 1578, 726]);
+parent = tiledlayout(2,3, 'TileSpacing','compact', 'Padding','tight', 'TileIndexing','rowmajor');
+fontsize = 23;
+
+% Healthy animal summary
+nexttile(parent,1);
+data_dir = fullfile('..\Raw_Data\InVivo_Control_3');
+t_inj = 0.5;
+[specs,fit_specs, conc_curves,taxis,ppm_ax, popt,popt_key] = ...
+        constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, t_inj, n_fits);
+plot(taxis, conc_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','[Glc.]');
+hold on;
+plot(taxis, conc_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','[HDO]');
+hold off;
+grid on;
+xlim([-3,60]);
+ylim([0,45]);
+xlabel('Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
+ylabel('Conc. (mM)', 'FontSize',fontsize, 'FontWeight','bold');
+
+bottom_left = tiledlayout(parent, 1,4, 'TileSpacing','tight', 'Padding','none');
+for i=1:length(times_to_plot)
+    nexttile(bottom_left);
+    t = times_to_plot(i);
+    plot(ppm_ax,specs(t,:), 'k-', 'LineWidth',2);
+    hold on;
+    plot(ppm_ax,fit_specs(t,:), 'r-', 'LineWidth',1);
+    hold off;
+    ylim([0,1]);
+    xlim([-2,10]);
+    ax = gca;
+    ax.XDir = 'reverse';
+    ax.XTick = [];
+    ax.YTick = [];
+    ax.XTick = -1:2:9;
+    time_annot = sprintf('%.1f min', taxis(t));
+    text(-1.7,0.9, time_annot,...
+        'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+end
+xlabel(bottom_left, '\delta (^2H PPM)', 'FontSize',fontsize, 'FontWeight','bold');
+drawnow;
+bottom_left.Layout.Tile = 2;
+bottom_left.Layout.TileSpan = [1,2];
+
+
+% DAOY animal summary
+nexttile(parent,4);
+% data_dir = fullfile('..\Raw_Data\InVivo_DAOY_3');
+data_dir = fullfile('..\Raw_Data\InVivo_DAOY_2');
+method = readBrukerHeader( fullfile(data_dir,'method') );
+t_inj = 0.5;
+[specs,fit_specs, conc_curves,taxis,ppm_ax, popt,popt_key] = ...
+        constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, t_inj, n_fits);
+plot(taxis, conc_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','[Glc.]');
+hold on;
+plot(taxis, conc_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','[HDO]');
+hold off;
+grid on;
+xlim([-3,60]);
+ylim([0,45]);
+xlabel('Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
+ylabel('Conc. (mM)', 'FontSize',fontsize, 'FontWeight','bold');
+legend('FontSize',fontsize/1.25);
+
+bottom_right = tiledlayout(parent, 1,4, 'TileSpacing','tight', 'Padding','none');
+for i=1:length(times_to_plot)
+    nexttile(bottom_right);
+    t = times_to_plot(i);
+    plot(ppm_ax,specs(t,:), 'k-', 'LineWidth',2);
+    hold on;
+    plot(ppm_ax,fit_specs(t,:), 'r-', 'LineWidth',1);
+    hold off;
+    ylim([0,1]);
+    xlim([-2,10]);
+    ax = gca;
+    ax.XDir = 'reverse';
+    ax.XTick = [];
+    ax.YTick = [];
+    ax.XTick = -1:2:9;
+    time_annot = sprintf('%.1f min', taxis(t));
+    text(-1.7,0.9, time_annot,...
+        'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+end
+xlabel(bottom_right, '\delta (^2H PPM)', 'FontSize',fontsize, 'FontWeight','bold');
+drawnow;
+bottom_right.Layout.Tile = 5;
+bottom_right.Layout.TileSpan = [1,2];
+
+annotation('line', [0.035,0.985],[0.5,0.5], 'Color','k', 'LineWidth',1.5);

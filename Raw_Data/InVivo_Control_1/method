@@ -1,0 +1,132 @@
+##TITLE=Parameter List, ParaVision 6.0.1
+##JCAMPDX=4.24
+##DATATYPE=Parameter Values
+##ORIGIN=Bruker BioSpin MRI GmbH
+##OWNER=mrsl
+$$ 2025-05-12 12:53:23.636 -0500  mrsl@CZC4170WSK
+$$ /opt/PV6.0.1/data/mrsl/20250512_102009_mice_2h_rtb_1_19/10/method
+$$ process /opt/PV6.0.1/prog/mod/acq_out
+##$Method=<Bruker:SINGLEPULSE>
+##$PVM_RepetitionTime=205.633
+##$PVM_NAverages=1
+##$PVM_NRepetitions=18000
+##$PVM_DummyScans=0
+$$ @vis= Method PVM_RepetitionTime PVM_NAverages PVM_NRepetitions
+##$PVM_DummyScansDur=0
+##$PVM_ScanTimeStr=( 16 )
+<1h1m41s394ms>
+$$ @vis= PVM_DummyScans PVM_DummyScansDur DummyScans_Parameters
+##$PVM_ScanTime=3701394
+##$PVM_DeriveGains=Yes
+##$ExcPulse1Enum=<bp>
+##$ExcPulse1=(0.128, 10000, 51, No, 3, 1280, 1, 1, 0, 50, 5.87972005208333, 
+<bp.exc>)
+##$ExcPulse1Ampl=(5.87972005208333, 17.1460200222724, -7.69356648741149)
+##$PVM_GradCalConst=4388.429528
+$$ @vis= PVM_ScanTimeStr PVM_DeriveGains ExcPulse1Enum ExcPulse1 RF_Pulses
+##$PVM_Nucleus1Enum=<2H>
+##$PVM_Nucleus1=( 8 )
+<2H>
+##$PVM_RefPowMod1=UserAdj
+##$PVM_RefPowCh1=0.3
+$$ @vis= PVM_GradCalConst PVM_Nucleus1Enum PVM_Nucleus1 PVM_RefPowMod1
+##$PVM_RefPowStat1=( 1024 )
+<manually adjusted>
+##$PVM_Nucleus2Enum=<1H>
+##$PVM_Nucleus3Enum=<1H>
+##$PVM_Nucleus4Enum=<1H>
+##$PVM_Nucleus5Enum=<1H>
+##$PVM_Nucleus6Enum=<1H>
+##$PVM_Nucleus7Enum=<1H>
+##$PVM_Nucleus8Enum=<1H>
+##$PVM_FrqRef=( 8 )
+46.1003229710227 0 0 0 0 0 0 0
+##$PVM_FrqWorkOffset=( 8 )
+245.8 0 0 0 0 0 0 0
+##$PVM_FrqWork=( 8 )
+46.1005687710227 0 0 0 0 0 0 0
+$$ @vis= PVM_RefPowCh1 PVM_RefPowStat1 PVM_FrqRef PVM_FrqWorkOffset
+##$PVM_FrqRefPpm=( 8 )
+0 0 0 0 0 0 0 0
+##$PVM_FrqWorkOffsetPpm=( 8 )
+5.33184984744039 0 0 0 0 0 0 0
+##$PVM_FrqWorkPpm=( 8 )
+5.33184984744039 0 0 0 0 0 0 0
+##$PVM_NucleiPpmWork=( 20 )
+(<1H>, 4.7) (<2H>, 5.33184984744039) (<none>, 0) (<none>, 0) (<none>, 0) 
+(<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) 
+(<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) 
+(<none>, 0) (<none>, 0) (<none>, 0)
+$$ @vis= PVM_FrqWork PVM_FrqRefPpm PVM_FrqWorkOffsetPpm PVM_FrqWorkPpm
+##$PVM_SpecDimEnum=<1D>
+##$PVM_SpecAcquisitionTime=198.4
+##$PVM_SpecOffsetHz=0
+$$ @vis= PVM_NucleiPpmWork Nuclei PVM_SpecDimEnum PVM_SpecAcquisitionTime
+##$PVM_SpecOffsetppm=0
+##$PVM_SpecMatrix=( 1 )
+128
+##$PVM_SpecSWH=( 1 )
+645.161290322581
+##$PVM_SpecSW=( 1 )
+13.9945420493357
+$$ @vis= PVM_SpecOffsetHz PVM_SpecOffsetppm PVM_SpecMatrix PVM_SpecSWH
+##$PVM_SpecDwellTime=( 1 )
+775
+##$PVM_SpecNomRes=( 1 )
+2.52016129032258
+##$PVM_DigAutSet=Yes
+##$PVM_DigQuad=Yes
+$$ @vis= PVM_SpecSW PVM_SpecDwellTime PVM_SpecNomRes PVM_DigAutSet
+##$PVM_DigFilter=<Digital_Medium>
+##$PVM_DigRes=23
+##$PVM_DigDw=1.55
+##$PVM_DigSw=645.161290322581
+##$PVM_DigNp=128
+##$PVM_DigShift=36
+$$ @vis= PVM_DigQuad PVM_DigFilter PVM_DigRes PVM_DigDw PVM_DigSw PVM_DigNp
+##$PVM_DigShiftDbl=36
+##$PVM_DigGroupDel=55.8
+##$PVM_DigDur=198.4
+##$PVM_DigEndDelMin=0
+$$ @vis= PVM_DigShift PVM_DigShiftDbl PVM_DigGroupDel PVM_DigDur
+##$PVM_DigEndDelOpt=0.0324032403240214
+##$PVM_EncSpectroscopy=Yes
+$$ @vis= PVM_DigEndDelMin PVM_DigEndDelOpt DigitizerPars Spectroscopy
+##$PVM_EncUseMultiRec=No
+##$PVM_EncActReceivers=( 1 )
+On
+##$PVM_EncNReceivers=1
+##$PVM_EncAvailReceivers=8
+$$ @vis= PVM_EncSpectroscopy PVM_EncUseMultiRec PVM_EncNReceivers
+##$PVM_EncChanScaling=( 1 )
+1
+##$DeadTime=0.05
+$$ @vis= PVM_EncAvailReceivers PVM_EncChanScaling Encoding_Output Encoding
+##$PVM_FreqDriftYN=No
+##$PVM_ArrayPhase=( 1 )
+0
+##$PVM_MapShimReady=No
+##$PVM_MapShimLocShim=No
+##$PVM_MapShimStatus=( 128 )
+<Mapshim disabled for nucleus 2H>
+$$ @vis= DeadTime Sequence_Details PVM_ArrayPhase PVM_MapShimReady
+##$PVM_MapShimCalcStat=( 256 )
+<Not Calculated.>
+##$PVM_MapShimNSets=1
+##$PVM_MapShimSets=( 1 )
+(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+##$PVM_MapShimNVolumes=1
+$$ @vis= PVM_MapShimStatus PVM_MapShimNSets PVM_MapShimSets
+##$PVM_MapShimVolShape=Ellipsoid
+##$PVM_ReqShimEnum=Current_Shim
+##$PVM_MapShimUseShims=AllShims
+##$PVM_MapShimVolDerive=No
+##$PVM_MapShimVolMargin=( 3 )
+0 0 0
+##$PVM_GeoObj=( 1, 65 )
+<>
+$$ @vis= PVM_MapShimNVolumes PVM_ReqShimEnum MapShim MethodClass PVM_GeoObj
+$$ @vis= StandardMethodGroup
+##END=
+$$ File finished by PARX at 2025-05-12 12:53:23.636 -0500
