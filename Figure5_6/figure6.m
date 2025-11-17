@@ -8,7 +8,7 @@ The point: Using an information theoretic approach, the simplest model
 examined (modifed Tofts, model E) is the most parsimonious.
 %}
 
-load('./Sim_Data_Output/simulation_data.mat');
+load('./Sim_Data_Output_3/simulation_data.mat');
 n = 60;
 n_spec_parms = 5; % We only want to compare the kinetic model parameters
 [n_mod, n_data_set] = size(rsses);
@@ -33,6 +33,10 @@ for i=1:2
     hold on;
 
     for j = 1:n_mod
+        % plot(j, del_aics(i,1,j), 'k^', 'MarkerSize',8, 'LineWidth',1.1);
+        % plot(j, del_aics(i,2,j), 'k^', 'MarkerSize',8, 'LineWidth',1.1);
+        % plot(j, del_aics(i,3,j), 'k^', 'MarkerSize',8, 'LineWidth',1.1);
+
         plot(j, del_aics(i,1,j), 'k+', 'MarkerSize',8, 'LineWidth',1.1);
         plot(j, del_aics(i,2,j), 'ko', 'MarkerSize',8, 'LineWidth',1.1);
         plot(j, del_aics(i,3,j), 'kx', 'MarkerSize',8, 'LineWidth',1.1);

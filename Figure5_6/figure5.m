@@ -23,7 +23,7 @@ line_broad = 15;
 data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
              'InVivo_Control_2', 'InVivo_DAOY_2',...
              'InVivo_Control_3', 'InVivo_DAOY_3'};
-load('./Sim_Data_Output/simulation_data.mat');
+load('./Sim_Data_Output_3/simulation_data.mat');
 % model_funcs = {@model_a, @model_b, @model_c, @model_d, @model_e};
 model_funcs = {@spec_mod_a_obj,@spec_mod_b_obj,@spec_mod_c_obj,@spec_mod_d_obj,@spec_mod_e_obj};
 popt_keys = strings(16, length(model_funcs), length(data_dirs));
@@ -107,16 +107,17 @@ for j = 1:length(model_funcs)
     % save_file = sprintf('./%s/%s.fig', folder_name, figure_title);
     % savefig(full_fig, save_file);
 end
+save('fig5_data.mat', 'cvses','popt_keys');
 
 
 %% Summarize results in Figure 5 for one dataset and 3 models
 models = [1,4,5];
-data_set = 2;
+data_set = 1;
+load('fig5_data.mat');
 
-figure('Name','Paper Figure 5', 'Position',[388, 267, 1253, 456]);
-tiledlayout(1,length(models), 'TileSpacing','compact', 'Padding','tight');
+fig5 = figure('Name','Paper Figure 5', 'Position',[388, 267, 1253, 456]);
+tiledlayout(1,length(models), 'TileSpacing','compact', 'Padding','loose');
 fontsize = 25;
-
 for i=1:length(models)
     n_spec_parms = 7;
     k = sum( strlength(popts_key( models(i) ,1,:))>0 );
@@ -138,6 +139,13 @@ nexttile(2);
 title('Model D', 'FontSize',fontsize);
 nexttile(3);
 title('Model E', 'FontSize',fontsize);
+ax = axes(fig5, 'visible','off');
+ax.Title.Visible = 'off';
+ax.XLabel.Visible = 'off';
+ax.YLabel.Visible = 'off';
+cb = colorbar(ax, 'Position',[0.91,0.125,.02,.75]);
+clim(color_lim);
+cb.FontSize = fontsize / 1.25;
 
 
 
