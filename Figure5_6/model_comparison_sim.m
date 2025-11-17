@@ -43,6 +43,8 @@ while exist(folder_name, 'dir')
 end
 mkdir(folder_name);
 
+tic;
+fprintf('Beginning simulations with %d fit repeats...\n', n_fits);
 popts = zeros(length(reconstructions),length(data_dirs),16);
 popts_key = strings( size(popts) );
 rsses = zeros( length(reconstructions),length(data_dirs) );
@@ -55,7 +57,7 @@ for j = 1:length(reconstructions)
     recon_fig = tiledlayout(3,2, 'TileSpacing','tight', 'Padding','none');
     fontsize = 15;
     for i = 1:length(data_dirs)
-        data_dir = fullfile('..\Raw_Data\', data_dirs{i});
+        data_dir = fullfile('../Raw_Data/', data_dirs{i});
        
         % Find the noise level of the data set
         [specs, ~,~] = ...
@@ -95,6 +97,7 @@ for j = 1:length(reconstructions)
         plot_spectra(fig, specs, ppm_ax, fit_specs);
         save_file = sprintf('./%s/%s.fig', folder_name, data_dirs{i});
         savefig(fig, save_file);
+	fprintf('\t\tFinished dataset %d / %d\n', i, length(data_dirs));
     end
     nexttile(recon_fig,1);
     title('Healthy Models', 'FontSize',fontsize);
@@ -109,6 +112,11 @@ for j = 1:length(reconstructions)
     legend('FontSize',fontsize/1.5);
     save_file = sprintf('./%s/%s.fig', folder_name, figure_title);
     savefig(full_fig, save_file);
+    fprintf('\tFinished model %d / %d\n', j, length(reconstructions));
 end
+
 save_file = sprintf('./%s/simulation_data.mat', folder_name);
 save(save_file, 'popts', 'popts_key', 'rsses');
+
+elapsed_time = toc;
+fprintf('Finished! Total runtime: %.2f hrs or %.2f min\n', elapsed_time/60/60, elapsed_time/60);

@@ -15,8 +15,8 @@ function [time_curves] = model_d(vec, taxis, t_inj)
     tmax_1 = vec(3);
     Vmax_3 = vec(4);
     vb     = vec(5);
-    kt_1   = vec(6);
-    km_3   = vec(7);
+    % kt_1   = vec(6);
+    % km_3   = vec(7);
 
     ve = 1-vb;
     if nargin < 3
@@ -26,8 +26,8 @@ function [time_curves] = model_d(vec, taxis, t_inj)
     end
 
     % Establish known affinities ** our rate constants are going to be wrong until we get our signal in absolute units
-    % kt_1 = 5.5; % <-- called 4-7mM in [1] (Step 4) 
-    % km_3 = 4;   % <-- [1] just says this should be lower than kt_1 ?!?!
+    kt_1 = 5.5; % <-- called 4-7mM in [1] (Step 4) 
+    km_3 = 4;   % <-- [1] just says this should be lower than kt_1 ?!?!
 
     % Find first time point after injection
     [~,start] = min( abs(taxis) );

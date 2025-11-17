@@ -132,11 +132,16 @@ Output:
     phi_lb    = [  0, .75,4.5,  .5,-.5 ];
     phi_ub    = [100, 2.9,4.9, 3.0,.5  ];
     
-    theta = {'Ampl.';'Mu';'kve';'kglyc';'vb';'kt';'km'};
-    theta_guess = [ 3, 0.01,0.001,0.01,0.01, 5.5,   4 ];
-    theta_lb    = [ 1, 0,  0,     0,    0,    0,    0];
-    theta_ub    =[Inf, Inf, Inf, Inf,  0.1,  Inf,  Inf]; 
-    
+    % theta = {'Ampl.';'Mu';'kve';'kglyc';'vb';'kt';'km'};
+    % theta_guess = [ 3, 0.01,0.001,0.01,0.01, 5.5,   4 ];
+    % theta_lb    = [ 1, 0,  0,     0,    0,    0,    0];
+    % theta_ub    =[Inf, Inf, Inf, Inf,  0.1,  Inf,  Inf]; 
+     
+    theta = {'Ampl.';'Mu';'kve';'kglyc';'vb'};
+    theta_guess = [ 3, 0.01,0.001,0.01,0.01];
+    theta_lb    = [ 1, 0,  0,     0,    0  ];
+    theta_ub    =[Inf, Inf, Inf, Inf,  0.1 ]; 
+
     jbopts = optimset('display', 'off');
     guess = [phi_guess, theta_guess];
     lb    = [phi_lb, theta_lb];
