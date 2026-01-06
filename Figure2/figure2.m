@@ -59,19 +59,17 @@ for i=1:n_conc
 end
 specs = specs / max(specs, [], 'all');
 nmr_specs = nmr_specs / max(nmr_specs, [], 'all');
-% nmr_specs = nmr_specs / sum(specs, 'all');
-
 
 
 %% Spectral fitting
 n_fits = 10;
 jbopts = optimset('display','off');
-guess = [ 1.5,4.7,   1, 0 ];
-lb    = [ .1,4.5,  .1,-.5];
-ub    = [ 5 , 4.9, 5, .5];
-guess = [guess(:)', .5*ones(1,n_conc*2)];
+guess = [ 1.5,4.7, .5, 0 ];
+lb    = [ .1,4.5,  0, -.5];
+ub    = [ 5 , 4.9, 1,  .5];
+guess = [guess(:)', 50*ones(1,n_conc*2)];
 lb    = [lb(:)',      zeros(1,n_conc*2)];
-ub    = [ub(:)',    75*ones(1,n_conc*2)];
+ub    = [ub(:)',   999*ones(1,n_conc*2)];
 bestresid = Inf; 
 for i=1:n_fits
     p0 = guess*10 .* rand(size(guess));
@@ -97,8 +95,8 @@ sf_d7g = (1-exp(-tr/t1_d7g)) / (1-exp(-tr/t1_d7g)*cosd(fa));
 sf_hdo = (1-exp(-tr/t1_hdo)) / (1-exp(-tr/t1_hdo)*cosd(fa));
 
 % Normalize to NA spectrum
-d7g_concs = d7gs./hdos(1) / sf_d7g * sf_hdo * na_conc;
-hdo_concs = hdos./hdos(1) * na_conc;
+d7g_concs = d7gs * (na_conc/hdos(1)) * (sf_hdo/sf_d7g) / 7;
+hdo_concs = hdos * (na_conc/hdos(1)); 
 
 
 %% Plotting

@@ -82,7 +82,7 @@ for i = 1:length(data_dirs)
     na_auc = mean( hdos(taxis<0) );
     sf_d7g = (1-exp(-tr/t1_d7g)) / (1-exp(-tr/t1_d7g)*cosd(fa));
     sf_hdo = (1-exp(-tr/t1_hdo)) / (1-exp(-tr/t1_hdo)*cosd(fa));
-    d7g_concs = d7gs./na_auc / sf_d7g * sf_hdo * na_conc;
+    d7g_concs = d7gs./na_auc / sf_d7g * sf_hdo * na_conc * 7;
     hdo_concs = hdos./na_auc * na_conc;
     hdo_concs = hdo_concs - na_conc;
 
@@ -112,7 +112,8 @@ xlabel('Time (min)', 'FontSize',fontsize);
 legend('FontSize',fontsize/1.5);
 
 % Add artifact annotations
-annotation('arrow', [.15,.1],[.475,.425], 'Color','r', 'LineWidth',2);  % tile 3
-annotation('arrow', [.15,.1],[.15,.1], 'Color','r', 'LineWidth',2);     % tile 5
-annotation('arrow', [.625,.575],[.15,.1], 'Color','r', 'LineWidth',2);  % tile 6
+annotation('arrow', [.15,.1],[.510,.450], 'Color','r', 'LineWidth',2);    % tile 3
+annotation('arrow', [.625,.575],[.500,.450], 'Color','r', 'LineWidth',2); % tile 4
+annotation('arrow', [.15,.1],[.175,.125], 'Color','r', 'LineWidth',2);       % tile 5
+annotation('arrow', [.625,.575],[.185,.135], 'Color','r', 'LineWidth',2);    % tile 6
 
