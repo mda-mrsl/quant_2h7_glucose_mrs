@@ -1,0 +1,30 @@
+##TITLE= Audit trail, TopSpin 3.6.5
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= MRSL
+$$ D:\nmrdata\MRSL/20260107_2h_glc_dillution/899/audita.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-01-07 10:11:07.417 -0600>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 1 2>)
+(   2,<2026-01-07 10:12:42.697 -0600>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 2 2>)
+(   3,<2026-01-07 10:14:18.001 -0600>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 3 2>)
+(   4,<2026-01-07 10:15:53.385 -0600>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 4 2>)
+(   5,<2026-01-07 10:17:28.757 -0600>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 5 2>)
+(   6,<2026-01-07 10:19:04.213 -0600>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 6 2>)
+(   7,<2026-01-07 10:20:39.710 -0600>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 7 2>)
+(   8,<2026-01-07 10:22:15.243 -0600>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 8 2>)
+(   9,<2026-01-07 10:23:50.883 -0600>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 9 2>)
+(  10,<2026-01-07 10:25:26.528 -0600>,<MRSL>,<CZC3068XRR>,<mvrow>,<TopSpin 3.6.5>,
+      <wser 10 2>)
+##END=
+
+$$ hash MD5
+$$ 00 88 0A C2 E1 57 1B 21 BB F9 E9 73 EB 6A B9 04

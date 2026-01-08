@@ -1,7 +1,8 @@
 close all;
 clear;
 
-load('./kinetic_parms_20251113.mat');
+% load('./kinetic_parms_20251113.mat');
+load('./kinetic_parms_20260108.mat');
 
 %{
     Figure 8 -- Nov. 13 2025
@@ -38,7 +39,7 @@ else
     text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold');
 end
 ylabel('K_{glyc} (Hr^{-1})', 'FontSize',fontsize, 'FontWeight','bold');
-ylim([0.05,0.3]);
+% ylim([0.05,0.3]);
 set(gca, 'XTickLabels', '');
 grid on;
 
@@ -61,7 +62,7 @@ else
     text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold');
 end
 ylabel('K_{ve} (Hr^{-1})', 'FontSize',fontsize, 'FontWeight','bold');
-ylim([0.2,1.3]);
+% ylim([0.2,1.3]);
 set(gca, 'XTickLabels', '');
 grid on;
 
@@ -83,7 +84,7 @@ else
     text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('v_{p}', 'FontSize',fontsize, 'FontWeight','bold');
-ylim([0,0.1]);
+% ylim([0,0.1]);
 grid on;
 ax = gca;
 ax.XTick = 0:4;

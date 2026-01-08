@@ -37,7 +37,7 @@ Outputs:
     r2s = hdo_width;
     hdo_peak(1,:) = r2s ./ sqrt(freq.^2 + r2s^2);  % Abs Lorentzian
     % hdo_peak(1,:) = r2s ./ (freq.^2+r2s^2);          % Real Lorentzian
-    hdo_peak = hdo_ampl * hdo_peak; 
+    hdo_peak = hdo_ampl * hdo_peak / sum(hdo_peak); 
 
     % Make the D7G spectrum
     gluc_parms = [noise_floor, r2s, d7g_center, d7g_anomer, d7g_ampl];

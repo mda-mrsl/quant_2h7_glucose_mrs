@@ -1,0 +1,20 @@
+##TITLE= Audit trail, TopSpin 3.6.5
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= MRSL
+$$ D:/nmrdata/MRSL/20260107_2h_glc_dillution/6/audita.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-01-07 11:13:25.881 -0600>,<MRSL>,<CZC3068XRR>,<go4>,<TopSpin 3.6.5>,
+      <created by zg on data set with UUID 'c18526fa-ebeb-11f0-a9d6-5c60ba3c266b'
+       started at 2026-01-07 11:10:24.545 -0600,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-01-07 11:13:25.869 -0600
+
+       configuration hash MD5:
+       92 E5 C8 E6 B2 D3 76 85 6E DF 30 3E 76 0E 1A 4B
+       data hash MD5: 512
+       36 D7 5D F8 76 83 8B 39 DC 08 B5 CA 57 13 75 5F>)
+##END=
+
+$$ hash MD5
+$$ 86 CF 86 0F E9 7B D6 27 4A E2 AF E7 A7 8E 89 6C

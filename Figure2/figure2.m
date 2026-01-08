@@ -19,17 +19,23 @@ data_dir = '..\Raw_Data\NMR_Conc_Exp\';  % From NMR dillution experiment 2025103
 % data_dir = 'C:\Users\rboyce\OneDrive - Inside MD Anderson\Documents\Raw_Data\nmr300\20251031_remedial_HDO\';
 scans = {'8','7','6','5','4','3'};
 concs = [ 0,  3,  6,  9,  12, 15];  % mM -- measured
-
+concs = concs / 5;
+tr = 360; % ms
 lb = 55;
+
+% data_dir = '..\Raw_Data\NMR_Conc_Exp_Atmpt2\';  % Redid experiment out of fear of having messed up dillution
+% scans = {'8','7','6','5','4','9'};
+% concs = [ 0,  3,  6,  9,  12, 15];  % mM -- measured
+% tr = 1000; % ms <-- this is an underestimate
+% lb = 20;
+
 % na_conc = 8.9;
 % na_conc = 12.1; % Range given by de Graaf in Back to the Future
-na_conc = 10.12;  % find a reference?
-% na_conc = 11.7;
-% na_conc = 17.2;  % Wei Chen
+% na_conc = 10.12;  % kreis, Brindle -- Radiology
+na_conc = 17;  % Wei Chen
 
 
 %% Read in and transform raw data
-
 first_method = readBrukerHeader( fullfile(data_dir,scans{1},'acqu') );
 fid_size = floor(first_method.TD / 2);
 
@@ -60,6 +66,9 @@ end
 specs = specs / max(specs, [], 'all');
 nmr_specs = nmr_specs / max(nmr_specs, [], 'all');
 
+[~,max_loc] = max( nmr_specs(1,:) );
+ppm_ax = ppm_ax - ppm_ax(max_loc) + 4.7;   % Shift HDO peak to 4.7 PPM
+
 
 %% Spectral fitting
 n_fits = 10;
@@ -88,13 +97,15 @@ d7gs = popt(6:2:end);
 
 % Account for steady state magnetization
 fa = 85;
-tr = 360;
 t1_d7g = 75; % ms
 t1_hdo = 360; %ms
 sf_d7g = (1-exp(-tr/t1_d7g)) / (1-exp(-tr/t1_d7g)*cosd(fa));
 sf_hdo = (1-exp(-tr/t1_hdo)) / (1-exp(-tr/t1_hdo)*cosd(fa));
 
 % Normalize to NA spectrum
+d7gs_test = sum( squeeze(ind_peaks(:,1,:)), 2);
+hdos_test = sum( squeeze(ind_peaks(:,2,:)), 2);
+
 d7g_concs = d7gs * (na_conc/hdos(1)) * (sf_hdo/sf_d7g) / 7;
 hdo_concs = hdos * (na_conc/hdos(1)); 
 
@@ -122,7 +133,8 @@ for i=1:n_conc
     ax.XDir = 'reverse';
     ax.XTick = [];
     ax.YTick = [];
-    conc_anot = sprintf('%*d mM', 2,concs(i));
+    % conc_anot = sprintf('%*d mM', 2, concs(i));
+    conc_anot = sprintf('%.1f mM', concs(i));
     text(-1.7,0.9, conc_anot,...
         'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
 end
@@ -140,7 +152,7 @@ plot(concs, hdo_concs, 'k.-', 'MarkerSize',20);
 hold off;
 ylabel('[HDO] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
 axis square;
-ylim([0,18]);
+ylim([0,20]);
 grid on;
 nexttile(t1_right);
 plot(concs, concs, 'r--', 'LineWidth',1, 'DisplayName','Expected');
@@ -150,11 +162,8 @@ hold off;
 ylabel('[Glc.] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
 xlabel('[Glc.] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
 axis square;
-ylim([0,18]);
+% ylim([0,18]);
 grid on;
 t1_right.Layout.Tile = 2;
 legend('FontSize',fontsize/1.25, 'Location','northwest');
-
-
-
 

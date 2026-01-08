@@ -37,7 +37,6 @@ Outputs:
         this_spec = r2s ./ sqrt(frq.^2 + r2s^2);  % Abs Lorentzian
         alpha(i,:) = this_spec;
     end
-    alpha = alpha * ampl;
 
     beta = zeros( length(alph_shifts),length(freq_ax) );
     for i=1:length(beta_shifts)
@@ -45,14 +44,20 @@ Outputs:
         this_spec = r2s ./ sqrt(frq.^2 + r2s^2);  % Abs Lorentzian equation
         beta(i,:) = this_spec;
     end
-    beta = beta * ampl;
- 
+
+
     beta = beta*beta_frac;
     alpha = alpha*(1-beta_frac);
 
     ind_peaks = [alpha;beta];
     anomers = [sum(alpha,1); sum(beta,1)];
+    
     spec = sum( anomers,1 );
+    norm_fac = sum(spec,'all');
+    spec = ampl * spec / norm_fac;
+    anomers = ampl * anomers / norm_fac;
+    ind_peaks = ampl * ind_peaks / norm_fac;
+
     spec( spec < noise_floor ) = noise_floor;
     spec = spec';
 end

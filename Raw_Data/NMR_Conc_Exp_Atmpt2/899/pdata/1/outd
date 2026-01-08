@@ -1,0 +1,16 @@
+##TITLE= Parameter file, TopSpin 3.6.5
+##JCAMPDX= 5.0
+##DATATYPE= Parameter Values
+##NPOINTS= 1	$$ modification sequence number
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= MRSL
+$$ 2026-01-07 10:11:07.355 -0600  MRSL@CZC3068XRR
+$$ D:\nmrdata\MRSL/20260107_2h_glc_dillution/899/pdata/1/outd
+$$ process C:\Bruker\TopSpin3.6.5\prog\au\bin\poptau.exe
+##$CURPLOT= <>
+##$CURPRIN= <$>
+##$DFORMAT= <normdp>
+##$LAYOUT= <+/1D_H.xwp>
+##$LFORMAT= <normlp>
+##$PFORMAT= <normpl>
+##END=

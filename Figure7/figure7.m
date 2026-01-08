@@ -11,17 +11,17 @@ The point: Integrating the full kinetic model as prior, we can completely
 eliminate the artifacts. 
 %}
 
-na_conc = 10.12; % mM
+na_conc = 13.76; % mM
 n_time_avgs = 300; % About a minute of averaging
 t1_hdo = 250;  % ms
 t1_d7g = 35;   % ms
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
 n_fits = 5;
-times_to_plot = [1,4,30,56];
+times_to_plot = [1,6,30,56];
 
 
-figure('Name','Paper Figure 7', 'Position',[42, 136, 1578, 726]);
+fig7 = figure('Name','Paper Figure 7', 'Position',[42, 136, 1578, 726]);
 parent = tiledlayout(2,3, 'TileSpacing','compact', 'Padding','tight', 'TileIndexing','rowmajor');
 fontsize = 23;
 
@@ -37,7 +37,7 @@ plot(taxis, conc_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','[HDO]');
 hold off;
 grid on;
 xlim([-3,60]);
-ylim([0,45]);
+ylim([0,20]);
 xlabel('Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
 ylabel('Conc. (mM)', 'FontSize',fontsize, 'FontWeight','bold');
 
@@ -79,10 +79,10 @@ plot(taxis, conc_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','[HDO]');
 hold off;
 grid on;
 xlim([-3,60]);
-ylim([0,45]);
+ylim([0,20]);
 xlabel('Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
 ylabel('Conc. (mM)', 'FontSize',fontsize, 'FontWeight','bold');
-legend('FontSize',fontsize/1.25);
+legend('FontSize',fontsize/1.25, 'Location','NorthWest');
 
 bottom_right = tiledlayout(parent, 1,4, 'TileSpacing','tight', 'Padding','none');
 for i=1:length(times_to_plot)
@@ -112,7 +112,6 @@ annotation('line', [0.035,0.985],[0.5,0.5], 'Color','k', 'LineWidth',1.5);
 
 
 %% Test for Dr. Bankson -- What does the VIF look like?
-
 figure('Name','VIF Check', 'Position',[42, 139, 560, 725]);
 tiledlayout(2,1, 'TileSpacing','tight', 'Padding','tight');
 
@@ -143,6 +142,6 @@ grid on;
 xlim([-3,60]);
 xlabel('Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
 ylabel('Conc. (mM)', 'FontSize',fontsize, 'FontWeight','bold');
-legend('FontSize',fontsize/1.5);
+legend('FontSize',fontsize/1.5, 'Location','NorthWest');
 
 

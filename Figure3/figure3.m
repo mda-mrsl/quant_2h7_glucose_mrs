@@ -18,7 +18,8 @@ DAOY 2: 20250504_114346 rtb_mice #16 -- Scan 12
 DAOY 3: 20250504_155847 rtb_mice #17 -- Scan 9
 %}
 
-na_conc = 10.12; % mM
+na_conc = 13.2; % mM
+% na_conc = 10.12; % mM
 n_time_avgs = 300; % About a minute of averaging
 t1_hdo = 360;  % ms
 t1_d7g = 35;   % ms
@@ -82,7 +83,7 @@ for i = 1:length(data_dirs)
     na_auc = mean( hdos(taxis<0) );
     sf_d7g = (1-exp(-tr/t1_d7g)) / (1-exp(-tr/t1_d7g)*cosd(fa));
     sf_hdo = (1-exp(-tr/t1_hdo)) / (1-exp(-tr/t1_hdo)*cosd(fa));
-    d7g_concs = d7gs./na_auc / sf_d7g * sf_hdo * na_conc * 7;
+    d7g_concs = d7gs./na_auc / sf_d7g * sf_hdo * na_conc / 7;
     hdo_concs = hdos./na_auc * na_conc;
     hdo_concs = hdo_concs - na_conc;
 

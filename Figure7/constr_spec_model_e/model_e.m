@@ -43,8 +43,8 @@ function [time_curves, ind_curves] = model_e(vec, taxis, t_inj)
     ntp = length(taxis); 
     S = zeros(3,ntp);
     % S0 = [m; 0; 0];
-    S(:,start-1) = [m_partial;0;0];  
-    S(:,start)   = [m;0;0];  % This doesn't account for metabolism during first time point
+    % S(:,start-1) = [m_partial;0;0];  
+    S(:,start)   = [m_partial;0;0];  % This doesn't account for metabolism during first time point
     for t = start+1:ntp
         
         Gp  = S(1,t-1);

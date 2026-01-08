@@ -1,4 +1,4 @@
-function [time_curves] = model_e(vec, taxis, t_inj)
+function [time_curves, ind_curves] = model_e(vec, taxis, t_inj)
     % fidelity = 6;  % <-- Points between measurements to model. Must be an even number
 
     %{
@@ -43,8 +43,8 @@ function [time_curves] = model_e(vec, taxis, t_inj)
     ntp = length(taxis); 
     S = zeros(3,ntp);
     % S0 = [m; 0; 0];
-    S(:,start-1) = [m_partial;0;0];  
-    S(:,start)   = [m;0;0];  % This doesn't account for metabolism during first time point
+    % S(:,start-1) = [m_partial;0;0];  
+    S(:,start)   = [m_partial;0;0];  % This doesn't account for metabolism during first time point
     for t = start+1:ntp
         
         Gp  = S(1,t-1);
@@ -68,6 +68,7 @@ function [time_curves] = model_e(vec, taxis, t_inj)
     end
 
     time_curves = [vb*S(1,:) + ve*S(2,:) ; ve*S(end,:)];
+    ind_curves = [vb*S(1,:); ve*S(2,:); ve*S(end,:)];
 
     % % Finally, down-sample back to our data shape
     % time_curves = zeros(2,length(taxis));

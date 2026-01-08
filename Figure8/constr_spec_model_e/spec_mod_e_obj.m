@@ -56,7 +56,7 @@ Outputs:
     % Correct concentration curves for RF saturation and 2H labeling
     auc_curves = zeros(size(conc_curves));
     auc_curves(2,:) = conc_curves(2,:) .* (na_auc/na_conc);
-    auc_curves(1,:) = conc_curves(1,:) .* (na_auc/na_conc) .* (sf_d7g/sf_hdo);
+    auc_curves(1,:) = conc_curves(1,:) .* (na_auc/na_conc) .* (sf_d7g/sf_hdo) * 7;
 
     % pk_curves(2,:) = conc_curves(2,:) * sf_hdo * (na_auc/na_conc);
     % pk_curves(1,:) = conc_curves(1,:) * sf_d7g * (na_auc/na_conc) * 7;
