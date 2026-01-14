@@ -15,6 +15,7 @@ concentration if we...
 
 %}
 
+% Measurement 1: Hi spectral resolution
 data_dir = '..\Raw_Data\NMR_Conc_Exp\';  % From NMR dillution experiment 20251031
 % data_dir = 'C:\Users\rboyce\OneDrive - Inside MD Anderson\Documents\Raw_Data\nmr300\20251031_remedial_HDO\';
 scans = {'8','7','6','5','4','3'};
@@ -23,16 +24,12 @@ concs = concs / 5;
 tr = 360; % ms
 lb = 55;
 
+% Measurement 2: Low spectral resolution
 % data_dir = '..\Raw_Data\NMR_Conc_Exp_Atmpt2\';  % Redid experiment out of fear of having messed up dillution
 % scans = {'8','7','6','5','4','9'};
 % concs = [ 0,  3,  6,  9,  12, 15];  % mM -- measured
 % tr = 1000; % ms <-- this is an underestimate
 % lb = 20;
-
-% na_conc = 8.9;
-% na_conc = 12.1; % Range given by de Graaf in Back to the Future
-% na_conc = 10.12;  % kreis, Brindle -- Radiology
-na_conc = 17;  % Wei Chen
 
 
 %% Read in and transform raw data
@@ -73,9 +70,9 @@ ppm_ax = ppm_ax - ppm_ax(max_loc) + 4.7;   % Shift HDO peak to 4.7 PPM
 %% Spectral fitting
 n_fits = 10;
 jbopts = optimset('display','off');
-guess = [ 1.5,4.7, .5, 0 ];
+guess = [ 1.5,4.7, 1, 0 ];
 lb    = [ .1,4.5,  0, -.5];
-ub    = [ 5 , 4.9, 1,  .5];
+ub    = [ 5 , 4.9, 5,  .5];
 guess = [guess(:)', 50*ones(1,n_conc*2)];
 lb    = [lb(:)',      zeros(1,n_conc*2)];
 ub    = [ub(:)',   999*ones(1,n_conc*2)];
@@ -102,10 +99,39 @@ t1_hdo = 360; %ms
 sf_d7g = (1-exp(-tr/t1_d7g)) / (1-exp(-tr/t1_d7g)*cosd(fa));
 sf_hdo = (1-exp(-tr/t1_hdo)) / (1-exp(-tr/t1_hdo)*cosd(fa));
 
-% Normalize to NA spectrum
-d7gs_test = sum( squeeze(ind_peaks(:,1,:)), 2);
-hdos_test = sum( squeeze(ind_peaks(:,2,:)), 2);
 
+%% Fit a linear model to get m, which depends on [NA]
+% [Glc] = (1/7) * ([NA]/{NA}) * (SF_hdo/SF_glc) * {Glc}
+% Glc_AUC = 7 * {NA} * (SF_glc/SF_hdo) * [Glc]  * (1/[NA])
+
+x = concs * 7 * hdos(1) * (sf_d7g / sf_hdo);
+y = d7gs;
+lin_mod = fitlm(x,y, 'Intercept',true);
+na = 1 / lin_mod.Coefficients{end,1};
+inter = lin_mod.Coefficients{1,1};
+
+figure('Name','Linear Fit for [NA]', 'Position',[471, 71, 393, 380]);
+tiledlayout(1,1, 'TileSpacing','tight', 'Padding','tight');
+nexttile;
+fontsize = 15;
+hold on;
+plot(concs, d7gs,'k.-', 'LineWidth',1.25, 'MarkerSize',20, 'DisplayName','Measured');
+plot(concs, (1/na)*x+inter, 'r-', 'DisplayName','Linear Fit');
+hold off;
+xlabel('Measured [Glc] (mM)', 'FontSize',fontsize);
+ylabel('Glc Signal AUC', 'FontSize',fontsize);
+legend('FontSize',fontsize, 'Location','SouthEast');
+grid on;
+axis square;
+na_annotation = sprintf('[NA] = %.1f mM\nAbund: %.4f %%', na, na/55.5/2/10);
+text(0.05,0.75,na_annotation, 'FontSize',fontsize, 'Units','normalized');
+
+na_conc = na;
+% na_conc = 13.2; % Assuming fresh water 0.0115% abundance (a la de Graaf, Brindle)
+% na_conc = 15.3; % Fitted value from Measurement #1
+% na_conc = 17.2; % Assumming ocean water 0.0156% abundance (a la Bowtell, Chen)
+
+% Normalize to NA spectrum
 d7g_concs = d7gs * (na_conc/hdos(1)) * (sf_hdo/sf_d7g) / 7;
 hdo_concs = hdos * (na_conc/hdos(1)); 
 
@@ -146,14 +172,15 @@ t1_left.Layout.Tile = 1;
 
 t1_right = tiledlayout(parent, 2,1, 'TileSpacing','tight', 'Padding','none');
 nexttile(t1_right);
-plot(concs, na_conc*ones(size(concs)), 'r--', 'LineWidth',1);
+plot(concs, na_conc*ones(size(concs)), 'r--', 'LineWidth',1, 'DisplayName','Expected');
 hold on;
-plot(concs, hdo_concs, 'k.-', 'MarkerSize',20);
+plot(concs, hdo_concs, 'k.-', 'MarkerSize',20, 'DisplayName','Recovered');
 hold off;
 ylabel('[HDO] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
 axis square;
-ylim([0,20]);
+ylim([0,25]);
 grid on;
+legend('FontSize',fontsize/1.25, 'Location','northwest');
 nexttile(t1_right);
 plot(concs, concs, 'r--', 'LineWidth',1, 'DisplayName','Expected');
 hold on;
@@ -165,5 +192,35 @@ axis square;
 % ylim([0,18]);
 grid on;
 t1_right.Layout.Tile = 2;
-legend('FontSize',fontsize/1.25, 'Location','northwest');
+fit_na_anot = sprintf('Fitted [NA]: %.1f mM', na_conc);
+text(.05,.9, fit_na_anot, 'Units','normalized', 'FontSize',fontsize*0.8)
+
+
+%% Demonstrate what the spectral fitting is doing
+r2s = 1;
+% r2s = 2.983;
+beta_frac = 0;
+x = [0, r2s,4.7, 1,0];
+ampl = [1,2];
+[~, ind_peaks] = single_spec(x, ampl, ppm_ax);
+
+figure('Position',[200, 538, 667, 298]);
+fontsize = 12;
+% plot(ppm_ax, ind_peaks(1,:)*sf_d7g, 'g-');
+plot(ppm_ax, ind_peaks(1,:), 'g-', 'DisplayName','Four Lorentzian Basis Shape');
+hold on;
+% plot(ppm_ax, ind_peaks(2,:)*sf_hdo, 'b-');
+plot(ppm_ax, ind_peaks(2,:), 'b-', 'DisplayName','Single Lorentzian Shape');
+hold off;
+set(gca, 'XDir','reverse');
+xlabel('PPM', 'FontSize',15);
+xlim([0,10]);
+grid on;
+legend('FontSize',fontsize, 'Location','NorthWest');
+
+d7g_auc = sum(ind_peaks(1,:));
+hdo_auc = sum(ind_peaks(2,:));
+
+% fprintf('Glc. AUC: %.2f\nHDO  AUC: %.2f\nRatio: %.2f\n', d7g_auc, hdo_auc, d7g_auc/hdo_auc);
+
 

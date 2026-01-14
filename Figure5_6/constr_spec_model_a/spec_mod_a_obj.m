@@ -24,7 +24,7 @@ Outputs:
 %}
 
     noise_floor = 0;
-    na_conc = 10.12;
+    na_conc = 12.2;
 
     na_auc      = x(1);  % Peak AUC for HDO
     hdo_t2      = x(2); 
@@ -46,7 +46,7 @@ Outputs:
         fa = acqp(2);
     end
     t1_hdo = 250; % ms -- See experiment from 10/12
-    t1_d7g = 50;  % ms -- See experiment from 10/12
+    t1_d7g = 60;  % ms -- See experiment from 10/12
     sf_hdo = (1-exp(-tr/t1_hdo)) / (1-exp(-tr/t1_hdo)*cosd(fa));
     sf_d7g = (1-exp(-tr/t1_d7g)) / (1-exp(-tr/t1_d7g)*cosd(fa));
 
@@ -56,7 +56,7 @@ Outputs:
     % Correct concentration curves for RF saturation and 2H labeling
     auc_curves = zeros(size(conc_curves));
     auc_curves(2,:) = conc_curves(2,:) .* (na_auc/na_conc);
-    auc_curves(1,:) = conc_curves(1,:) .* (na_auc/na_conc) .* (sf_d7g/sf_hdo);
+    auc_curves(1,:) = conc_curves(1,:) .* (na_auc/na_conc) .* (sf_d7g/sf_hdo) * 7;
 
     fit_specs = zeros( length(taxis),length(freq_ax) );
     for t = 1:length(taxis)

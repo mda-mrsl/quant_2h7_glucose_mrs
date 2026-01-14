@@ -1,4 +1,3 @@
-close all;
 clear;
 
 %{
@@ -8,7 +7,7 @@ The point: Using an information theoretic approach, the simplest model
 examined (modifed Tofts, model E) is the most parsimonious.
 %}
 
-load('./Sim_Data_Output_3/simulation_data.mat');
+load('./Sim_Data_Output_5/simulation_data.mat');
 n = 60;
 n_spec_parms = 5; % We only want to compare the kinetic model parameters
 [n_mod, n_data_set] = size(rsses);
@@ -56,6 +55,6 @@ nexttile(2);
 ax = gca;
 ax.YTickLabels = []; 
 ax.XTickLabels = model_labels;
-title('DAOY Models', 'FontSize',fontsize);
+title('Tumor Models', 'FontSize',fontsize);
 
 xlabel(t, 'Candidate Model', 'FontSize',fontsize);

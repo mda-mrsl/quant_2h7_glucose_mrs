@@ -126,10 +126,10 @@ Output:
     specs = abs(specs) / max(abs(specs), [], 'all');
     acqp = [tr, fa];
     
-    phi = {'NA-HDO_Conc.'; 'Peak Widths';'HDO-Loc'; 'Beta/Alpha';'D7G-Loc-Offset'};
-    phi_guess = [  0, 1.5,4.7, 0.5,0   ];
-    phi_lb    = [  0, .75,4.5,  0,-.5 ];
-    phi_ub    = [100, 2.9,4.9,  1,.5  ];
+    phi = {'NA-HDO_Conc.'; 'HDO-FWHM';'HDO-Loc'; 'D7G-Width';'D7G-Loc-Offset'};
+    phi_guess = [  0, 1.5,4.7,   1,0   ];
+    phi_lb    = [  0, .75,4.5,  .5,-.5 ];
+    phi_ub    = [100, 2.9,4.9, 3.0,.5  ];
     
     theta     = {'Ampl.';'Mu'; 'kve';'kglyc';'vb'};
     theta_guess = [  3, 0.01,  0.001,  0.01, 0.01];

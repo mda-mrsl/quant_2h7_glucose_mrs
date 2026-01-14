@@ -1,8 +1,8 @@
-close all;
+% close all;
 clear;
 
-% load('./kinetic_parms_20251113.mat');
-load('./kinetic_parms_20260108.mat');
+% load('./kinetic_parms_20260109.mat');
+load('./kinetic_parms.mat');
 
 %{
     Figure 8 -- Nov. 13 2025
@@ -18,7 +18,7 @@ glycolysis.
 figure('Name','Kinetic POPT Summary', 'Position',[10, 148, 281, 794]);
 fontsize = 15;
 tiledlayout(3,1, 'TileSpacing','tight', 'Padding','compact'); 
-labels = {'', 'Healthy', 'DAOY', ''};
+labels = {'', 'Healthy', 'Tumor', ''};
 
 % kglyc
 nexttile;
@@ -29,7 +29,7 @@ plot(ones(1,3), kgs(1,:), 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,3), kgs(2,:), 'k^', 'MarkerSize',8);
 xlim([0,3]);
-y_sig = 0.25;
+y_sig = max(kgs, [], 'all') * 1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 [h,p] = ttest2(kgs(1,:),kgs(2,:));
 if h
@@ -52,7 +52,7 @@ plot(ones(1,3), kves(1,:), 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,3), kves(2,:), 'k^', 'MarkerSize',8);
 xlim([0,3]);
-y_sig = 1.1;
+y_sig = max(kves, [], 'all')*1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 [h,p] = ttest2(kves(1,:),kves(2,:));
 if h
@@ -74,7 +74,7 @@ plot(ones(1,3), vps(1,:), 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,3), vps(2,:), 'k^', 'MarkerSize',8);
 xlim([0,3]);
-y_sig = 0.0875;
+y_sig = max(vps, [], 'all') * 1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 [h,p] = ttest2(vps(1,:),vps(2,:));
 if h

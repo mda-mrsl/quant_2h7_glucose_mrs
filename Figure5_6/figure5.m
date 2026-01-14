@@ -1,4 +1,3 @@
-close all;
 clear;
 
 addpath('../BrukerIO');
@@ -23,7 +22,8 @@ line_broad = 15;
 data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
              'InVivo_Control_2', 'InVivo_DAOY_2',...
              'InVivo_Control_3', 'InVivo_DAOY_3'};
-load('./Sim_Data_Output_3/simulation_data.mat');
+% load('./Sim_Data_Output_3/simulation_data.mat');
+load('./Sim_Data_Output_5/simulation_data.mat');
 % model_funcs = {@model_a, @model_b, @model_c, @model_d, @model_e};
 model_funcs = {@spec_mod_a_obj,@spec_mod_b_obj,@spec_mod_c_obj,@spec_mod_d_obj,@spec_mod_e_obj};
 popt_keys = strings(16, length(model_funcs), length(data_dirs));

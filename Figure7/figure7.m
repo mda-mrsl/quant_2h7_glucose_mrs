@@ -11,14 +11,13 @@ The point: Integrating the full kinetic model as prior, we can completely
 eliminate the artifacts. 
 %}
 
-na_conc = 13.76; % mM
 n_time_avgs = 300; % About a minute of averaging
 t1_hdo = 250;  % ms
 t1_d7g = 35;   % ms
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 5;
-times_to_plot = [1,6,30,56];
+n_fits = 3;
+times_to_plot = [1,5,30,56];
 
 
 fig7 = figure('Name','Paper Figure 7', 'Position',[42, 136, 1578, 726]);
@@ -37,7 +36,7 @@ plot(taxis, conc_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','[HDO]');
 hold off;
 grid on;
 xlim([-3,60]);
-ylim([0,20]);
+ylim([0,25]);
 xlabel('Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
 ylabel('Conc. (mM)', 'FontSize',fontsize, 'FontWeight','bold');
 
@@ -79,7 +78,7 @@ plot(taxis, conc_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','[HDO]');
 hold off;
 grid on;
 xlim([-3,60]);
-ylim([0,20]);
+ylim([0,25]);
 xlabel('Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
 ylabel('Conc. (mM)', 'FontSize',fontsize, 'FontWeight','bold');
 legend('FontSize',fontsize/1.25, 'Location','NorthWest');

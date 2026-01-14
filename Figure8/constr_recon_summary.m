@@ -4,22 +4,21 @@ clear;
 addpath('../BrukerIO');
 addpath('./constr_spec_model_e');
 
+show_figs = 'off'; % Turn 'off' or 'on' to show figures
+
 %{
     Figure 8 -- Nov. 12 2025
 
 The point: the kinetic model gives us quantitative metrics of tumor glycolysis. 
 %}
 
-na_conc = 10.12; % mM
 n_time_avgs = 300; % About a minute of averaging
-t1_hdo = 250;  % ms
-t1_d7g = 35;   % ms
 t_inj = [3,3.5];  % Start and end of glucose infusion in minutes
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 10;
+n_fits = 100;
 
-figure('Name','Constrained recon summary', 'Position',[1038, 312, 748, 603]);
+figure('Name','Constrained recon summary', 'Position',[1038, 312, 748, 603], 'visible',show_figs);
 fig3 = tiledlayout(3,2, 'TileSpacing','tight', 'Padding','none');
 fontsize = 15;
 
@@ -45,7 +44,7 @@ for i = 1:length(data_dirs)
     hold off; 
     grid on;
     xlim([-3,60]);
-    ylim([0,45]);
+    ylim([0,25]);
     drawnow;
 end
 nexttile(1);
@@ -65,7 +64,7 @@ legend('FontSize',fontsize/1.5);
 
 
 %%
-fig = figure('Name','Kinetic POPT Summary', 'Position',[10, 303, 1133, 420]);
+fig = figure('Name','Kinetic POPT Summary', 'Position',[10, 303, 1133, 420], 'visible',show_figs);
 fontsize = 15;
 tiledlayout(1,5, 'TileSpacing','tight','Padding','tight'); 
 
@@ -83,3 +82,5 @@ end
 %%
 save('kinetic_parms.mat',...
     'data_dirs', 'popts', 'popt_key');
+
+% figure8; 
