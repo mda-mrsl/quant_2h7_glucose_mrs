@@ -1,0 +1,13 @@
+nohup: ignoring input
+[Warning: MATLAB has disabled some advanced graphics rendering features by
+switching to software OpenGL. For more information, click <a
+href="matlab:opengl('problems')">here</a>.] 
+{Error using fread
+Invalid file identifier. Use fopen to generate a valid file identifier.
+
+Error in readBrukerHeader (line 15)
+rawtext = fread(fid, inf, 'char=>char')';
+
+Error in constr_recon_summary (line 32)
+    method = readBrukerHeader( fullfile(data_dir,'method') );
+} 
