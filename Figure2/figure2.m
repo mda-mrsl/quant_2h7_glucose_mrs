@@ -223,4 +223,4 @@ hdo_auc = sum(ind_peaks(2,:));
 
 % fprintf('Glc. AUC: %.2f\nHDO  AUC: %.2f\nRatio: %.2f\n', d7g_auc, hdo_auc, d7g_auc/hdo_auc);
 
-
+fprintf('\nFitted [NA]: %.2f\nLinear fit R2: %.3f\n\n', na, lin_mod.Rsquared.Adjusted);

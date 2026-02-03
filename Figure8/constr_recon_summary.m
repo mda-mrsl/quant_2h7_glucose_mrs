@@ -16,9 +16,9 @@ n_time_avgs = 300; % About a minute of averaging
 t_inj = [3,3.5];  % Start and end of glucose infusion in minutes
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 100;
+n_fits = 10;
 
-figure('Name','Constrained recon summary', 'Position',[1038, 312, 748, 603], 'visible',show_figs);
+fig = figure('Name','Constrained recon summary', 'Position',[1038, 312, 748, 603], 'visible',show_figs);
 fig3 = tiledlayout(3,2, 'TileSpacing','tight', 'Padding','none');
 fontsize = 15;
 
@@ -26,6 +26,8 @@ data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
              'InVivo_Control_2', 'InVivo_DAOY_2',...
              'InVivo_Control_3', 'InVivo_DAOY_3'}; 
 
+tic;
+fprintf('Starting analysis with n_fits=%d...\n', n_fits);
 popts = zeros( length(data_dirs),5 );
 for i = 1:length(data_dirs)
     data_dir = fullfile('..\Raw_Data\', data_dirs{i});
@@ -36,6 +38,8 @@ for i = 1:length(data_dirs)
     [specs,fit_specs, conc_curves,taxis,ppm_ax, popt,popt_key] = ...
         constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, 0.5, n_fits);
     popts( i,: ) = popt(end-4:end);
+    elapsed = toc;
+    fprintf('\tFinished dataset %d / %d after %.0f min or %.2f hrs\n', i, length(data_dirs), elapsed/60, elapsed/60/60);
 
     nexttile(fig3);
     plot(taxis, conc_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','[Glc.]');
@@ -61,6 +65,7 @@ xlabel('Time (min)', 'FontSize',fontsize);
 nexttile(6);
 xlabel('Time (min)', 'FontSize',fontsize);
 legend('FontSize',fontsize/1.5);
+savefig(fig, 'fits_summary.fig');
 
 
 %%
@@ -77,10 +82,16 @@ for parm_to_plot = 1:5
         title(popt_key(parm_to_plot+5), 'FontSize',fontsize);
     end
 end
+savefig(fig, 'popts_prelim.fig'); 
 
 
 %%
 save('kinetic_parms.mat',...
     'data_dirs', 'popts', 'popt_key');
+elapsed_time = toc;
+mins = elapsed_time / 60;
+hrs = mins / 60;
+fprintf('Successfully wrote simulation data to disk!\nTotal runtime: %.0f min or %.2f hrs\n',...
+    mins, hrs);
 
 % figure8; 

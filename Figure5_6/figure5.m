@@ -113,6 +113,7 @@ save('fig5_data.mat', 'cvses','popt_keys');
 %% Summarize results in Figure 5 for one dataset and 3 models
 models = [1,4,5];
 data_set = 1;
+color_lim = [0,0.75];
 load('fig5_data.mat');
 
 fig5 = figure('Name','Paper Figure 5', 'Position',[388, 267, 1253, 456]);
@@ -120,7 +121,7 @@ tiledlayout(1,length(models), 'TileSpacing','compact', 'Padding','loose');
 fontsize = 25;
 for i=1:length(models)
     n_spec_parms = 7;
-    k = sum( strlength(popts_key( models(i) ,1,:))>0 );
+    k = sum( strlength(popt_keys( models(i) ,1,:))>0 );
     popt_labels = popt_keys(n_spec_parms:k, models(i), data_set);
     cur_ax = nexttile;
     covar_img = cvses(n_spec_parms:k, n_spec_parms:k, models(i), data_set);

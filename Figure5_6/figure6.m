@@ -58,3 +58,13 @@ ax.XTickLabels = model_labels;
 title('Tumor Models', 'FontSize',fontsize);
 
 xlabel(t, 'Candidate Model', 'FontSize',fontsize);
+
+mean_scores = squeeze( mean(del_aics,[1,2]) );
+fprintf('Model A mean dAICc... %.2f\n', mean_scores(1));
+fprintf('Model B mean dAICc... %.2f\n', mean_scores(2));
+fprintf('Model C mean dAICc... %.2f\n', mean_scores(3));
+fprintf('Model D mean dAICc... %.2f\n', mean_scores(4));
+fprintf('Model E mean dAICc... %.2f\n\n', mean_scores(5));
+
+fprintf('Healthy animal Model D mean... %.2f\n', squeeze(mean( del_aics(1,:,4) )));
+fprintf('Tumor animal Model D mean... %.2f\n', squeeze(mean( del_aics(2,:,4) )));

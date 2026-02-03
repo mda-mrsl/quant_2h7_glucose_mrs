@@ -33,6 +33,7 @@ data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
              'InVivo_Control_2', 'InVivo_DAOY_2',...
              'InVivo_Control_3', 'InVivo_DAOY_3'}; 
 
+spike_amp = zeros(1,length(data_dirs));
 for i = 1:length(data_dirs)
     data_dir = fullfile('..\Raw_Data\', data_dirs{i});
     method = readBrukerHeader( fullfile(data_dir,'method') );
@@ -95,6 +96,10 @@ for i = 1:length(data_dirs)
     hold off;
     grid on;
     drawnow;
+    
+    [~,inj_time] = min( abs(taxis) ); 
+    spike_amp(i) = hdo_concs(inj_time+1) - hdo_concs(inj_time-1);
+
 end
 nexttile(1);
 title('Healthy Models', 'FontSize',fontsize);
