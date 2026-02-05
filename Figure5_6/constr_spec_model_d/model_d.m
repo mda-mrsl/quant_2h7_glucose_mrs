@@ -8,6 +8,8 @@ function [time_curves] = model_d(vec, taxis, t_inj)
     
     [1] Cerebral glucose delivery, transport and metabolism: Theory and modeling using four, three, and two tissue compartments
             - Seidemo, ... , van Zijl -- 2025
+    [2] Measuring Tumor Glycolytic Flux in Vivo by Using Fast Deuterium MRI
+            - Kreis, ... , Brindle -- 2019
     %}
 
     m      = vec(1);
@@ -26,8 +28,13 @@ function [time_curves] = model_d(vec, taxis, t_inj)
     end
 
     % Establish known affinities ** our rate constants are going to be wrong until we get our signal in absolute units
-    kt_1 = 5.5; % <-- called 4-7mM in [1] (Step 4) 
-    km_3 = 4;   % <-- [1] just says this should be lower than kt_1 ?!?!
+    % kt_1 = 5.5; % <-- called 4-7mM in [1] (Step 4) 
+    % km_3 = 4;   % <-- [1] just says this should be lower than kt_1 ?!?!
+
+    % Edited 2/5/2026 to align with Draft 3 of the paper
+    kt_1 = 4.5; % mM [1]
+    km_3 = 2.8; % mM [2]
+
 
     % Find first time point after injection
     [~,start] = min( abs(taxis) );
