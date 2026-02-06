@@ -1,0 +1,41 @@
+nohup: ignoring input
+Beginning simulations with 1000 fit repeats...
+[Warning: MATLAB has disabled some advanced graphics rendering features by
+switching to software OpenGL. For more information, click <a
+href="matlab:opengl('problems')">here</a>.] 
+		Finished dataset 1 / 6
+		Finished dataset 2 / 6
+		Finished dataset 3 / 6
+		Finished dataset 4 / 6
+		Finished dataset 5 / 6
+		Finished dataset 6 / 6
+	Finished model 1 / 5
+		Finished dataset 1 / 6
+		Finished dataset 2 / 6
+		Finished dataset 3 / 6
+		Finished dataset 4 / 6
+		Finished dataset 5 / 6
+		Finished dataset 6 / 6
+	Finished model 2 / 5
+		Finished dataset 1 / 6
+		Finished dataset 2 / 6
+		Finished dataset 3 / 6
+		Finished dataset 4 / 6
+		Finished dataset 5 / 6
+		Finished dataset 6 / 6
+	Finished model 3 / 5
+		Finished dataset 1 / 6
+		Finished dataset 2 / 6
+		Finished dataset 3 / 6
+		Finished dataset 4 / 6
+		Finished dataset 5 / 6
+		Finished dataset 6 / 6
+	Finished model 4 / 5
+		Finished dataset 1 / 6
+		Finished dataset 2 / 6
+		Finished dataset 3 / 6
+		Finished dataset 4 / 6
+		Finished dataset 5 / 6
+		Finished dataset 6 / 6
+	Finished model 5 / 5
+Finished! Total runtime: 14.72 hrs or 882.93 min
