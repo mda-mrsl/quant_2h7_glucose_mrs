@@ -1,4 +1,4 @@
-function [resid, ind] = spec_obj(noise_floor,freq_ax,taus, fitvars, specs)
+function [resid, ind] = double_l_spec_obj(noise_floor,freq_ax,taus, fitvars, specs)
 
     Ht2  = fitvars(1);
     Hloc = fitvars(2);
