@@ -96,7 +96,7 @@ drawnow;
 % Add artifact annotation
 annotation('arrow', [.2,.1],[.3,.3], 'Color','r', 'LineWidth',2);    % tile 3
 text(0.01,.9, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
-
+box on; 
 
 %% Read in simulation results for Panel B
 load('panelb_sim_20251106.mat');

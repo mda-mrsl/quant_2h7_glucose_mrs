@@ -164,6 +164,8 @@ for i=1:n_conc
     text(-1.7,0.9, conc_anot,...
         'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
 end
+nexttile(t1_left, 1);
+text(0.02,0.9, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
 nexttile(t1_left, 5);
 set(gca, 'XTick',-1:2:9);
 nexttile(t1_left, 6);
@@ -176,18 +178,19 @@ plot(concs, na_conc*ones(size(concs)), 'r--', 'LineWidth',1, 'DisplayName','Expe
 hold on;
 plot(concs, hdo_concs, 'k.-', 'MarkerSize',20, 'DisplayName','Recovered');
 hold off;
-ylabel('[HDO] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
+ylabel('Fit [HDO] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
 axis square;
 ylim([0,25]);
 grid on;
-legend('FontSize',fontsize/1.25, 'Location','northwest');
+legend('FontSize',fontsize/1.25, 'Location','northeast');
+text(0.02,0.9, 'B', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
 nexttile(t1_right);
 plot(concs, concs, 'r--', 'LineWidth',1, 'DisplayName','Expected');
 hold on;
 plot(concs, d7g_concs, 'k.-', 'MarkerSize',20, 'DisplayName','Recovered');
 hold off;
-ylabel('[Glc.] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
-xlabel('[Glc.] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
+ylabel('Fit [Glc.] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
+xlabel('Dilution [Glc.] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
 axis square;
 % ylim([0,18]);
 grid on;

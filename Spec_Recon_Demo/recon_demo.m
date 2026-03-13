@@ -5,7 +5,9 @@ addpath('../BrukerIO');
 addpath('./constr_spec_model_e');
 
 %{
-    Figure 7 -- Nov. 11 2025
+Created: Nov. 11 2025
+
+This will be figure 6 in Draft 4.
 
 The point: Integrating the full kinetic model as prior, we can completely
 eliminate the artifacts. 
@@ -23,9 +25,13 @@ times_to_plot = [1,5,30,56];
 fig7 = figure('Name','Paper Figure 7', 'Position',[42, 136, 1578, 726]);
 parent = tiledlayout(2,3, 'TileSpacing','compact', 'Padding','tight', 'TileIndexing','rowmajor');
 fontsize = 23;
+text_offset = 0.3;
 
+
+
+kinetics = tiledlayout(parent, 2,1, 'TileSpacing','tight', 'Padding','tight');
 % Healthy animal summary
-nexttile(parent,1);
+nexttile(kinetics,1);
 data_dir = fullfile('..\Raw_Data\InVivo_Control_3');
 t_inj = 0.5;
 [specs,fit_specs, conc_curves,taxis,ppm_ax, popt1,popt_key1] = ...
@@ -37,8 +43,15 @@ hold off;
 grid on;
 xlim([-3,60]);
 ylim([0,25]);
-xlabel('Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
-ylabel('Conc. (mM)', 'FontSize',fontsize, 'FontWeight','bold');
+% xlabel('Time (min)', 'FontSize',fontsize);
+ylabel(kinetics, 'Concentration (mM)', 'FontSize',fontsize);
+legend('FontSize',fontsize/1.25, 'Location','NorthEast');
+text(0.02, 0.9, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
+kinetics.Layout.Tile = 1;
+kinetics.Layout.TileSpan = [2,1];
+
+
+
 
 bottom_left = tiledlayout(parent, 1,4, 'TileSpacing','tight', 'Padding','none');
 for i=1:length(times_to_plot)
@@ -57,15 +70,19 @@ for i=1:length(times_to_plot)
     ax.XTick = -1:2:9;
     time_annot = sprintf('%.1f min', taxis(t));
     text(-1.7,0.9, time_annot,...
-        'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+        'FontSize',fontsize/1.25, 'HorizontalAlignment','right');
+    if i ==1
+        text(0.02, 0.9, 'B', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
+        ylabel('Healthy', 'FontSize',fontsize, 'FontWeight','bold');
+    end
 end
-xlabel(bottom_left, '\delta (^2H PPM)', 'FontSize',fontsize, 'FontWeight','bold');
+% xlabel(bottom_left, '\delta (^2H PPM)', 'FontSize',fontsize);
 drawnow;
 bottom_left.Layout.Tile = 2;
 bottom_left.Layout.TileSpan = [1,2];
 
 % DAOY animal summary
-nexttile(parent,4);
+nexttile(kinetics,2);
 % data_dir = fullfile('..\Raw_Data\InVivo_DAOY_3');
 data_dir = fullfile('..\Raw_Data\InVivo_DAOY_2');
 method = readBrukerHeader( fullfile(data_dir,'method') );
@@ -79,9 +96,8 @@ hold off;
 grid on;
 xlim([-3,60]);
 ylim([0,25]);
-xlabel('Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
-ylabel('Conc. (mM)', 'FontSize',fontsize, 'FontWeight','bold');
-legend('FontSize',fontsize/1.25, 'Location','NorthWest');
+xlabel('Time (min)', 'FontSize',fontsize);
+% ylabel('Conc. (mM)', 'FontSize',fontsize);
 
 bottom_right = tiledlayout(parent, 1,4, 'TileSpacing','tight', 'Padding','none');
 for i=1:length(times_to_plot)
@@ -100,14 +116,21 @@ for i=1:length(times_to_plot)
     ax.XTick = -1:2:9;
     time_annot = sprintf('%.1f min', taxis(t));
     text(-1.7,0.9, time_annot,...
-        'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+        'FontSize',fontsize/1.25, 'HorizontalAlignment','right');
+    if i ==1
+        % text(0.02, 0.9, 'B', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
+        ylabel('Tumor', 'FontSize',fontsize, 'FontWeight','bold');
+    end
 end
-xlabel(bottom_right, '\delta (^2H PPM)', 'FontSize',fontsize, 'FontWeight','bold');
+xlabel(bottom_right, '\delta (^2H PPM)', 'FontSize',fontsize);
 drawnow;
 bottom_right.Layout.Tile = 5;
 bottom_right.Layout.TileSpan = [1,2];
 
-annotation('line', [0.035,0.985],[0.5,0.5], 'Color','k', 'LineWidth',1.5);
+% annotation('line', [0.035,0.985],[0.5,0.5], 'Color','k', 'LineWidth',1.5);
+
+
+
 
 
 %% Test for Dr. Bankson -- What does the VIF look like?
