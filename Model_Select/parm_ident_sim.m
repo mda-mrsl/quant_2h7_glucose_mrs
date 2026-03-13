@@ -107,43 +107,5 @@ for j = 1:length(model_funcs)
     % save_file = sprintf('./%s/%s.fig', folder_name, figure_title);
     % savefig(full_fig, save_file);
 end
-save('fig5_data.mat', 'cvses','popt_keys');
+save('ident_data.mat', 'cvses','popt_keys');
 
-
-%% Summarize results in Figure 5 for one dataset and 3 models
-models = [1,4,5];
-data_set = 1;
-color_lim = [0,0.75];
-load('fig5_data.mat');
-
-fig5 = figure('Name','Paper Figure 5', 'Position',[388, 267, 1253, 456]);
-tiledlayout(1,length(models), 'TileSpacing','compact', 'Padding','loose');
-fontsize = 25;
-for i=1:length(models)
-    n_spec_parms = 7;
-    k = sum( strlength(popt_keys( :, models(i), 1))>0 );
-    popt_labels = popt_keys(n_spec_parms:k, models(i), data_set);
-    cur_ax = nexttile;
-    covar_img = cvses(n_spec_parms:k, n_spec_parms:k, models(i), data_set);
-    imagesc( covar_img );
-    axis square;
-    clim(color_lim);
-    set( cur_ax, 'XTick',1:k, 'XTickLabel',popt_labels );
-    set( cur_ax, 'YTick',1:k, 'YTickLabel',popt_labels );
-    set( cur_ax, 'FontSize',fontsize/2 );
-    xtickangle(cur_ax, 90);
-    drawnow;
-end
-nexttile(1);
-title('Model A', 'FontSize',fontsize);
-nexttile(2);
-title('Model D', 'FontSize',fontsize);
-nexttile(3);
-title('Model E', 'FontSize',fontsize);
-ax = axes(fig5, 'visible','off');
-ax.Title.Visible = 'off';
-ax.XLabel.Visible = 'off';
-ax.YLabel.Visible = 'off';
-cb = colorbar(ax, 'Position',[0.91,0.125,.02,.75]);
-clim(color_lim);
-cb.FontSize = fontsize / 1.25;
