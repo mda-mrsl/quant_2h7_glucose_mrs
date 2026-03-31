@@ -1,6 +1,6 @@
 function [time_curves] = model_d(vec, taxis, t_inj)
     %{
-    Full model is from 9/11/2025 meeting with Matt Merritt and Banknson.
+    Full model is from 9/11/2025 meeting with Matt Merritt and Bankson.
     
     Simplifications from full model:
      - Neglect the endothelial compartment
@@ -56,14 +56,12 @@ function [time_curves] = model_d(vec, taxis, t_inj)
 
         % Establish all MM rates
         k1 = tmax_1 / (Gp + Ge + kt_1);
-        k2 = k1;
         k3 = Vmax_3 / (Ge + km_3);
 
         % Model in open form
         dGp  = -mu*Gp;
-        % dGe  =  k1*Gp - k2*Ge - k3*Ge;
-        dGe  =  k1*(Gp-Ge)  - k3*Ge;
-        dHdo =                4*k3*Ge;
+        dGe = k1*(Gp-Ge)/ve - k3*Ge/ve; 
+        dHdo = 4*k4*Ge;
 
         dS = [dGp; dGe; dHdo];
         dt = taxis(t) - taxis(t-1);

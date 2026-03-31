@@ -56,17 +56,16 @@ function [time_curves] = model_b(vec, taxis, t_inj)
 
         % Establish all our MM rates
         k1 = tmax_1 / (Gp + Ge + kt_1);
-        k2 = k1;
         k3  = Vmax_3 / (Ge + km_3); 
         k4  = Vmax_4 / (G6p + km_4);
 
         % Model in open form
         dGp  = -mu*Gp;
-        dGe  = k1*Gp - k2*Ge - k3*Ge;
-        dG6p = k3*Ge - k4*G6p;
+        dGe = k1*(Gp-Ge)/ve - k3*Ge/ve; 
+        dG6p = k3*Ge/vc - k4*G6p;
         dPyr = 2*k4*G6p - (k5+k56)*Pyr;
-        dHdo = 4*k4*G6p + 3*k5*Pyr;
-
+        dHdo = 4*k4*G6p + 2*k5*Pyr;
+        
         dS = [dGp; dGe; dG6p; dPyr; dHdo];
         dt = taxis(t) - taxis(t-1);
         S(:,t) = dS*dt + S(:,t-1);
