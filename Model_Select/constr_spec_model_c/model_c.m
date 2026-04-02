@@ -59,8 +59,8 @@ function [time_curves] = model_c(vec, taxis, t_inj)
         % Model in open form
         dGp  = -mu*Gp;
         dGe = k1*(Gp-Ge)/ve - k3*Ge/ve; 
-        dPyr = 2*k4*Ge - (k5+k56)*Pyr;
-        dHdo = 4*k4*Ge + 2*k5*Pyr;
+        dPyr = 2*k3*Ge - (k5+k56)*Pyr;
+        dHdo = 4*k3*Ge + 2*k5*Pyr;
 
         dS = [dGp; dGe; dPyr; dHdo];
         dt = taxis(t) - taxis(t-1);
