@@ -195,7 +195,7 @@ axis square;
 % ylim([0,18]);
 grid on;
 t1_right.Layout.Tile = 2;
-fit_na_anot = sprintf('Fitted [NA]: %.1f mM', na_conc);
+fit_na_anot = sprintf('Fitted C_{NA}: %.1f mM', na_conc);
 text(.05,.9, fit_na_anot, 'Units','normalized', 'FontSize',fontsize*0.8)
 
 

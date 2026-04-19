@@ -2,6 +2,8 @@ close all;
 clc; 
 clear;
 
+addpath('../BrukerIO');
+
 %{
     March 13, 2026
 

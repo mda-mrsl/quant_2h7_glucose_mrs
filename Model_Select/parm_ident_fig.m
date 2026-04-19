@@ -1,5 +1,5 @@
 
-close all;
+% close all;
 clear; 
 clc;
 
@@ -13,9 +13,9 @@ examined (modifed Tofts, model E) is the most parsimonious.
 %}
 
 models = [1,4,5];
-data_set = 1;
+data_set = 4;
 color_lim = [0,1];
-load('ident_data_20260313.mat');
+load('ident_data_20260402.mat');
 
 parm_labels = {...
     {'\mu', 'T_{max}^{BBB}', 'R_{aL}', 'V_{max}^{UP}', 'V_{max}^{glyc}', 'k_{TCA}', 'k_{Lac/Glx}', 'v_p', 'v_{en}', 'v_{ef}'},...
