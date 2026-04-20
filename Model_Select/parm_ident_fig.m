@@ -1,5 +1,5 @@
 
-% close all;
+close all;
 clear; 
 clc;
 
@@ -12,20 +12,22 @@ The point: Using an information theoretic approach, the simplest model
 examined (modifed Tofts, model E) is the most parsimonious.
 %}
 
-models = [1,4,5];
+models = [1,2,3,4,5];
 data_set = 4;
 color_lim = [0,1];
 load('ident_data_20260402.mat');
 
 parm_labels = {...
     {'\mu', 'T_{max}^{BBB}', 'R_{aL}', 'V_{max}^{UP}', 'V_{max}^{glyc}', 'k_{TCA}', 'k_{Lac/Glx}', 'v_p', 'v_{en}', 'v_{ef}'},...
-    {'\mu', 'T_{max}^{BBB}', 'V_{max}^{UP}', 'v_p',    '',               '',        '',            '',     '',       ''},...
-    {'\mu', 'k_{ve}', 'k_{glyc}', 'v_p',               '',                '',        '',            '',    '',        ''}...
+    {'\mu', 'T_{max}^{BBB}', 'V_{max}^{UP}', 'V_{max}^{glyc}', 'k_{TCA}','k_{Lac/Glx}', 'v_p',     'v_{ef}', '',    ''},...
+    {'\mu', 'T_{max}^{BBB}', 'V_{max}^{UP}', 'k_{TCA}',      'k_{Lac/Glx}', 'v_p',    'v_{ef}',      '',     '',    ''},...
+    {'\mu', 'T_{max}^{BBB}', 'V_{max}^{UP}', 'v_p',               '',         '',        '',         '',     '',    ''},...
+    {'\mu', 'k_{ve}',        'k_{glyc}',     'v_p',               '',         '',        '',         '',     '',    ''}...
     }; 
 
-fig5 = figure('Name','Paper Figure 5', 'Position',[388, 267, 1253, 456]);
+fig5 = figure('Name','Paper Figure 5', 'Position',[35.4, 450.6, 1316.8, 290.4]);
 tiledlayout(1,length(models), 'TileSpacing','compact', 'Padding','loose');
-fontsize = 25;
+fontsize = 20;
 for i=1:length(models)
     n_spec_parms = 7;
     k = sum( strlength(popt_keys( :, models(i), 1))>0 );
@@ -33,7 +35,7 @@ for i=1:length(models)
     cur_ax = nexttile;
     covar_img = cvses(n_spec_parms:k, n_spec_parms:k, models(i), data_set);
     imagesc( covar_img );
-    axis square;
+    axis square; 
     clim(color_lim);
     disp(k)
     popt_labels = parm_labels{i}(1:k-n_spec_parms+1);
@@ -41,18 +43,24 @@ for i=1:length(models)
     set( cur_ax, 'YTick',1:k, 'YTickLabel',popt_labels );
     set( cur_ax, 'FontSize',fontsize/2 );
     xtickangle(cur_ax, 90);
-    drawnow;
+    % set(gca, 'ColorScale','log');
 end
 nexttile(1);
 title('Model A', 'FontSize',fontsize);
 nexttile(2);
-title('Model D', 'FontSize',fontsize);
+title('Model B', 'FontSize',fontsize); 
 nexttile(3);
+title('Model C', 'FontSize',fontsize);
+nexttile(4);
+title('Model D', 'FontSize',fontsize);
+nexttile(5);
 title('Model E', 'FontSize',fontsize);
 ax = axes(fig5, 'visible','off');
 ax.Title.Visible = 'off';
 ax.XLabel.Visible = 'off';
 ax.YLabel.Visible = 'off';
+% set(gca, 'ColorScale','log');
 cb = colorbar(ax, 'Position',[0.91,0.125,.02,.75]);
 clim(color_lim);
-cb.FontSize = fontsize / 1.25;
+
+cb.FontSize = fontsize / 1.75;

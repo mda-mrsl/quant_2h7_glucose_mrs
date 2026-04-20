@@ -20,8 +20,8 @@ fprintf('\nBeginning simulation...\n');
 %% Run simulation for Panel B
 % Assume kinetics
 taxis = -3:1:60;
-assumed_d7g = exp(-0.015*taxis);
-assumed_hdo = taxis / 60 * 0.5;
+assumed_d7g = 8  *exp(-0.01*taxis);
+assumed_hdo = taxis / 60 * 12;
 assumed_d7g( taxis<0 ) = 0;
 assumed_hdo( taxis<0 ) = 0;
 
@@ -53,7 +53,7 @@ ub    = [ub(:)',   75*ones(1,length(taxis)*2)];
 bestresid = Inf;
 for i = 1:n_fits
     p0 = guess*10 .* rand(size(guess));
-    [fits, resid] = lsqnonlin(@(x) spec_obj(0,ppm_ax,taxis, x, specs),...
+    [fits, resid] = lsqnonlin(@(x) double_l_spec_obj(0,ppm_ax,taxis, x, specs),...
         p0, lb, ub, jbopts);
     if resid < bestresid
         bestresid = resid;
@@ -62,7 +62,7 @@ for i = 1:n_fits
     fprintf('\tFinished fit %d / %d\n', i,n_fits);
 end
 popt = bestfits;
-[fit_specs] = spec_obj(0,ppm_ax,taxis, popt);
+[fit_specs] = double_l_spec_obj(0,ppm_ax,taxis, popt);
 
 % Translate fitted spectra to kinetic curves
 fit_hdo = popt(5:2:end);

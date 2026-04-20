@@ -3,6 +3,7 @@ clc;
 clear;
 
 addpath('../BrukerIO');
+addpath('constr_spec_model_a');
 
 %{
     March 13, 2026
@@ -20,7 +21,7 @@ HDO peak. We can reproduce the effect in simulation.
 
 %% Panel A: spectral fitting to demonstrate the artifact in vivo
 na_conc = 12.24; % mM -- 15.3 * 0.8
-n_time_avgs = 300; % About a minute of averaging
+n_time_avgs = 150; % About a minute of averaging
 t1_hdo = 250;  % ms
 t1_d7g = 60;   % ms
 t_inj = [3,3.5];  % Start and end of glucose infusion in minutes
@@ -81,38 +82,49 @@ d7g_concs = d7gs./na_auc / sf_d7g * sf_hdo * na_conc / 7;
 hdo_concs = hdos./na_auc * na_conc;
 hdo_concs = hdo_concs - na_conc;
 
-nexttile;
-plot(taxis, hdo_concs, 'bo-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','[HDO]');
+% Apply kinetic model constrained reconstruction to the example data
+verbose = 0;  % <-- If 1, this will screw up the plotting of the final figure
+n_fits = 5;
+l_inf = 0.5; % Duration of infusion
+[~,~, recon_curves] = ...
+        constr_recon_mod_a(data_dir, n_time_avgs, line_broad, verbose, l_inf, n_fits);
+
+nexttile(2);
+dotted = plot(taxis, d7g_concs, 'go-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Spectral Recon Only');
 hold on;
-plot(taxis, d7g_concs, 'go-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','[Glc]');
+solid = plot(taxis, recon_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','Spectral-Kinetic Recon');
+plot(taxis, hdo_concs, 'bo-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Spectral Recon Only [HDO]');
+plot(taxis, recon_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','Spectral-Kinetic Recon [HDO]');
 xlim([-3,60]);
 ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
 hold off;
 grid on;
-ylabel('Concentration (mM)', 'FontSize',fontsize);
+% ylabel('Concentration (mM)', 'FontSize',fontsize);
 xlabel(t, 'Time since infusion (min)', 'FontSize',fontsize);
+legend([dotted;solid], 'FontSize',fontsize/1.5, 'Location','north');
 drawnow;
 
 [~,inj_time] = min( abs(taxis) ); 
 
 % Add artifact annotation
-annotation('arrow', [.2,.1],[.3,.3], 'Color','r', 'LineWidth',2);    % tile 3
-text(0.01,.9, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
+% annotation('arrow', [.2,.1],[.3,.3], 'Color','r', 'LineWidth',2);    % tile 3
+text(0.01,.9, 'B', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
 box on; 
 
-%% Read in simulation results for Panel B
-load('panelb_sim_20251106.mat');
+%% Read in simulation results for Panel A
+% load('panelb_sim_20251106.mat');
+load('panelb_sim_20260419.mat');
 
-nexttile(2);
-dotted = plot(taxis, assumed_d7g, 'g-', 'LineWidth',2, 'DisplayName','Assumed Amplitude');
+nexttile(1);
+plot(taxis, assumed_d7g, 'g-', 'LineWidth',2, 'DisplayName','Assumed [Glc.]');
 hold on; 
-plot(taxis, assumed_hdo, 'b-', 'LineWidth',2);
-plot(taxis, fit_hdo, 'b:', 'LineWidth',2);
-solid = plot(taxis, fit_d7g, 'g:', 'LineWidth',2, 'DisplayName','Fitted Amplitude');
+plot(taxis, assumed_hdo, 'b-', 'LineWidth',2, 'DisplayName','Assumed [HDO]');
+plot(taxis, fit_d7g, 'go-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Two-Lorentzian Fit [Glc.]');
+plot(taxis, fit_hdo, 'bo-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Two-Lorentzian Fit [HDO]');
 hold off;
 xlim([-6, 60]);
-ylim([0,1.05]);
+ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
 grid on;
-legend([dotted;solid], 'FontSize',fontsize/1.5);
-ylabel('Simulated Signal (arb)', 'FontSize',fontsize);
-text(0.01,.9, 'B', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
+legend('FontSize',fontsize/1.5, 'Position',[0.132295389981674,0.68147160067979,0.225669646880457,0.274546833845064]);
+ylabel('Concentration (mM)', 'FontSize',fontsize);
+text(0.01,.9, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
