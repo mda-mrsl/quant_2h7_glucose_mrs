@@ -12,6 +12,11 @@ The point: Using an information theoretic approach, the simplest model
 examined (modifed Tofts, model E) is the most parsimonious.
 %}
 
+% Custom diverging colormap
+% map1 = [linspace(0,1,128)', linspace(0,1,128)', ones(128,1)]; % Blue to White
+% map2 = [ones(128,1), linspace(1,0,128)', linspace(1,0,128)']; % White to Red
+% custom_map = [map1; map2];
+
 models = [1,2,3,4,5];
 data_set = 4;
 color_lim = [0,1];
@@ -37,6 +42,7 @@ for i=1:length(models)
     imagesc( covar_img );
     axis square; 
     clim(color_lim);
+    % colormap(custom_map);
     disp(k)
     popt_labels = parm_labels{i}(1:k-n_spec_parms+1);
     set( cur_ax, 'XTick',1:k, 'XTickLabel',popt_labels );
@@ -62,5 +68,6 @@ ax.YLabel.Visible = 'off';
 % set(gca, 'ColorScale','log');
 cb = colorbar(ax, 'Position',[0.91,0.125,.02,.75]);
 clim(color_lim);
+% colormap(custom_map);
 
 cb.FontSize = fontsize / 1.75;
