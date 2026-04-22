@@ -1,4 +1,5 @@
 clear;
+close all;
 
 addpath('../BrukerIO');
 addpath('./constr_spec_model_a');
@@ -19,6 +20,7 @@ line_broad = 15;
 
 
 %% Calculate practical identifiability of all models on all datasets
+tic; 
 data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
              'InVivo_Control_2', 'InVivo_DAOY_2',...
              'InVivo_Control_3', 'InVivo_DAOY_3'};
@@ -28,6 +30,7 @@ load('./Sim_Data_Output_8/simulation_data.mat');
 model_funcs = {@spec_mod_a_obj,@spec_mod_b_obj,@spec_mod_c_obj,@spec_mod_d_obj,@spec_mod_e_obj};
 popt_keys = strings(16, length(model_funcs), length(data_dirs));
 cvses = zeros(16,16, length(model_funcs), length(data_dirs));
+skewing_angles = zeros(length(model_funcs), length(data_dirs));
 for j = 1:length(model_funcs)
 
     model_func = model_funcs{j};
@@ -84,6 +87,22 @@ for j = 1:length(model_funcs)
         cvses(1:k,1:k, j,i) = cvs;
         popt_keys(1:k, j,i) = popt_key;
 
+
+        % Calculate the skewing angle from "Two new methods to assess PK..."
+        %   May or may not actually use this metric
+        ks = k-6;
+        S = J(:,6:end);
+        num = det( S'*S);
+        den = prod( sum(S.^2,1) );
+        % skewing_angle = (num) ^ (1 / (2*ks-2));
+        skewing_angle = (num/den) ^ (1 / (2*ks-2));
+        skewing_angles( j,i ) = skewing_angle;
+
+        if i==4 || i==5
+            fprintf('Model Index: %i\n\tNumerator: %.2e\n\tDenominator: %.2e\n\tRoot: %i\n',...
+                i, num, den, (1 / (2*ks-2)) );
+        end
+
         cur_ax = nexttile(ident_fig);
         imagesc(cvs);
         axis square;
@@ -107,5 +126,7 @@ for j = 1:length(model_funcs)
     % save_file = sprintf('./%s/%s.fig', folder_name, figure_title);
     % savefig(full_fig, save_file);
 end
-save('ident_data.mat', 'cvses','popt_keys');
+elapsed_time = toc; 
+fprintf('Analysis complete. Total time %.2f min.\n', elapsed_time/60);
+save('ident_data.mat', 'cvses','popt_keys', 'skewing_angles');
 

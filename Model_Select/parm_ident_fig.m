@@ -17,6 +17,7 @@ examined (modifed Tofts, model E) is the most parsimonious.
 % map2 = [ones(128,1), linspace(1,0,128)', linspace(1,0,128)']; % White to Red
 % custom_map = [map1; map2];
 
+
 models = [1,2,3,4,5];
 data_set = 4;
 color_lim = [0,1];
@@ -32,7 +33,7 @@ parm_labels = {...
 
 fig5 = figure('Name','Paper Figure 5', 'Position',[35.4, 450.6, 1316.8, 290.4]);
 tiledlayout(1,length(models), 'TileSpacing','compact', 'Padding','loose');
-fontsize = 20;
+fontsize = 17;
 for i=1:length(models)
     n_spec_parms = 7;
     k = sum( strlength(popt_keys( :, models(i), 1))>0 );
@@ -43,7 +44,6 @@ for i=1:length(models)
     axis square; 
     clim(color_lim);
     % colormap(custom_map);
-    disp(k)
     popt_labels = parm_labels{i}(1:k-n_spec_parms+1);
     set( cur_ax, 'XTick',1:k, 'XTickLabel',popt_labels );
     set( cur_ax, 'YTick',1:k, 'YTickLabel',popt_labels );

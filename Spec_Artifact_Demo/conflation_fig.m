@@ -83,13 +83,13 @@ hdo_concs = hdos./na_auc * na_conc;
 hdo_concs = hdo_concs - na_conc;
 
 % Apply kinetic model constrained reconstruction to the example data
-verbose = 0;  % <-- If 1, this will screw up the plotting of the final figure
+verbose = 1;  % <-- If 1, this will screw up the plotting of the final figure
 n_fits = 5;
 l_inf = 0.5; % Duration of infusion
 [~,~, recon_curves] = ...
         constr_recon_mod_a(data_dir, n_time_avgs, line_broad, verbose, l_inf, n_fits);
 
-nexttile(2);
+nexttile(t, 2);
 dotted = plot(taxis, d7g_concs, 'go-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Spectral Recon Only');
 hold on;
 solid = plot(taxis, recon_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','Spectral-Kinetic Recon');
@@ -115,7 +115,7 @@ box on;
 % load('panelb_sim_20251106.mat');
 load('panelb_sim_20260419.mat');
 
-nexttile(1);
+nexttile(t, 1);
 plot(taxis, assumed_d7g, 'g-', 'LineWidth',2, 'DisplayName','Assumed [Glc.]');
 hold on; 
 plot(taxis, assumed_hdo, 'b-', 'LineWidth',2, 'DisplayName','Assumed [HDO]');
