@@ -1,5 +1,7 @@
 clear;
 close all;
+addpath('../BrukerIO');
+addpath('./constr_spec_dummy');
 
 %{
     November 6th 2025
@@ -10,7 +12,7 @@ Spits out a file called panelb_sim.mat which saves spectra and kinetic curves.
 %}
 
 n_fits = 10;
-na_conc = 0.3; % Assumed concentration of natural abundance HDO (arb. units)
+na_conc = 0; % Assumed concentration of natural abundance HDO (arb. units)
 hdo_sf = 0.75; % Assumed steady state M0 of HDO
 % snr = 25;   % Noise can be added to simulation if desired
 
@@ -19,7 +21,7 @@ fprintf('\nBeginning simulation...\n');
 
 %% Run simulation for Panel B
 % Assume kinetics
-taxis = -3:1:60;
+taxis = -3:0.75:60;
 assumed_d7g = 8  *exp(-0.01*taxis);
 assumed_hdo = taxis / 60 * 12;
 assumed_d7g( taxis<0 ) = 0;
@@ -37,12 +39,14 @@ for i =1:length(taxis)
 end
 
 % Add a little bit of noise to simulation
-% mu = 0;
-% sigma = max(specs,[],'all')/snr;
-% spec_noise = normrnd(mu, sigma, size(specs));
-% specs = specs + spec_noise;
+mu = 0;
+snr = 20;
+sigma = max(specs,[],'all')/snr;
+spec_noise = normrnd(mu, sigma, size(specs));
+specs = abs(specs + spec_noise);
 
-% Perform a naive fit to assumed spectra
+
+%% Perform a naive fit to assumed spectra
 jbopts = optimset('display','off');
 guess = [ 1.5,4.7,  1.7, 3.5 ];
 lb    = [ .1,4.5,   0.1, 3.0];
@@ -69,13 +73,24 @@ fit_hdo = popt(5:2:end);
 fit_d7g = popt(6:2:end);
 fit_hdo = fit_hdo/hdo_sf-na_conc;  % Account again for natural abundance and excitation saturation effects
 
-% Cheeky little display
+% Cheeky little display #1
 fig = figure('Name','Test plots', 'Position',[1197, 427, 560, 420]);
 plot_spectra(fig, specs, ppm_ax, fit_specs);
+ 
+%% Do a little constrained reconstruction to show that the solution works
+% Cheeky little display #2
+verbose = 1;
+t_inj = 0;
+[~,constr_specs, constr_curves,taxis,ppm_ax, popt1,popt_key1] = ...
+        constr_recon_dummy(specs, taxis, ppm_ax, verbose, t_inj, n_fits);
+fig = figure('Name','Constr. Recon', 'Position',[1197, 427, 560, 420]);
+plot_spectra(fig, specs, ppm_ax, constr_specs)
+disp(popt1)
 
 elapsed_time = toc;
 fprintf('Finished! Saving data. Total runtime: %.2f min\n\n', elapsed_time/60);
 
 save('panelb_sim.mat',...
     'taxis', 'ppm_ax', 'assumed_hdo','assumed_d7g',...
-    'specs', 'fit_specs', 'fit_hdo', 'fit_d7g');
+    'specs', 'fit_specs', 'fit_hdo', 'fit_d7g',...
+    'constr_specs', 'constr_curves', 'popt1', 'popt_key1');

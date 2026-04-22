@@ -31,14 +31,16 @@ parm_labels = {...
     {'\mu', 'k_{ve}',        'k_{glyc}',     'v_p',               '',         '',        '',         '',     '',    ''}...
     }; 
 
-fig5 = figure('Name','Paper Figure 5', 'Position',[35.4, 450.6, 1316.8, 290.4]);
-tiledlayout(1,length(models), 'TileSpacing','compact', 'Padding','loose');
-fontsize = 17;
+fig5 = figure('Name','Paper Figure 5', 'Position',[68, 188, 1210, 744]);
+tiledlayout(2,6, 'TileSpacing','tight', 'Padding','tight');
+fontsize = 24;
+tile_indeces = [1,3,5, 8,10];
 for i=1:length(models)
     n_spec_parms = 7;
     k = sum( strlength(popt_keys( :, models(i), 1))>0 );
     % popt_labels = popt_keys(n_spec_parms:k, models(i), data_set);
-    cur_ax = nexttile;
+    this_tile = tile_indeces(i);
+    cur_ax = nexttile(this_tile, [1,2]);
     covar_img = cvses(n_spec_parms:k, n_spec_parms:k, models(i), data_set);
     imagesc( covar_img );
     axis square; 
@@ -53,25 +55,26 @@ for i=1:length(models)
     ax = gca;
     cb = colorbar(ax, 'Location','EastOutside');
     cb.FontSize = fontsize / 1.75; 
-
 end
 nexttile(1);
 title('Model A', 'FontSize',fontsize);
-nexttile(2);
-title('Model B', 'FontSize',fontsize); 
 nexttile(3);
-title('Model C', 'FontSize',fontsize);
-nexttile(4);
-title('Model D', 'FontSize',fontsize);
+title('Model B', 'FontSize',fontsize); 
 nexttile(5);
+title('Model C', 'FontSize',fontsize);
+nexttile(8);
+title('Model D', 'FontSize',fontsize);
+nexttile(10);
 title('Model E', 'FontSize',fontsize);
-ax = axes(fig5, 'visible','off');
-ax.Title.Visible = 'off';
-ax.XLabel.Visible = 'off';
-ax.YLabel.Visible = 'off';
-% set(gca, 'ColorScale','log');
-% cb = colorbar(ax, 'Position',[0.91,0.125,.02,.75]);
-% clim(color_lim);
-% colormap(custom_map);
 
-cb.FontSize = fontsize / 1.75;
+nexttile(1);
+ax = gca; 
+ax.CLim = [0,999];
+
+nexttile(8);
+ax = gca;
+ax.CLim = [0,0.0015];
+
+nexttile(10);
+ax = gca;
+ax.CLim = [0,0.05];

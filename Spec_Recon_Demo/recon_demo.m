@@ -35,7 +35,7 @@ nexttile(kinetics,1);
 data_dir = fullfile('..\Raw_Data\InVivo_Control_3');
 t_inj = 0.5;
 [specs,fit_specs, conc_curves,taxis,ppm_ax, popt1,popt_key1] = ...
-        constr_recon_mod_d(data_dir, n_time_avgs, line_broad, verbose, t_inj, n_fits);
+        constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, t_inj, n_fits);
 plot(taxis, conc_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','[Glc.]');
 hold on;
 plot(taxis, conc_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','[HDO]');

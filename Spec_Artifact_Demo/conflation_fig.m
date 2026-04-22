@@ -3,8 +3,6 @@ clc;
 clear;
 
 addpath('../BrukerIO');
-addpath('constr_spec_model_a');
-
 %{
     March 13, 2026
 
@@ -27,8 +25,8 @@ t1_d7g = 60;   % ms
 t_inj = [3,3.5];  % Start and end of glucose infusion in minutes
 line_broad = 15; % Amount of line broadening to apply in Hz
 
-figure('Name','Paper Figure 3', 'Position',[240, 508, 896, 265]);
-t = tiledlayout(1,2, 'TileSpacing','tight', 'Padding','none');
+figure('Name','Paper Figure 3', 'Position',[240, 210, 896, 563]);
+t = tiledlayout(2,2, 'TileSpacing','tight', 'Padding','none');
 fontsize = 15;
 
 data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
@@ -86,45 +84,75 @@ hdo_concs = hdo_concs - na_conc;
 verbose = 1;  % <-- If 1, this will screw up the plotting of the final figure
 n_fits = 5;
 l_inf = 0.5; % Duration of infusion
-[~,~, recon_curves] = ...
-        constr_recon_mod_a(data_dir, n_time_avgs, line_broad, verbose, l_inf, n_fits);
+% Add reconstruction code call here
 
-nexttile(t, 2);
-dotted = plot(taxis, d7g_concs, 'go-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Spectral Recon Only');
+%% First plot the in vivo data with the problem
+nexttile(t, 1);
+plot(taxis, d7g_concs, 'go-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','[Glc.]');
 hold on;
-solid = plot(taxis, recon_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','Spectral-Kinetic Recon');
-plot(taxis, hdo_concs, 'bo-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Spectral Recon Only [HDO]');
-plot(taxis, recon_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','Spectral-Kinetic Recon [HDO]');
+plot(taxis, hdo_concs, 'bo-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','[HDO]');
 xlim([-3,60]);
-ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
+% ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
 hold off;
 grid on;
 % ylabel('Concentration (mM)', 'FontSize',fontsize);
 xlabel(t, 'Time since infusion (min)', 'FontSize',fontsize);
-legend([dotted;solid], 'FontSize',fontsize/1.5, 'Location','north');
+ylabel(t, 'Concentration (mM)', 'FontSize',fontsize);
+% legend([dotted;solid], 'FontSize',fontsize/1.5, 'Location','north');
 drawnow;
+title('In Vivo: Spectral Recon Only', 'FontSize',fontsize);
+xlim([-6, 60]);
 
 [~,inj_time] = min( abs(taxis) ); 
 
 % Add artifact annotation
 % annotation('arrow', [.2,.1],[.3,.3], 'Color','r', 'LineWidth',2);    % tile 3
-text(0.01,.9, 'B', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
+text(0.01,.9, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
 box on; 
 
-%% Read in simulation results for Panel A
+%% Show the assumed kinetics in Panel B
 % load('panelb_sim_20251106.mat');
-load('panelb_sim_20260419.mat');
+% load('panelb_sim_20260419.mat');
+load('panelb_sim.mat');
 
-nexttile(t, 1);
-plot(taxis, assumed_d7g, 'g-', 'LineWidth',2, 'DisplayName','Assumed [Glc.]');
+nexttile(t, 2);
+plot(taxis, assumed_d7g, 'g-', 'LineWidth',2, 'DisplayName','[Glc.]');
 hold on; 
-plot(taxis, assumed_hdo, 'b-', 'LineWidth',2, 'DisplayName','Assumed [HDO]');
+plot(taxis, assumed_hdo, 'b-', 'LineWidth',2, 'DisplayName','[HDO]');
+
+hold off;
+xlim([-6, 60]);
+% ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
+grid on;
+legend('FontSize',fontsize/1.25, 'Location','North');
+% ylabel('Concentration (mM)', 'FontSize',fontsize);
+text(0.01,.9, 'B', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
+title('Simulation Ground Truth', 'FontSize',fontsize);
+
+
+%% Show the naive reconstruction in Panel C
+nexttile(t,3);
 plot(taxis, fit_d7g, 'go-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Two-Lorentzian Fit [Glc.]');
+hold on;
 plot(taxis, fit_hdo, 'bo-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Two-Lorentzian Fit [HDO]');
 hold off;
 xlim([-6, 60]);
-ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
 grid on;
-legend('FontSize',fontsize/1.5, 'Position',[0.132295389981674,0.68147160067979,0.225669646880457,0.274546833845064]);
-ylabel('Concentration (mM)', 'FontSize',fontsize);
-text(0.01,.9, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
+% legend('FontSize', fontsize/1.25); 
+% ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
+text(0.01,.9, 'C', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
+title('Two-Lorentzian Simulation', 'FontSize',fontsize);
+
+
+%% Show the constrained reconstruction in Panel D
+nexttile(t,4);
+plot(taxis, constr_curves(1,:), 'g-', 'LineWidth',2);
+hold on; 
+plot(taxis, constr_curves(2,:), 'b-', 'LineWidth',2);
+hold off;
+grid on;
+% ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
+text(0.01,.9, 'D', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
+title('Model Constrained Recon Simulation', 'FontSize',fontsize);
+xlim([-6, 60]);
+

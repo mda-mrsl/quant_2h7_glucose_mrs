@@ -1,4 +1,4 @@
-function [resid, conc_curves] = spec_mod_a_obj(x, taxis, freq_ax, acqp, t_inj, specs)
+function [resid, conc_curves] = spec_dummy_obj(x, taxis, freq_ax, acqp, t_inj, specs)
 %{
     October 15, 2025
 
@@ -33,36 +33,38 @@ Outputs:
     d7g_loc     = x(5);
     phi = [noise_floor, hdo_t2,hdo_loc, d7g_t2,d7g_loc];
 
-    if nargin < 4
-        tr = 209; % ms (standard for WMIC data)
-        fa = 51;  % deg
-        t_inj = 0.45;
-    elseif nargin < 5
-        tr = acqp(1);
-        fa = acqp(2);
-        t_inj = 0.45;
-    else
-        tr = acqp(1);
-        fa = acqp(2);
-    end
-    t1_hdo = 250; % ms -- See experiment from 10/12
-    t1_d7g = 60;  % ms -- See experiment from 10/12
-    sf_hdo = (1-exp(-tr/t1_hdo)) / (1-exp(-tr/t1_hdo)*cosd(fa));
-    sf_d7g = (1-exp(-tr/t1_d7g)) / (1-exp(-tr/t1_d7g)*cosd(fa));
+    % if nargin < 4
+    %     tr = 209; % ms (standard for WMIC data)
+    %     fa = 51;  % deg
+    %     t_inj = 0.45;
+    % elseif nargin < 5
+    %     tr = acqp(1);
+    %     fa = acqp(2);
+    %     t_inj = 0.45;
+    % else
+    %     tr = acqp(1);
+    %     fa = acqp(2);
+    % end
+    % % t1_hdo = 250; % ms -- See experiment from 10/12
+    % % t1_d7g = 60;  % ms -- See experiment from 10/12
+    % % sf_hdo = (1-exp(-tr/t1_hdo)) / (1-exp(-tr/t1_hdo)*cosd(fa));
+    % % sf_d7g = (1-exp(-tr/t1_d7g)) / (1-exp(-tr/t1_d7g)*cosd(fa));
 
     theta = x(6:end);  % Set of PK parameters
-    conc_curves = model_a(theta, taxis, t_inj);
+    conc_curves = dummy(theta, taxis, t_inj);
 
     % Correct concentration curves for RF saturation and 2H labeling
-    auc_curves = zeros(size(conc_curves));
-    auc_curves(2,:) = conc_curves(2,:) .* (na_auc/na_conc);
-    auc_curves(1,:) = conc_curves(1,:) .* (na_auc/na_conc) .* (sf_d7g/sf_hdo) * 7;
+    % auc_curves = zeros(size(conc_curves));
+    % auc_curves(2,:) = conc_curves(2,:) .* (na_auc/na_conc);
+    % auc_curves(1,:) = conc_curves(1,:) .* (na_auc/na_conc) .* (sf_d7g/sf_hdo) * 7;
 
     fit_specs = zeros( length(taxis),length(freq_ax) );
     for t = 1:length(taxis)
         %                HDO AUC           D7G AUC 
-        ampl = [ auc_curves(2,t)+na_auc, auc_curves(1,t) ]; 
-        fit_specs(t,:) = single_spec(phi, ampl, freq_ax);
+        % ampl = [ auc_curves(2,t)+na_auc, auc_curves(1,t) ]; 
+        ampl = [ conc_curves(2,t)+na_auc, conc_curves(1,t) ];
+        % fit_specs(t,:) = single_spec(phi, ampl, freq_ax);
+        fit_specs(t,:) = shaped_spec(phi, ampl, freq_ax);
     end
 
     if nargin < 6
