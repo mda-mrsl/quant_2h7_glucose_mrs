@@ -106,7 +106,7 @@ xlim([-6, 60]);
 [~,inj_time] = min( abs(taxis) ); 
 
 % Add artifact annotation
-% annotation('arrow', [.2,.1],[.3,.3], 'Color','r', 'LineWidth',2);    % tile 3
+annotation('arrow', [.18,.1],[.6,.6], 'Color','r', 'LineWidth',2);    % tile 3
 text(0.01,.9, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
 box on; 
 
@@ -142,6 +142,8 @@ grid on;
 % ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
 text(0.01,.9, 'C', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
 title('Two-Lorentzian Simulation', 'FontSize',fontsize);
+annotation('arrow', [.18,.1],[.12,.12], 'Color','r', 'LineWidth',2);    % tile 3
+
 
 
 %% Show the constrained reconstruction in Panel D

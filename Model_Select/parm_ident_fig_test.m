@@ -41,7 +41,10 @@ for i=1:length(models)
     % popt_labels = popt_keys(n_spec_parms:k, models(i), data_set);
     this_tile = tile_indeces(i);
     cur_ax = nexttile(this_tile, [1,2]);
-    covar_img = cvses(n_spec_parms:k, n_spec_parms:k, models(i), data_set);
+    covar_img = cvses(n_spec_parms:k, n_spec_parms:k, models(i), :);
+    disp(size(covar_img))
+    covar_img = squeeze( mean(covar_img,4) );
+    disp(size(covar_img))
     imagesc( covar_img );
     axis square; 
     % clim(color_lim);
@@ -73,8 +76,8 @@ ax.CLim = [0,999];
 
 nexttile(8);
 ax = gca;
-ax.CLim = [0,0.0015];
+ax.CLim = [0,0.002];
 
 nexttile(10);
 ax = gca;
-ax.CLim = [0,0.05];
+ax.CLim = [0,0.20];
