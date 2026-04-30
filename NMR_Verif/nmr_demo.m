@@ -68,18 +68,20 @@ ppm_ax = ppm_ax - ppm_ax(max_loc) + 4.7;   % Shift HDO peak to 4.7 PPM
 
 
 %% Spectral fitting
-n_fits = 10;
+n_fits = 20;
 jbopts = optimset('display','off');
-guess = [ 1.5,4.7, 1, 0 ];
-lb    = [ .1,4.5,  0, -.5];
-ub    = [ 5 , 4.9, 5,  .5];
-guess = [guess(:)', 50*ones(1,n_conc*2)];
+guess = [4.7,10,  3.8,0.5];
+lb    = [4.6,5,   3.5,0.05]; 
+ub    = [4.8,200, 3.9,50];
+guess = [guess(:)', 15*ones(1,n_conc*2)];
 lb    = [lb(:)',      zeros(1,n_conc*2)];
 ub    = [ub(:)',   999*ones(1,n_conc*2)];
 bestresid = Inf; 
+fprintf('Beginning spectral fitting...\n');
 for i=1:n_fits
+    fprintf('\t%d / %d\n', i,n_fits);
     p0 = guess*10 .* rand(size(guess));
-    [fits, resid] = lsqnonlin(@(x) spec_obj(0,ppm_ax, concs, x, abs(specs)),...
+    [fits, resid] = lsqnonlin(@(x) hdo_glc_spec(x, ppm_ax, concs, abs(specs)),...
         p0, lb, ub, jbopts);
     if resid < bestresid
         bestresid = resid;
@@ -87,10 +89,12 @@ for i=1:n_fits
     end
 end
 popt = bestfits;
-[fit_specs, ind_peaks] = spec_obj(0, ppm_ax, concs, popt);
-
 hdos = popt(5:2:end);
 d7gs = popt(6:2:end);
+
+[fit_specs, ~,~] = hdo_glc_spec(popt, ppm_ax, concs);
+
+
 
 % Account for steady state magnetization
 fa = 85;
@@ -151,7 +155,7 @@ for i=1:n_conc
     plot(ppm_ax,nmr_specs(i,:), 'k-', 'LineWidth',0.75);
     hold on;
     plot(ppm_ax,specs(i,:), 'k-', 'LineWidth',2);
-    plot(ppm_ax,fit_specs(i,:), 'r-', 'LineWidth',1);
+    plot(ppm_ax,abs(fit_specs(i,:)), 'r-', 'LineWidth',1);
     hold off;
     xlim([-2,10])
     ylim([0,1]);
@@ -203,17 +207,17 @@ text(.05,.9, fit_na_anot, 'Units','normalized', 'FontSize',fontsize*0.8)
 r2s = 1;
 % r2s = 2.983;
 beta_frac = 0;
-x = [0, r2s,4.7, 1,0];
-ampl = [1,2];
-[~, ind_peaks] = single_spec(x, ampl, ppm_ax);
+x = [4.7,10, 3.6,1];
+ampl = [1,1.5];
+[~, ind_peaks] = hdo_glc_spec([x,ampl], ppm_ax, 0);
 
 figure('Position',[200, 538, 667, 298]);
 fontsize = 12;
 % plot(ppm_ax, ind_peaks(1,:)*sf_d7g, 'g-');
-plot(ppm_ax, ind_peaks(1,:), 'g-', 'DisplayName','Four Lorentzian Basis Shape');
+plot(ppm_ax, abs(ind_peaks(1,:)), 'g-', 'DisplayName','Four Lorentzian Basis Shape');
 hold on;
 % plot(ppm_ax, ind_peaks(2,:)*sf_hdo, 'b-');
-plot(ppm_ax, ind_peaks(2,:), 'b-', 'DisplayName','Single Lorentzian Shape');
+plot(ppm_ax, abs(ind_peaks(2,:)), 'b-', 'DisplayName','Single Lorentzian Shape');
 hold off;
 set(gca, 'XDir','reverse');
 xlabel('PPM', 'FontSize',15);
