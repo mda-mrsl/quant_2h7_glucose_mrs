@@ -2,7 +2,7 @@ close all;
 clear;
 
 addpath('../BrukerIO');
-addpath('./constr_spec_model_d');
+addpath('./constr_spec_model_e');
 
 show_figs = 'off'; % Turn 'off' or 'on' to show figures
 
@@ -19,7 +19,7 @@ n_time_avgs = 150; % About a minute of averaging
 t_inj = [3,3.5];  % Start and end of glucose infusion in minutes
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 50;
+n_fits = 1000;
 
 fig = figure('Name','Constrained recon summary', 'Position',[1038, 312, 748, 603], 'visible',show_figs);
 fig3 = tiledlayout(3,2, 'TileSpacing','tight', 'Padding','none');
@@ -39,7 +39,7 @@ for i = 1:length(data_dirs)
     % Kinetic constrained spectral fitting
     t_inj = 0.5;
     [specs,fit_specs, conc_curves,taxis,ppm_ax, popt,popt_key] = ...
-        constr_recon_mod_d(data_dir, n_time_avgs, line_broad, verbose, 0.5, n_fits);
+        constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, 0.5, n_fits);
     popts( i,: ) = popt(end-4:end);
     elapsed = toc;
     fprintf('\tFinished dataset %d / %d after %.0f min or %.2f hrs\n', i, length(data_dirs), elapsed/60, elapsed/60/60);
@@ -89,7 +89,7 @@ savefig(fig, 'popts_prelim.fig');
 
 
 %%
-save('kinetic_parms_modelD.mat',...
+save('kinetic_parms.mat',...
     'data_dirs', 'popts', 'popt_key');
 elapsed_time = toc;
 mins = elapsed_time / 60;
@@ -97,4 +97,4 @@ hrs = mins / 60;
 fprintf('Successfully wrote simulation data to disk!\nTotal runtime: %.0f min or %.2f hrs\n',...
     mins, hrs);
 
-figure8; 
+% figure8; 

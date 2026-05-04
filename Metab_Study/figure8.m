@@ -3,7 +3,7 @@ clear;
 
 % load('./kinetic_parms_20260109.mat');
 % load('./kinetic_parms_20260203.mat');
-load('./kinetic_parms_modelD.mat');
+load('./kinetic_parms.mat');
 
 %{
     Figure 8 -- Nov. 13 2025
