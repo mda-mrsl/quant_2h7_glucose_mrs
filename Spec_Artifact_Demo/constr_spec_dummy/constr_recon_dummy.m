@@ -36,14 +36,12 @@ Output:
     
     %% Run through constrained kinetic-spectral fitting
     % specs = abs(specs) / max(abs(specs), [], 'all');
-    tr = 1e7;
-    fa = .1;
-    acqp = [tr, fa];
+    sf_hdo = 0.78;
     
-    phi = {'NA-HDO_Conc.'; 'HDO-FWHM';'HDO-Loc'; 'D7G-Width';'D7G-Loc-Offset'};
-    phi_guess = [  0, 1.5,4.7,   1,0   ];
-    phi_lb    = [  0, .75,4.5,  .5,-.5 ];
-    phi_ub    = [100, 2.9,4.9, 3.0,.5  ];
+    phi = {'NA-HDO_Conc.'; 'HDO-Loc';'HDO-T2s'; 'D7G-Loc-Offset';'D7G-T2s-Fac'};
+    phi_guess = [  0, 4.7,5,   3.8,0.3   ];
+    phi_lb    = [  0, 4.6,1,   3.5,0.05 ];
+    phi_ub    = [100, 4.9,200, 3.9,50  ];
     
     theta     = {'Ampl.';'Mu'; 'Slope'};
     theta_guess = [  3, 0.01,   0.001 ];
@@ -58,18 +56,18 @@ Output:
     bestresid = Inf;
     for i=1:n_fits
         p0 = guess * 10 .* rand(size(guess));
-        [fits, resid] = lsqnonlin(@(x) spec_dummy_obj(x, taxis, ppm_ax, acqp, t_inj, specs),...
+        [fits, resid] = lsqnonlin(@(x) spec_dummy_obj(x, taxis, ppm_ax, sf_hdo, t_inj, specs),...
             p0, lb, ub, jbopts);
         if resid < bestresid
             bestresid = resid;
             popt = fits;
         end
     end
-    [fit_specs, conc_curves] = spec_dummy_obj(popt, taxis, ppm_ax, acqp, t_inj);
+    [fit_specs, conc_curves] = spec_dummy_obj(popt, taxis, ppm_ax, sf_hdo, t_inj);
     
     if verbose
         fig = figure('Name','Sample Spectral Fit', 'Position',[764,69,751,665]); 
-        plot_spectra(fig, specs, ppm_ax, fit_specs);
+        plot_spectra(fig, specs, ppm_ax, abs(fit_specs));
         
         figure('Name','Sample Kinetic Fits', 'Position',[165,289,560,251]);
         fontsize = 20;

@@ -1,6 +1,4 @@
 function [time_curves, ind_peaks] = dummy(vec, taxis, ~)
-    % fidelity = 6;  % <-- Points between measurements to model. Must be an even number
-
     %{
         Dummy model to check if we can do the good good recon on simulated
         data.

@@ -2,6 +2,7 @@
 % clc; 
 clear;
 
+addpath('./constr_spec_dummy');
 addpath('../BrukerIO');
 %{
     March 13, 2026
@@ -18,7 +19,7 @@ HDO peak. We can reproduce the effect in simulation.
 
 
 %% Panel A: spectral fitting to demonstrate the artifact in vivo
-na_conc = 12.24; % mM -- 15.3 * 0.8
+na_conc = 11.12; % mM -- 13.9 * 0.8
 n_time_avgs = 150; % About a minute of averaging
 t1_hdo = 250;  % ms
 t1_d7g = 60;   % ms
@@ -51,16 +52,18 @@ fa = str2double( pulse1{3} ); % degrees
 [n_specs,~] = size(specs);
 n_fits = 1;
 jbopts = optimset('display','off');
-guess = [1.5,4.7,   1,0];
-lb    = [0.1,4.5, .1,-.5];
-ub    = [  5,4.9,   5,.5];
-guess = [guess(:)', .5*ones(1,n_specs*2)];
+guess = [4.7,10,  3.8,0.5];
+lb    = [4.6,1,   3.5,0.05]; 
+ub    = [4.9,200, 3.9,50];
+guess = [guess(:)', 15*ones(1,n_specs*2)];
 lb    = [lb(:)',      zeros(1,n_specs*2)];
-ub    = [ub(:)',    75*ones(1,n_specs*2)]; 
-bestresid = Inf;
-for j=1:n_fits
+ub    = [ub(:)',   999*ones(1,n_specs*2)];
+bestresid = Inf; 
+fprintf('Beginning spectral fitting...\n');
+for i=1:n_fits
+    fprintf('\t%d / %d\n', i,n_fits);
     p0 = guess*10 .* rand(size(guess));
-    [fits, resid] = lsqnonlin(@(x) spec_obj(0,ppm_ax,taxis, x, abs(specs)),...
+    [fits, resid] = lsqnonlin(@(x) hdo_glc_spec(x, ppm_ax, taxis, abs(specs)),...
         p0, lb, ub, jbopts);
     if resid < bestresid
         bestresid = resid;
@@ -68,9 +71,9 @@ for j=1:n_fits
     end
 end
 popt = bestfits;
-fit_specs = spec_obj(0,ppm_ax, taxis, popt);
 hdos = popt(5:2:end);
 d7gs = popt(6:2:end);
+[fit_specs] = hdo_glc_spec(popt, ppm_ax, taxis);
 
 % Normalize to NA HDO and account for saturation effects
 na_auc = mean( hdos(taxis<0) );
@@ -92,7 +95,8 @@ plot(taxis, d7g_concs, 'go-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','[
 hold on;
 plot(taxis, hdo_concs, 'bo-', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','[HDO]');
 xlim([-3,60]);
-ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
+ylim([-0.5,20]);
+% ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
 hold off;
 grid on;
 % ylabel('Concentration (mM)', 'FontSize',fontsize);
@@ -112,12 +116,12 @@ box on;
 
 % Love me a cheeky little demo plot
 fig = figure('Name','In Vivo Spectra', 'Position',[715, 31, 560, 420]);
-plot_spectra(fig, specs, ppm_ax, fit_specs);
+plot_spectra(fig, specs, ppm_ax, abs(fit_specs));
 
 %% Show the assumed kinetics in Panel B
 % load('panelb_sim_20251106.mat');
 % load('panelb_sim_20260419.mat');
-load('panelb_sim.mat');
+load('artifact_sim_20260501.mat');
 
 nexttile(t, 2);
 plot(taxis, assumed_d7g, 'g-', 'LineWidth',2, 'DisplayName','[Glc.]');
@@ -126,43 +130,76 @@ plot(taxis, assumed_hdo, 'b-', 'LineWidth',2, 'DisplayName','[HDO]');
 
 hold off;
 xlim([-6, 60]);
-ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
+ylim([-0.5,20]);
+% ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
 grid on;
 legend('FontSize',fontsize/1.25, 'Location','North');
 % ylabel('Concentration (mM)', 'FontSize',fontsize);
 text(0.01,.9, 'B', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
-title('Simulation Ground Truth', 'FontSize',fontsize);
+title('Simulation with Perturbed Spectrum', 'FontSize',fontsize);
 
 
 %% Show the naive reconstruction in Panel C
+% Fit kinetic model to finish out analysis
+n_fits = 10;
+jbopts = optimset('display','off');
+guess = [3, .006, 0.2];
+lb    = [0,    0,   0]; 
+ub    = [Inf, Inf, Inf];
+bestresid = Inf; 
+fprintf('Beginning kinetic fitting...\n');
+for i=1:n_fits
+    fprintf('\t%d / %d\n', i,n_fits);
+    p0 = guess*10 .* rand(size(guess));
+    [fits, resid] = lsqnonlin(@(x) dummy_obj(x, taxis, [fit_d7g;fit_hdo]),...
+        p0, lb, ub, jbopts);
+    if resid < bestresid
+        bestresid = resid;
+        bestfits = fits;
+    end
+end
+popt = bestfits;
+[fit_kin] = dummy(popt, taxis);
+
+% Plot some stuff
 nexttile(t,3);
-plot(taxis, fit_d7g, 'g-', 'LineWidth',2, 'MarkerSize',3, 'DisplayName','Fit [Glc.]');
+spec_l = plot(taxis, fit_d7g, 'go', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Spectral Amplitudes');
 hold on;
-plot(taxis, assumed_d7g, 'gx', 'MarkerSize',6, 'DisplayName','Assumed [Glc.]')
-plot(taxis, fit_hdo, 'b-', 'LineWidth',2, 'MarkerSize',3, 'DisplayName','Fit [HDO]');
-plot(taxis, assumed_hdo, 'bx', 'MarkerSize',6, 'DisplayName','Assumed [HDO]');
+pert_l = plot(taxis, assumed_d7g, 'gx', 'MarkerSize',6, 'DisplayName','Perturbed');
+est_l = plot(taxis, fit_kin(1,:), 'g-', 'LineWidth',2, 'DisplayName','Estimated');
+plot(taxis, fit_hdo, 'bo', 'LineWidth',1.25, 'MarkerSize',3, 'DisplayName','Estimated [HDO]');
+plot(taxis, assumed_hdo, 'bx', 'MarkerSize',6, 'DisplayName','Perturbed [HDO]');
+plot(taxis, fit_kin(2,:), 'b-', 'LineWidth',2, 'DisplayName','Kinetic Fit');
 hold off;
 xlim([-6, 60]);
 grid on;
-legend('FontSize', fontsize/1.5, 'Location','north'); 
-ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
+legend([pert_l, spec_l, est_l], 'FontSize',fontsize/1.5, 'Location','north'); 
+ylim([-0.2,20]);
+% ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
 text(0.01,.9, 'C', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
-title('Two-Lorentzian Simulation', 'FontSize',fontsize);
+title('Spectral Decomposition', 'FontSize',fontsize);
 annotation('arrow', [.065,.087],[.19,.13], 'Color','r', 'LineWidth',2);    % tile 3
 
 
 %% Show the constrained reconstruction in Panel D
 nexttile(t,4);
-plot(taxis, constr_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','Recon [Glc.]');
+plot(taxis, constr_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','Estimated [Glc.]');
 hold on; 
-plot(taxis, assumed_d7g, 'gx', 'MarkerSize',6, 'DisplayName','Assumed [Glc.]')
-plot(taxis, constr_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','Recon [HDO]');
-plot(taxis, assumed_hdo, 'bx', 'MarkerSize',6, 'DisplayName','Assumed [HDO]');
+plot(taxis, assumed_d7g, 'gx', 'MarkerSize',6, 'DisplayName','Perturbed [Glc.]')
+plot(taxis, constr_curves(2,:), 'b-', 'LineWidth',2, 'DisplayName','Estimated [HDO]');
+plot(taxis, assumed_hdo, 'bx', 'MarkerSize',6, 'DisplayName','Perturbed [HDO]');
 hold off;
 grid on;
 legend('FontSize', fontsize/1.5, 'Location','north'); 
-ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
+ylim([-0.5,20]);
+% ylim([min([d7g_concs,hdo_concs]-0.05,[],'all'), max([d7g_concs,hdo_concs],[],'all')*1.05]);
 text(0.01,.9, 'D', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
-title('Model Constrained Recon Simulation', 'FontSize',fontsize);
+title('Model-Constrained Spectral Decomposition', 'FontSize',fontsize);
 xlim([-6, 60]);
 
+
+%% Objective function for kinetic fitting
+function [resid] = dummy_obj(vec, taxis, concs)
+    resid = dummy(vec, taxis) - concs; 
+    resid = resid(:);
+end

@@ -1,63 +1,56 @@
-function [spec, ind_peaks] = shaped_spec(x, ampl, freq_ax)
-
+function [resid] = single_spec(fitvars, ppm_ax, taxis, data)
 %{
-    October 9, 2025
-
-For each peak, we need:
-- Amplitude
-- R2* factor
-- Peak location
-
-Inputs:
-    - x:         vector of peak parameters with following content
-                     [Noise floor, HDO FWHM, HDO loc, D7G R2* factor, D7G loc offset]
-    - ampl:      2-vector with representing AUC of each curve [HDO ampl, D7G ampl]
-    - freq_ax:   spectral freq. axis in PPM
-
-Outputs:
-    - spec:      the spectral shape specified by input parameters
-    - ind_peaks: individual fitted peaks [HDO; D7G] 
+    Objective function for spectral fitting.
+    
+    For a single spectrum pass a scalar to taxis.
 %}
 
-    spec_size = length(freq_ax);
+    ntp = length(taxis);
+    n_pnts = length(ppm_ax);
+    working_frq = 46.1005;
+    hz_ax = ppm_ax * working_frq;
 
-    % Data from fitting 2H7-glucose spectrum in preclinnical 7T MRI
-    d7g_peak_amps = [0.19, 0.17, 0.66, 0.71];
-    d7g_peak_locs = [5.24, 4.67, 3.75, 3.28];
-    d7g_peak_r2ss = [1.44, 0.56, 1.03, 1.25];
+    % Extract variables
+    hdo_loc_hz  = fitvars(1) * working_frq;
+    hdo_t2s     = fitvars(2) / 1000;
+    glc_off_hz  = fitvars(3) * working_frq;
+    glc_t2s_mult = fitvars(4);
+    hdo_r2s = 1 / hdo_t2s;
 
-    noise_floor = x(1);
-    hdo_width   = x(2); 
-    hdo_center  = x(3);
-    d7g_width   = x(4);
-    d7g_center  = x(5);
+    hdo_amps = fitvars(5:2:end);
+    glc_amps = fitvars(6:2:end);
 
-    hdo_ampl = ampl(1);
-    d7g_ampl = ampl(2);
+    % Glucose spectrum fit values fitted on 4/28/2026
+    g_amps =  [0.5957, 0.8214, 0.2075, 0.1308];                                % Normalized peak heights
+    g_locs = ([-0.3530, 0.0107, 0.8708, 1.4845] * working_frq) + glc_off_hz;  % Peak frq offset in PPM
+    g_t2s  = ([22.5707, 13.9687, 17.8497, 11.5463]/1000 * glc_t2s_mult);  % T2s, convert ms to s
+    
+    % Iterate over all time points
+    g_r2s = 1./g_t2s;
+    specs = zeros(ntp, n_pnts);
+    for t = 1:ntp
+        % 1. HDO Peak (Single Complex Lorentzian)
+        hdo_spec = 1 ./ (hdo_r2s + 1j*2*pi*(hz_ax-hdo_loc_hz));
+        hdo_spec = hdo_amps(t) * hdo_spec / sum(abs(hdo_spec));
 
-    % Make the HDO spectrum
-    hdo_peak = zeros(1,spec_size);
-    freq = 2*pi*(freq_ax - hdo_center);
-    r2s = hdo_width;
-    hdo_peak(1,:) = r2s ./ sqrt(freq.^2 + r2s^2);  % Abs Lorentzian
-    % hdo_peak(1,:) = r2s ./ (freq.^2+r2s^2);          % Real Lorentzian
-    hdo_peak = hdo_ampl * hdo_peak / sum(hdo_peak, 'all'); 
-
-    % Make the D7G spectrum
-    d7g_peak = zeros( 1,spec_size );
-    for i = 1:length(d7g_peak_amps)
-        r2s = d7g_peak_r2ss(i) * d7g_width;
-        freq = 2*pi*(freq_ax - d7g_peak_locs(i) - d7g_center);
-
-        sub_peak = r2s ./ sqrt(freq.^2 + r2s^2);  % Abs Lorentzian 
-        % sub_peak = r2s ./ (freq.^2 + r2s^2);  % Real Lorentzian
-        sub_peak = d7g_peak_amps(i) * sub_peak / max(sub_peak);
-        d7g_peak = d7g_peak + sub_peak;
+        % 2. Glucose Peaks (Vectorized across all 4 peaks)
+        W = hz_ax - g_locs'; 
+        g_peaks = 1 ./ (g_r2s' + 1j*2*pi*W);
+        
+        % Normalize glucose to enforce relative peak amplitudes
+        g_peaks = g_peaks ./ max(abs(g_peaks), [], 2);
+        g_sum = g_amps * g_peaks;
+        
+        % Final Glucose Scaling
+        complex_glc = glc_amps(t) * g_sum / sum(abs(g_sum));
+        
+        specs(t, :) = hdo_spec + complex_glc;
     end
-    d7g_peak = d7g_ampl * d7g_peak / sum(d7g_peak,'all');
 
-    ind_peaks = [d7g_peak; hdo_peak];
-    spec = hdo_peak + d7g_peak;
-    spec( spec < noise_floor ) = noise_floor;
-
+    if nargin < 4
+        resid = specs;
+    else
+        resid = abs(specs) - abs(data);
+        resid = resid(:);
+    end
 end
