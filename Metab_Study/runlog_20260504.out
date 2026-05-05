@@ -1,0 +1,13 @@
+nohup: ignoring input
+[Warning: MATLAB has disabled some advanced graphics rendering features by
+switching to software OpenGL. For more information, click <a
+href="matlab:opengl('problems')">here</a>.] 
+Starting analysis with n_fits=1000...
+	Finished dataset 1 / 6 after 136 min or 2.27 hrs
+	Finished dataset 2 / 6 after 266 min or 4.43 hrs
+	Finished dataset 3 / 6 after 397 min or 6.61 hrs
+	Finished dataset 4 / 6 after 510 min or 8.49 hrs
+	Finished dataset 5 / 6 after 619 min or 10.32 hrs
+	Finished dataset 6 / 6 after 757 min or 12.61 hrs
+Successfully wrote simulation data to disk!
+Total runtime: 757 min or 12.61 hrs
