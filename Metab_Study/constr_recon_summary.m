@@ -2,9 +2,10 @@ close all;
 clear;
 
 addpath('../BrukerIO');
-addpath('./constr_spec_model_e');
+% addpath('./constr_spec_model_e');
+addpath('./constr_spec_model_d');
 
-show_figs = 'off'; % Turn 'off' or 'on' to show figures
+show_figs = 'on'; % Turn 'off' or 'on' to show figures
 
 %{
     Figure 8 -- Nov. 12 2025
@@ -19,7 +20,7 @@ n_time_avgs = 150; % About a minute of averaging
 t_inj = [3,3.5];  % Start and end of glucose infusion in minutes
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 1000;
+n_fits = 1;
 
 fig = figure('Name','Constrained recon summary', 'Position',[1038, 312, 748, 603], 'visible',show_figs);
 fig3 = tiledlayout(3,2, 'TileSpacing','tight', 'Padding','none');
@@ -38,8 +39,10 @@ for i = 1:length(data_dirs)
    
     % Kinetic constrained spectral fitting
     t_inj = 0.5;
+    % [specs,fit_specs, conc_curves,taxis,ppm_ax, popt,popt_key] = ...
+    %     constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, 0.5, n_fits);
     [specs,fit_specs, conc_curves,taxis,ppm_ax, popt,popt_key] = ...
-        constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, 0.5, n_fits);
+        constr_recon_mod_d(data_dir, n_time_avgs, line_broad, verbose, 0.5, n_fits);
     popts( i,: ) = popt(end-4:end);
     elapsed = toc;
     fprintf('\tFinished dataset %d / %d after %.0f min or %.2f hrs\n', i, length(data_dirs), elapsed/60, elapsed/60/60);
@@ -51,7 +54,7 @@ for i = 1:length(data_dirs)
     hold off; 
     grid on;
     xlim([-3,60]);
-    ylim([0,25]);
+    ylim([0,5*max(conc_curves(1,:))]);
     drawnow;
 end
 nexttile(1);
@@ -79,8 +82,15 @@ tiledlayout(1,5, 'TileSpacing','tight','Padding','tight');
 for parm_to_plot = 1:5
     nexttile;
     for i = 1:length(data_dirs)
+        if i==1 || i==4
+            marker = 'k+';
+        elseif i==2 || i==5
+            marker = 'k*';
+        else
+            marker = 'ko';
+        end
         hold on;
-        plot(rem(i+1,2)+1, popts(i,parm_to_plot), 'k^', 'MarkerSize',10);
+        plot(rem(i+1,2)+1, popts(i,parm_to_plot), marker, 'MarkerSize',10);
         xlim([0,3]);
         title(popt_key(parm_to_plot+5), 'FontSize',fontsize);
     end

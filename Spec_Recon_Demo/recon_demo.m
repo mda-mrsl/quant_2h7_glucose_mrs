@@ -3,6 +3,7 @@ clear;
 
 addpath('../BrukerIO');
 addpath('./constr_spec_model_e');
+% addpath('./constr_spec_model_d');
 
 %{
 Created: Nov. 11 2025
@@ -36,6 +37,8 @@ data_dir = fullfile('..\Raw_Data\InVivo_Control_3');
 t_inj = 0.5;
 [specs,fit_specs, conc_curves,taxis,ppm_ax, popt1,popt_key1] = ...
         constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, t_inj, n_fits);
+% [specs,fit_specs, conc_curves,taxis,ppm_ax, popt1,popt_key1] = ...
+%         constr_recon_mod_d(data_dir, n_time_avgs, line_broad, verbose, t_inj, n_fits);
 fit_specs = abs(fit_specs);
 plot(taxis, conc_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','[Glc.]');
 hold on;
@@ -90,6 +93,8 @@ method = readBrukerHeader( fullfile(data_dir,'method') );
 t_inj = 0.5;
 [specs,fit_specs, conc_curves,taxis,ppm_ax, popt2,popt_key2] = ...
         constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, t_inj, n_fits);
+% [specs,fit_specs, conc_curves,taxis,ppm_ax, popt2,popt_key2] = ...
+%         constr_recon_mod_d(data_dir, n_time_avgs, line_broad, verbose, t_inj, n_fits);
 fit_specs = abs(fit_specs);
 plot(taxis, conc_curves(1,:), 'g-', 'LineWidth',2, 'DisplayName','[Glc.]');
 hold on;

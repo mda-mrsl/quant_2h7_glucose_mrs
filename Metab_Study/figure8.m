@@ -3,7 +3,8 @@ clear;
 
 % load('./kinetic_parms_20260109.mat');
 % load('./kinetic_parms_20260203.mat');
-load('./kinetic_parms.mat');
+load('./kinetic_parms_20260504.mat');
+% load('./kinetic_parms.mat');
 
 %{
     Figure 8 -- Nov. 13 2025
@@ -37,7 +38,9 @@ if h
     p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    p_val = sprintf('p = %.3f',p);
+    % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('K_{glyc} (Hr^{-1})', 'FontSize',fontsize, 'FontWeight','bold');
 % ylim([0.05,0.3]);
@@ -55,13 +58,16 @@ plot(2*ones(1,3), kves(2,:), 'k^', 'MarkerSize',8);
 xlim([0,3]);
 y_sig = max(kves, [], 'all')*1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
+% [h,p] = ttest2(kves(1,:),kves(2,:), 'Tail','Left');
 [h,p] = ttest2(kves(1,:),kves(2,:));
 disp(p)
 if h
     p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    p_val = sprintf('p = %.3f',p);
+    % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('K_{ve} (Hr^{-1})', 'FontSize',fontsize, 'FontWeight','bold');
 % ylim([0.2,1.3]);
@@ -83,7 +89,9 @@ if h
     p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    p_val = sprintf('p = %.3f',p);
+    % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('v_{p}', 'FontSize',fontsize, 'FontWeight','bold');
 % ylim([0,0.1]);
