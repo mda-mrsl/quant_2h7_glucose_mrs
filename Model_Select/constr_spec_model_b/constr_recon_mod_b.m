@@ -127,10 +127,10 @@ Output:
     specs = abs(specs) / max(abs(specs), [], 'all');
     acqp = [tr, fa];
     
-    phi = {'NA-HDO_Conc.'; 'HDO-FWHM';'HDO-Loc'; 'D7G-Width';'D7G-Loc-Offset'};
-    phi_guess = [  0, 1.5,4.7,   1,0   ];
-    phi_lb    = [  0, .75,4.5,  .5,-.5 ];
-    phi_ub    = [100, 2.9,4.9, 3.0,.5  ];
+    phi = {'NA-HDO_Conc.'; 'HDO-Loc';'HDO-T2s'; 'D7G-Loc-Offset';'D7G-T2s-Fac'};
+    phi_guess = [  0, 4.7,5,   3.8,0.3   ];
+    phi_lb    = [  0, 4.6,1,   3.5,0.05 ];
+    phi_ub    = [100, 4.9,200, 3.9,50  ];
     
     theta = {'Ampl.';'Mu';'Tmax_1';'Vmax_3';'Vmax_4';'k5';'k56';'vb';'vef'};
     theta_guess = [ 3, 0.01, 0.001, 0.001,   0.001, 0.001,0.001,0.01, 0.5 ];
@@ -156,7 +156,7 @@ Output:
     
     if verbose
         fig = figure('Name','Sample Spectral Fit', 'Position',[764,69,751,665]); 
-        plot_spectra(fig, specs, ppm_ax, fit_specs);
+        plot_spectra(fig, specs, ppm_ax, abs(fit_specs));
         
         figure('Name','Sample Kinetic Fits', 'Position',[165,289,560,251]);
         fontsize = 20;

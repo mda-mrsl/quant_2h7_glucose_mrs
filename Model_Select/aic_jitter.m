@@ -9,7 +9,7 @@ The point: Using an information theoretic approach, the simplest model
 examined (modifed Tofts, model E) is the most parsimonious.
 %}
 
-load('./Sim_Data_Output_8/simulation_data.mat');
+load('./Sim_Data_Output_3/simulation_data.mat');
 n = 60;
 n_spec_parms = 5; % We only want to compare the kinetic model parameters
 [n_mod, n_data_set] = size(rsses);
