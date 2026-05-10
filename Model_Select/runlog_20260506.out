@@ -1,0 +1,40 @@
+nohup: ignoring input
+Beginning simulations with 1000 fit repeats...
+		Finished dataset 1 / 6      (104 min or 1.74 hrs)
+		Finished dataset 2 / 6      (208 min or 3.47 hrs)
+		Finished dataset 3 / 6      (309 min or 5.16 hrs)
+		Finished dataset 4 / 6      (412 min or 6.87 hrs)
+		Finished dataset 5 / 6      (515 min or 8.59 hrs)
+		Finished dataset 6 / 6      (619 min or 10.32 hrs)
+	Finished model 1 / 5
+		Finished dataset 1 / 6      (708 min or 11.80 hrs)
+		Finished dataset 2 / 6      (797 min or 13.28 hrs)
+		Finished dataset 3 / 6      (875 min or 14.58 hrs)
+		Finished dataset 4 / 6      (963 min or 16.05 hrs)
+		Finished dataset 5 / 6      (1048 min or 17.46 hrs)
+		Finished dataset 6 / 6      (1142 min or 19.03 hrs)
+	Finished model 2 / 5
+		Finished dataset 1 / 6      (1216 min or 20.27 hrs)
+		Finished dataset 2 / 6      (1304 min or 21.73 hrs)
+		Finished dataset 3 / 6      (1384 min or 23.07 hrs)
+		Finished dataset 4 / 6      (1472 min or 24.53 hrs)
+		Finished dataset 5 / 6      (1551 min or 25.86 hrs)
+		Finished dataset 6 / 6      (1635 min or 27.26 hrs)
+	Finished model 3 / 5
+		Finished dataset 1 / 6      (1663 min or 27.71 hrs)
+		Finished dataset 2 / 6      (1693 min or 28.22 hrs)
+		Finished dataset 3 / 6      (1720 min or 28.66 hrs)
+		Finished dataset 4 / 6      (1748 min or 29.13 hrs)
+		Finished dataset 5 / 6      (1776 min or 29.59 hrs)
+		Finished dataset 6 / 6      (1805 min or 30.09 hrs)
+	Finished model 4 / 5
+		Finished dataset 1 / 6      (1875 min or 31.25 hrs)
+		Finished dataset 2 / 6      (1940 min or 32.33 hrs)
+		Finished dataset 3 / 6      (2004 min or 33.40 hrs)
+		Finished dataset 4 / 6      (2060 min or 34.33 hrs)
+		Finished dataset 5 / 6      (2117 min or 35.28 hrs)
+		Finished dataset 6 / 6      (2187 min or 36.45 hrs)
+	Finished model 5 / 5
+Finished! Total runtime: 36.45 hrs or 2187.04 min
+
+Saved to folder: ./Sim_Data_Output/simulation_data.mat
