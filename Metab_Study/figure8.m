@@ -102,3 +102,24 @@ ax.XTickLabels = labels;
 ax.XAxis.FontSize = fontsize;
 ax.XAxis.FontWeight = 'bold';
 
+
+%% Print some data for a prospective study with 80% power
+kglyc_means = mean(kgs, 2);
+kve_means = mean(kves, 2);
+vp_means = mean(vps, 2); 
+
+% Source: Sample size, power and effect size revisited: simplified and
+% practical approaches in pre-clinical, clinical and laboratory studies
+% Serdar et al., Biochem Med; 2020
+d = kglyc_means(2) - kglyc_means(1);
+r = 1;
+sigma = std(kgs, [], 'all');
+n_animals = (r+1) * (1.96+0.84)^2 * sigma^2 / ( r*d^2 );
+
+fprintf('Parameter Means --- Healthy || Tumor\n');
+fprintf('Kglyc:              %.2f        %.2f\n', kglyc_means(1), kglyc_means(2));
+fprintf('Kve:                %.2f        %.2f\n', kve_means(1), kve_means(2));
+fprintf('Vp:                 %.2e    %.2e\n', vp_means(1), vp_means(2));
+fprintf('\n');
+fprintf('Samples needed for 80%% power on Kglc difference: %d\n', ceil(n_animals));
+

@@ -19,7 +19,6 @@ examined (modifed Tofts, model E) is the most parsimonious.
 
 
 models = [1,2,3,4,5];
-data_set = 4;
 color_lim = [0,1];
 load('ident_data.mat');
 
