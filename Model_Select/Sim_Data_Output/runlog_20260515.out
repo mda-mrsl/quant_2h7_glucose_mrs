@@ -1,0 +1,43 @@
+nohup: ignoring input
+Starting parallel pool (parpool) using the 'local' profile ...
+Connected to parallel pool with 20 workers.
+Beginning simulations with 1000 fit repeats and 20 CPUs...
+		Finished dataset 1 / 6      (7 min or 0.12 hrs)
+		Finished dataset 2 / 6      (15 min or 0.24 hrs)
+		Finished dataset 3 / 6      (22 min or 0.37 hrs)
+		Finished dataset 4 / 6      (28 min or 0.46 hrs)
+		Finished dataset 5 / 6      (34 min or 0.56 hrs)
+		Finished dataset 6 / 6      (41 min or 0.68 hrs)
+	Finished model 1 / 5
+		Finished dataset 1 / 6      (49 min or 0.82 hrs)
+		Finished dataset 2 / 6      (57 min or 0.96 hrs)
+		Finished dataset 3 / 6      (65 min or 1.09 hrs)
+		Finished dataset 4 / 6      (74 min or 1.23 hrs)
+		Finished dataset 5 / 6      (82 min or 1.37 hrs)
+		Finished dataset 6 / 6      (90 min or 1.51 hrs)
+	Finished model 2 / 5
+		Finished dataset 1 / 6      (98 min or 1.63 hrs)
+		Finished dataset 2 / 6      (104 min or 1.74 hrs)
+		Finished dataset 3 / 6      (112 min or 1.86 hrs)
+		Finished dataset 4 / 6      (119 min or 1.99 hrs)
+		Finished dataset 5 / 6      (127 min or 2.11 hrs)
+		Finished dataset 6 / 6      (134 min or 2.24 hrs)
+	Finished model 3 / 5
+		Finished dataset 1 / 6      (138 min or 2.29 hrs)
+		Finished dataset 2 / 6      (140 min or 2.34 hrs)
+		Finished dataset 3 / 6      (144 min or 2.40 hrs)
+		Finished dataset 4 / 6      (147 min or 2.45 hrs)
+		Finished dataset 5 / 6      (150 min or 2.50 hrs)
+		Finished dataset 6 / 6      (153 min or 2.56 hrs)
+	Finished model 4 / 5
+		Finished dataset 1 / 6      (157 min or 2.61 hrs)
+		Finished dataset 2 / 6      (160 min or 2.67 hrs)
+		Finished dataset 3 / 6      (164 min or 2.73 hrs)
+		Finished dataset 4 / 6      (167 min or 2.79 hrs)
+		Finished dataset 5 / 6      (170 min or 2.84 hrs)
+		Finished dataset 6 / 6      (174 min or 2.90 hrs)
+	Finished model 5 / 5
+Parallel pool using the 'Processes' profile is shutting down.
+Finished! Total runtime: 2.91 hrs or 174.35 min
+
+Saved to folder: ./Sim_Data_Output/simulation_data.mat

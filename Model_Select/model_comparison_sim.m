@@ -21,8 +21,8 @@ Saves to an output directory called
 n_time_avgs = 150; % About a minute of averaging
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 2;
-n_workers = 2;  % <-- How much parallelization do you want to use? n_workers <= n_fits 
+n_fits = 1000;
+n_workers = 20;  % <-- How much parallelization do you want to use? n_workers <= n_fits 
 
 show_figs = 0; % Turn 'off' to save figs, 'on' to see them, or 0 to not render previews
 
