@@ -1,0 +1,133 @@
+close all;
+% clc; 
+clear;
+
+addpath('./constr_spec_dummy');
+addpath('../BrukerIO');
+%{
+    May 15, 2026
+
+Need to make the point obnoxiously clear. Going for a kind of flowcharty
+type thing. 
+
+The point:
+    We encounter a weird HDO spike in some of our reconstructions. It's
+tempting to believe that there's some physiological response happening, but
+it's actually an artifact from misattributing the sharp glucose rise to the
+HDO peak. We can reproduce the effect in simulation. 
+%}
+
+fontsize = 15;
+load('./artifact_sim_20260515.mat');
+
+
+%% Step 1: Show the simulation ground truth
+figure('Name','Ground Truth - Kinetics', 'Position',[287, 664, 489, 250]);
+plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1.25);
+hold on;
+plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1);
+hold off;
+grid on;
+xlim([-4,61]);
+ylim([-1,20]);
+xlabel('Time (min)', 'FontSize',fontsize);
+ylabel('Concentration (mM)', 'FontSize',fontsize);
+
+figure('Name','Grount Truth - Spectra', 'Position',[784, 668, 380, 310]);
+t = tiledlayout(2,2, 'TileSpacing','tight', 'Padding','none');
+norm_factor = max( abs(assumed_specs), [], 'all' );
+assumed_specs = assumed_specs / norm_factor;
+noisy_specs = noisy_specs / norm_factor;
+ind_assumed_specs = ind_assumed_specs / norm_factor / 1.5;
+idx = [1, 6, 50, length(taxis)];
+for i=1:4
+    nexttile;
+    plot( ppm_ax, abs(assumed_specs(idx(i),:)), 'k-', 'LineWidth',2);
+    hold on;
+    plot( ppm_ax, squeeze(abs(ind_assumed_specs(2,idx(i),:))), 'b-', 'LineWidth',1 );
+    plot( ppm_ax, squeeze(abs(ind_assumed_specs(1,idx(i),:))), 'g-', 'LineWidth',1 );
+    hold off;
+    ax = gca;
+    xlim([-2,10]);
+    set(ax, 'XDir','reverse');
+    ax.XTick = [];
+    ax.YTick = [];
+    ylim([0,1.15]);
+    time_note = sprintf('%d min', ceil(taxis(idx(i))));
+    time_note = text(-1.75,1.075, time_note, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+end
+
+
+%% Step 2: The spectral, then kinetic approach sucks butt
+figure('Name','Separate - Spectra', 'Position',[337, 308, 380, 310]);
+t = tiledlayout(2,2, 'TileSpacing','tight', 'Padding','none');
+cntl_specs = cntl_specs / norm_factor;
+for i=1:4
+    nexttile;
+    residual = abs(noisy_specs(idx(i),:)) - abs(cntl_specs(idx(i),:));
+    plot( ppm_ax, abs(noisy_specs(idx(i),:)), 'k-', 'LineWidth',2);
+    hold on;
+    plot( ppm_ax, abs(cntl_specs(idx(i),:)), 'r-', 'LineWidth',1 );
+    plot( ppm_ax, residual, 'g-', 'LineWidth',0.75 );
+    hold off;
+    ax = gca;
+    xlim([-2,10]);
+    set(ax, 'XDir','reverse');
+    ax.XTick = [];
+    ax.YTick = [];
+    ylim([-0.05,1.15]);
+    time_note = sprintf('%d min', ceil(taxis(idx(i))));
+    time_note = text(-1.75,1.075, time_note, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+end
+
+figure('Name','Separate - Kinetics', 'Position',[254, 34, 489, 250]);
+plot(taxis, cntl_kinetics(2,:), 'b.', 'LineWidth',1.25);
+hold on;
+plot(taxis, cntl_kinetics(1,:), 'g.', 'LineWidth',1);
+plot(taxis, cntl_fits(1,:), 'g-', 'LineWidth',1);
+plot(taxis, cntl_fits(2,:), 'b-', 'LineWidth',1);
+plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1);
+plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1);
+hold off;
+grid on;
+xlim([-4,61]);
+ylim([-1,20]);
+xlabel('Time (min)', 'FontSize',fontsize);
+ylabel('Concentration (mM)', 'FontSize',fontsize);
+
+
+%% Step 3: The combined spectral-kinetic approach is the best you're going to get
+figure('Name','Combined - Spectra', 'Position',[777, 307, 380, 310]);
+t = tiledlayout(2,2, 'TileSpacing','tight', 'Padding','none');
+constr_specs = constr_specs / norm_factor;
+for i=1:4
+    nexttile;
+    residual = abs(noisy_specs(idx(i),:)) - abs(constr_specs(idx(i),:));
+    plot( ppm_ax, abs(noisy_specs(idx(i),:)), 'k-', 'LineWidth',2);
+    hold on;
+    plot( ppm_ax, abs(constr_specs(idx(i),:)), 'r-', 'LineWidth',1 );
+    plot( ppm_ax, residual, 'g-', 'LineWidth',0.75 );
+    hold off;
+    ax = gca;
+    xlim([-2,10]);
+    set(ax, 'XDir','reverse');
+    ax.XTick = [];
+    ax.YTick = [];
+    ylim([-0.05,1.15]);
+    time_note = sprintf('%d min', ceil(taxis(idx(i))));
+    time_note = text(-1.75,1.075, time_note, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+end
+
+figure('Name','Combined - Kinetics', 'Position',[755, 39, 489, 250]);
+plot(taxis, constr_fits(2,:), 'b-', 'LineWidth',1.25);
+hold on;
+plot(taxis, constr_fits(1,:), 'g-', 'LineWidth',1);
+plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1);
+plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1);
+hold off;
+grid on;
+xlim([-4,61]);
+ylim([-1,20]);
+xlabel('Time (min)', 'FontSize',fontsize);
+ylabel('Concentration (mM)', 'FontSize',fontsize);
+

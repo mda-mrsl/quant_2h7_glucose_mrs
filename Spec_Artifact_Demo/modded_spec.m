@@ -1,4 +1,4 @@
-function [resid] = modded_spec(fitvars, ppm_ax, taxis, data)
+function [resid, ind_peaks] = modded_spec(fitvars, ppm_ax, taxis, data)
 %{
     Objective function for spectral fitting.
     
@@ -32,6 +32,7 @@ function [resid] = modded_spec(fitvars, ppm_ax, taxis, data)
     % Iterate over all time points
     g_r2s = 1./g_t2s;
     specs = zeros(ntp, n_pnts);
+    ind_peaks = zeros(2, ntp, n_pnts);
     for t = 1:ntp
         % 1. HDO Peak (Single Complex Lorentzian)
         hdo_spec = 1 ./ (hdo_r2s + 1j*2*pi*(hz_ax-hdo_loc_hz));
@@ -49,6 +50,7 @@ function [resid] = modded_spec(fitvars, ppm_ax, taxis, data)
         complex_glc = glc_amps(t) * g_sum / sum(abs(g_sum));
         
         specs(t, :) = hdo_spec + complex_glc;
+        ind_peaks(:, t, :) = [complex_glc; hdo_spec];
     end
 
     if nargin < 4
