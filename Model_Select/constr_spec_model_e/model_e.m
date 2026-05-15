@@ -1,4 +1,4 @@
-function [time_curves, ind_peaks] = model_e(vec, taxis, t_inj)
+function [time_curves] = model_e(vec, taxis, t_inj)
     % fidelity = 6;  % <-- Points between measurements to model. Must be an even number
 
     %{
@@ -7,7 +7,7 @@ function [time_curves, ind_peaks] = model_e(vec, taxis, t_inj)
     %}
 
     % vec = [m    mu   kve   kglyc   vb]
-    m   = vec(1) * 100;
+    m   = vec(1);
     mu  = vec(2);
     kve = vec(3);
     kg  = vec(4);
@@ -53,6 +53,6 @@ function [time_curves, ind_peaks] = model_e(vec, taxis, t_inj)
     end
 
     time_curves = [vb*S(1,:) + ve*S(2,:) ; ve*S(end,:)];
-    ind_peaks = [vb*S(1,:); ve*S(2,:); ve*S(end,:)];
+    % ind_peaks = [vb*S(1,:); ve*S(2,:); ve*S(end,:)];
 
 end

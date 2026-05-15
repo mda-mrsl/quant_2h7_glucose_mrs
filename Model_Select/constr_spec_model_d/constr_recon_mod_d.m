@@ -139,24 +139,37 @@ Output:
      
     theta = {'Ampl.';'Mu';'kve';'kglyc';'vb'};
     theta_guess = [ 3, 0.01,0.001,0.01,0.01];
-    theta_lb    = [ 1, 0,  0,     0,    0  ];
-    theta_ub    =[Inf, Inf, Inf, Inf,  0.1 ]; 
+    theta_lb    = [ .1, 0,  0,     0,    0  ];
+    theta_ub    =[Inf, Inf, Inf, Inf,   1 ]; 
 
     jbopts = optimset('display', 'off');
     guess = [phi_guess, theta_guess];
     lb    = [phi_lb, theta_lb];
     ub    = [phi_ub, theta_ub];
     
-    bestresid = Inf;
-    for i=1:n_fits
-        p0 = guess * 10 .* rand(size(guess));
+    % bestresid = Inf;
+    % for i=1:n_fits
+    %     p0 = guess * 10 .* rand(size(guess));
+    %     [fits, resid] = lsqnonlin(@(x) spec_mod_d_obj(x, taxis, ppm_ax, acqp, t_inj, specs),...
+    %         p0, lb, ub, jbopts);
+    %     if resid < bestresid
+    %         bestresid = resid;
+    %         popt = fits;
+    %     end
+    % end
+
+    all_fits = cell(n_fits,1);
+    all_resids = zeros(n_fits,1);
+    parfor i=1:n_fits
+        p0_local = guess * 10 .* rand(size(guess));
         [fits, resid] = lsqnonlin(@(x) spec_mod_d_obj(x, taxis, ppm_ax, acqp, t_inj, specs),...
-            p0, lb, ub, jbopts);
-        if resid < bestresid
-            bestresid = resid;
-            popt = fits;
-        end
+            p0_local, lb, ub, jbopts);
+        all_fits{i} = fits;
+        all_resids(i) = resid;
     end
+    [~,idx] = min(all_resids);
+    popt = all_fits{idx};
+
     [fit_specs, conc_curves] = spec_mod_d_obj(popt, taxis, ppm_ax, acqp, t_inj);
     
     if verbose

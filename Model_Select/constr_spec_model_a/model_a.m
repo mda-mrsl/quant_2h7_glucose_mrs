@@ -38,7 +38,6 @@ function [time_curves] = model_a(vec, taxis, t_inj)
     if taxis(start) < 0
         start = start + 1;  % Start = idx of first time point after the infusion
     end
-
     m_partial = taxis(start) * m / tf; 
 
     ntp = length(taxis); 

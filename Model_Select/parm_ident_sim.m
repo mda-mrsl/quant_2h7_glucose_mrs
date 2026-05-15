@@ -1,5 +1,4 @@
 clear;
-close all;
 
 addpath('../BrukerIO');
 addpath('./constr_spec_model_a');
@@ -15,7 +14,7 @@ The point: These are big models, and identifiability is too low for the
 most complex of them.
 %}
 
-n_time_avgs = 300;
+n_time_avgs = 150;
 line_broad = 15;
 
 
@@ -24,13 +23,17 @@ tic;
 data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
              'InVivo_Control_2', 'InVivo_DAOY_2',...
              'InVivo_Control_3', 'InVivo_DAOY_3'};
-load('./Sim_Data_Output/simulation_data.mat');
+load('./Sim_Data_Output_1/simulation_data.mat');
 % load('./Sim_Data_Output_8/simulation_data.mat');
 % model_funcs = {@model_a, @model_b, @model_c, @model_d, @model_e};
+% popt_keys = strings(16, length(model_funcs), length(data_dirs));
+% cvses = zeros(16,16, length(model_funcs), length(data_dirs));
 model_funcs = {@spec_mod_a_obj,@spec_mod_b_obj,@spec_mod_c_obj,@spec_mod_d_obj,@spec_mod_e_obj};
 popt_keys = strings(16, length(model_funcs), length(data_dirs));
 cvses = zeros(16,16, length(model_funcs), length(data_dirs));
 skewing_angles = zeros(length(model_funcs), length(data_dirs));
+tic;
+fprintf('Starting parameter identifiability calculations...\n'); 
 for j = 1:length(model_funcs)
 
     model_func = model_funcs{j};
@@ -70,6 +73,8 @@ for j = 1:length(model_funcs)
         acqp = [tr, fa];
         popt = squeeze( popts(j,i, 1:k) );  % First 5 elements are spectral
         popt_key = squeeze( popts_key(j,i, 1:k) );
+        % popt = squeeze( popts(j,i, 6:k) );
+        % popt_key = squeeze( popts_key(j,i, 6:k) );
         kinetic_model = @(x) model_func(x, taxis, freq_ax, acqp);
         
         J = jacobianest( kinetic_model,popt  );
@@ -106,6 +111,9 @@ for j = 1:length(model_funcs)
         set( cur_ax, 'YTick',1:length(popt_key), 'YTickLabel',popt_key );
         xtickangle(cur_ax, 90);
         drawnow;
+
+        elapsed = toc;
+        fprintf('\t\tFinished dataset %d / %d      (%.0f min or %.2f hrs)\n', i, length(data_dirs), elapsed/60, elapsed/60/60);
     end
     nexttile(ident_fig,1);
     title('Healthy Models', 'FontSize',fontsize);
@@ -119,6 +127,8 @@ for j = 1:length(model_funcs)
     clim(color_lim);
     % save_file = sprintf('./%s/%s.fig', folder_name, figure_title);
     % savefig(full_fig, save_file);
+    fprintf('\tFinished model %d / %d\n', j, length(model_funcs));
+
 end
 elapsed_time = toc; 
 fprintf('Analysis complete. Total time %.2f min.\n', elapsed_time/60);

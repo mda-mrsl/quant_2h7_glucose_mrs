@@ -142,16 +142,29 @@ Output:
     lb    = [phi_lb, theta_lb];
     ub    = [phi_ub, theta_ub];
     
-    bestresid = Inf;
-    for i=1:n_fits
-        p0 = guess * 10 .* rand(size(guess));
-        [fits, resid] = lsqnonlin(@(x) spec_mod_a_obj(x, taxis, ppm_ax, acqp, t_inj, specs),...
-            p0, lb, ub, jbopts);
-        if resid < bestresid
-            bestresid = resid;
-            popt = fits;
-        end
+    % bestresid = Inf;
+    % for i=1:n_fits
+    %     p0 = guess * 10 .* rand(size(guess));
+    %     [fits, resid] = lsqnonlin(@(x) spec_mod_a_obj(x, taxis, ppm_ax, acqp, t_inj, specs),...
+    %         p0, lb, ub, jbopts);
+    %     if resid < bestresid
+    %         bestresid = resid;
+    %         popt = fits;
+    %     end
+    % end
+
+    all_fits = cell(n_fits,1);
+    all_resids = zeros(n_fits,1);
+    parfor i=1:n_fits
+        p0_local = guess * 10 .* rand(size(guess));
+        [fits, resid] = lsqnonlin(@(x) spec_mod_e_obj(x, taxis, ppm_ax, acqp, t_inj, specs),...
+            p0_local, lb, ub, jbopts);
+        all_fits{i} = fits;
+        all_resids(i) = resid;
     end
+    [~,idx] = min(all_resids);
+    popt = all_fits{idx};
+
     [fit_specs, conc_curves] = spec_mod_a_obj(popt, taxis, ppm_ax, acqp, t_inj);
     
     if verbose

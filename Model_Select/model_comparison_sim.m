@@ -18,10 +18,11 @@ figure6.m for different analyses.
 Saves to an output directory called 
 %}
 
-n_time_avgs = 300; % About a minute of averaging
+n_time_avgs = 150; % About a minute of averaging
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 1000;
+n_fits = 2;
+n_workers = 2;  % <-- How much parallelization do you want to use? n_workers <= n_fits 
 
 show_figs = 0; % Turn 'off' to save figs, 'on' to see them, or 0 to not render previews
 
@@ -44,8 +45,20 @@ while exist(folder_name, 'dir')
 end
 mkdir(folder_name);
 
+
+poolObj = gcp('nocreate');
+if isempty(poolObj)
+    parpool('local', n_workers);
+else
+    if poolObj.NumWorkers ~= n_workers
+        delete(poolObj);
+        parpool('local', n_workers);
+    end
+end
+
+
 tic;
-fprintf('Beginning simulations with %d fit repeats...\n', n_fits);
+fprintf('Beginning simulations with %d fit repeats and %d CPUs...\n', n_fits, n_workers);
 popts = zeros(length(reconstructions),length(data_dirs),16);
 popts_key = strings( size(popts) );
 rsses = zeros( length(reconstructions),length(data_dirs) );
@@ -106,6 +119,7 @@ for j = 1:length(reconstructions)
         elapsed = toc;
         fprintf('\t\tFinished dataset %d / %d      (%.0f min or %.2f hrs)\n', i, length(data_dirs), elapsed/60, elapsed/60/60);
     end
+    
     if isstring(show_figs) || ischar(show_figs)
         nexttile(recon_fig,1);
         title('Healthy Models', 'FontSize',fontsize);
@@ -123,6 +137,9 @@ for j = 1:length(reconstructions)
     end
         fprintf('\tFinished model %d / %d\n', j, length(reconstructions));
 end
+
+delete( gcp('nocreate') );
+
 
 save_file = sprintf('./%s/simulation_data.mat', folder_name);
 save(save_file, 'popts', 'popts_key', 'rsses');

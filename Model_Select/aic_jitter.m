@@ -1,5 +1,4 @@
 clear;
-close all; 
 clc; 
 
 %{
@@ -9,7 +8,8 @@ The point: Using an information theoretic approach, the simplest model
 examined (modifed Tofts, model E) is the most parsimonious.
 %}
 
-load('./Sim_Data_Output/simulation_data.mat');
+%% AIC plot
+load('./Sim_Data_Output_1/simulation_data.mat');
 n = 60;
 n_spec_parms = 5; % We only want to compare the kinetic model parameters
 [n_mod, n_data_set] = size(rsses);
@@ -49,6 +49,23 @@ ax = gca;
 ax.XTickLabels = model_labels;
 xlabel('Candidate Model', 'FontSize',fontsize);
 
+
+%% RSS Plot
+figure('Name','Paper Figure 6', 'Position',[971, 243, 471, 420]);
+fontsize = 20;
+% model_labels = {'','A','B','C','D','E',''};
+model_labels = {'A','B','C','D','E'};
+
+boxchart(rsses');
+hold on; 
+for g = 1:5
+    jx = g + (rand(6,1) - 0.5) * 0.3;
+    scatter(jx, rsses(g,:), 'MarkerEdgeColor','k', 'LineWidth',1, 'MarkerFaceColor','k');
+end
+grid on;
+ylabel('RSS', 'FontSize',fontsize);
+ax = gca; 
+ax.XTickLabels = model_labels;
 
 
 
