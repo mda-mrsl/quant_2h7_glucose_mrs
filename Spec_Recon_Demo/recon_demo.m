@@ -19,8 +19,8 @@ t1_hdo = 250;  % ms
 t1_d7g = 35;   % ms
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 5;
-times_to_plot = [1,5,30,56];
+n_fits = 20;
+times_to_plot = [1,6,30,56];
 
 
 fig7 = figure('Name','Paper Figure 7', 'Position',[42, 136, 1578, 726]);
