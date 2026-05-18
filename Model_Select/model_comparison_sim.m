@@ -15,7 +15,10 @@ Script to analyze the practical identifiability of model parameters. This
 writes a data file that will eventually be read in by figure5.m and
 figure6.m for different analyses. 
 
-Saves to an output directory called 
+Saves to an output directory called Sim_Data_Output
+
+remote run command:
+nohup matlab -batch 'constr_recon_summary; exit;' >> run_log.out 2>&1 &
 %}
 
 n_time_avgs = 150; % About a minute of averaging

@@ -23,15 +23,16 @@ load('./artifact_sim_20260515.mat');
 
 %% Step 1: Show the simulation ground truth
 figure('Name','Ground Truth - Kinetics', 'Position',[287, 664, 489, 250]);
-plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1.25);
+plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1.25, 'DisplayName','[HDO]');
 hold on;
-plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1);
+plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1, 'DisplayName','[Glc.]');
 hold off;
 grid on;
 xlim([-4,61]);
 ylim([-1,20]);
 xlabel('Time (min)', 'FontSize',fontsize);
 ylabel('Concentration (mM)', 'FontSize',fontsize);
+legend('FontSize',fontsize/1.1, 'Location','northwest');
 
 figure('Name','Grount Truth - Spectra', 'Position',[784, 668, 380, 310]);
 t = tiledlayout(2,2, 'TileSpacing','tight', 'Padding','none');
@@ -65,10 +66,10 @@ cntl_specs = cntl_specs / norm_factor;
 for i=1:4
     nexttile;
     residual = abs(noisy_specs(idx(i),:)) - abs(cntl_specs(idx(i),:));
-    plot( ppm_ax, abs(noisy_specs(idx(i),:)), 'k-', 'LineWidth',2);
+    plot( ppm_ax, abs(noisy_specs(idx(i),:)), 'k-', 'LineWidth',2, 'DisplayName','Sim. Data');
     hold on;
-    plot( ppm_ax, abs(cntl_specs(idx(i),:)), 'r-', 'LineWidth',1 );
-    plot( ppm_ax, residual, 'g-', 'LineWidth',0.75 );
+    plot( ppm_ax, abs(cntl_specs(idx(i),:)), 'r-', 'LineWidth',1, 'DisplayName','Spectral Fit' );
+    plot( ppm_ax, residual, 'g-', 'LineWidth',0.75, 'DisplayName','Residual' );
     hold off;
     ax = gca;
     xlim([-2,10]);
@@ -79,21 +80,25 @@ for i=1:4
     time_note = sprintf('%d min', ceil(taxis(idx(i))));
     time_note = text(-1.75,1.075, time_note, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
 end
+nexttile(1);
+legend('FontSize',fontsize/1.5, 'Location','northwest');
+
 
 figure('Name','Separate - Kinetics', 'Position',[254, 34, 489, 250]);
-plot(taxis, cntl_kinetics(2,:), 'b.', 'LineWidth',1.25);
+ampl_fit = plot(taxis, cntl_kinetics(2,:), 'b.', 'LineWidth',1.25, 'DisplayName','Fitted Amplitudes');
 hold on;
 plot(taxis, cntl_kinetics(1,:), 'g.', 'LineWidth',1);
 plot(taxis, cntl_fits(1,:), 'g-', 'LineWidth',1);
-plot(taxis, cntl_fits(2,:), 'b-', 'LineWidth',1);
+kin_fit = plot(taxis, cntl_fits(2,:), 'b-', 'LineWidth',1, 'DisplayName','Kinetic Model Fit');
 plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1);
-plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1);
+sim_data = plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1, 'DisplayName','Sim Data');
 hold off;
 grid on;
 xlim([-4,61]);
 ylim([-1,20]);
 xlabel('Time (min)', 'FontSize',fontsize);
 ylabel('Concentration (mM)', 'FontSize',fontsize);
+legend([sim_data; ampl_fit; kin_fit], 'FontSize',fontsize/1.1, 'Location','northwest');
 
 
 %% Step 3: The combined spectral-kinetic approach is the best you're going to get
@@ -103,10 +108,10 @@ constr_specs = constr_specs / norm_factor;
 for i=1:4
     nexttile;
     residual = abs(noisy_specs(idx(i),:)) - abs(constr_specs(idx(i),:));
-    plot( ppm_ax, abs(noisy_specs(idx(i),:)), 'k-', 'LineWidth',2);
+    plot( ppm_ax, abs(noisy_specs(idx(i),:)), 'k-', 'LineWidth',2, 'DisplayName','Sim Data');
     hold on;
-    plot( ppm_ax, abs(constr_specs(idx(i),:)), 'r-', 'LineWidth',1 );
-    plot( ppm_ax, residual, 'g-', 'LineWidth',0.75 );
+    plot( ppm_ax, abs(constr_specs(idx(i),:)), 'r-', 'LineWidth',1, 'DisplayName','Constrained Fit' );
+    plot( ppm_ax, residual, 'g-', 'LineWidth',0.75, 'DisplayName','Residual' );
     hold off;
     ax = gca;
     xlim([-2,10]);
@@ -117,17 +122,20 @@ for i=1:4
     time_note = sprintf('%d min', ceil(taxis(idx(i))));
     time_note = text(-1.75,1.075, time_note, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
 end
+nexttile(1);
+legend('FontSize',fontsize/1.5, 'Location','northwest');
 
 figure('Name','Combined - Kinetics', 'Position',[755, 39, 489, 250]);
-plot(taxis, constr_fits(2,:), 'b-', 'LineWidth',1.25);
+est_kin = plot(taxis, constr_fits(2,:), 'b-', 'LineWidth',1.25, 'DisplayName','Estimated Kinetics');
 hold on;
 plot(taxis, constr_fits(1,:), 'g-', 'LineWidth',1);
 plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1);
-plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1);
+sim_data = plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1, 'DisplayName','Sim Data');
 hold off;
 grid on;
 xlim([-4,61]);
 ylim([-1,20]);
 xlabel('Time (min)', 'FontSize',fontsize);
 ylabel('Concentration (mM)', 'FontSize',fontsize);
+legend([sim_data; est_kin], 'FontSize',fontsize/1.1, 'Location','northwest');
 

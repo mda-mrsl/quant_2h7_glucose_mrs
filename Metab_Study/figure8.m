@@ -1,6 +1,7 @@
 % close all;
 clear;
 
+addpath('./constr_spec_model_e');
 % load('./kinetic_parms_20260109.mat');
 % load('./kinetic_parms_20260203.mat');
 load('./kinetic_parms_20260504.mat');
@@ -123,3 +124,12 @@ fprintf('Vp:                 %.2e    %.2e\n', vp_means(1), vp_means(2));
 fprintf('\n');
 fprintf('Samples needed for 80%% power on Kglc difference: %d\n', ceil(n_animals));
 
+
+%% Check to see if there are model-free metrics that can help us out
+figure();
+tiledlayout(3,2, 'TileSpacing','tight', 'Padding','tight');
+
+for i=1:6
+    nexttile; 
+    model_curves = 
+end
