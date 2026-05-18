@@ -26,8 +26,6 @@ data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
 load('./Sim_Data_Output_1/simulation_data.mat');
 % load('./Sim_Data_Output_8/simulation_data.mat');
 % model_funcs = {@model_a, @model_b, @model_c, @model_d, @model_e};
-% popt_keys = strings(16, length(model_funcs), length(data_dirs));
-% cvses = zeros(16,16, length(model_funcs), length(data_dirs));
 model_funcs = {@spec_mod_a_obj,@spec_mod_b_obj,@spec_mod_c_obj,@spec_mod_d_obj,@spec_mod_e_obj};
 popt_keys = strings(16, length(model_funcs), length(data_dirs));
 cvses = zeros(16,16, length(model_funcs), length(data_dirs));

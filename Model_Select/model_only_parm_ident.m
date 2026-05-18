@@ -16,7 +16,7 @@ tic;
 data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
              'InVivo_Control_2', 'InVivo_DAOY_2',...
              'InVivo_Control_3', 'InVivo_DAOY_3'};
-load('./Sim_Data_Output/simulation_data.mat');
+load('./Sim_Data_Output_1/simulation_data.mat');
 
 model_funcs = {@model_a,@model_b,@model_c,@model_d,@model_e};
 popt_keys = strings(10, length(model_funcs), length(data_dirs));
@@ -141,7 +141,7 @@ for i=1:5
     this_tile = tile_indeces(i);
     cur_ax = nexttile(this_tile, [1,2]);
     covar_img = cvses(n_spec_parms:k, n_spec_parms:k, models(i), :);
-    covar_img = squeeze( median(covar_img,4) );
+    covar_img = squeeze( mean(covar_img,4) );
     imagesc( covar_img );
     axis square; 
     clim(color_lim);
