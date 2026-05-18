@@ -1,0 +1,43 @@
+nohup: ignoring input
+Starting parallel pool (parpool) using the 'local' profile ...
+Connected to parallel pool with 20 workers.
+Beginning simulations with 10000 fit repeats and 20 CPUs...
+		Finished dataset 1 / 6      (67 min or 1.11 hrs)
+		Finished dataset 2 / 6      (140 min or 2.34 hrs)
+		Finished dataset 3 / 6      (213 min or 3.56 hrs)
+		Finished dataset 4 / 6      (271 min or 4.52 hrs)
+		Finished dataset 5 / 6      (333 min or 5.55 hrs)
+		Finished dataset 6 / 6      (400 min or 6.66 hrs)
+	Finished model 1 / 5
+		Finished dataset 1 / 6      (481 min or 8.02 hrs)
+		Finished dataset 2 / 6      (565 min or 9.41 hrs)
+		Finished dataset 3 / 6      (645 min or 10.75 hrs)
+		Finished dataset 4 / 6      (727 min or 12.11 hrs)
+		Finished dataset 5 / 6      (811 min or 13.51 hrs)
+		Finished dataset 6 / 6      (894 min or 14.89 hrs)
+	Finished model 2 / 5
+		Finished dataset 1 / 6      (965 min or 16.08 hrs)
+		Finished dataset 2 / 6      (1031 min or 17.19 hrs)
+		Finished dataset 3 / 6      (1106 min or 18.43 hrs)
+		Finished dataset 4 / 6      (1183 min or 19.72 hrs)
+		Finished dataset 5 / 6      (1257 min or 20.94 hrs)
+		Finished dataset 6 / 6      (1333 min or 22.21 hrs)
+	Finished model 3 / 5
+		Finished dataset 1 / 6      (1363 min or 22.71 hrs)
+		Finished dataset 2 / 6      (1390 min or 23.16 hrs)
+		Finished dataset 3 / 6      (1422 min or 23.70 hrs)
+		Finished dataset 4 / 6      (1451 min or 24.18 hrs)
+		Finished dataset 5 / 6      (1480 min or 24.66 hrs)
+		Finished dataset 6 / 6      (1515 min or 25.25 hrs)
+	Finished model 4 / 5
+		Finished dataset 1 / 6      (1547 min or 25.79 hrs)
+		Finished dataset 2 / 6      (1586 min or 26.43 hrs)
+		Finished dataset 3 / 6      (1617 min or 26.96 hrs)
+		Finished dataset 4 / 6      (1649 min or 27.48 hrs)
+		Finished dataset 5 / 6      (1679 min or 27.98 hrs)
+		Finished dataset 6 / 6      (1718 min or 28.64 hrs)
+	Finished model 5 / 5
+Parallel pool using the 'Processes' profile is shutting down.
+Finished! Total runtime: 28.64 hrs or 1718.47 min
+
+Saved to folder: ./Sim_Data_Output_1/simulation_data.mat
