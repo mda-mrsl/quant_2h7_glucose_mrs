@@ -59,6 +59,7 @@ for i = 1:length(data_dirs)
         constr_recon_mod_e(data_dir, n_time_avgs, line_broad, verbose, 0.5, n_fits);
     % [specs,fit_specs, conc_curves,taxis,ppm_ax, popt,popt_key] = ...
     %     constr_recon_mod_d(data_dir, n_time_avgs, line_broad, verbose, 0.5, n_fits);
+    all_curves{i} = conc_curves;
     popts( i,: ) = popt(end-4:end);
     elapsed = toc;
     fprintf('\tFinished dataset %d / %d after %.0f min or %.2f hrs\n', i, length(data_dirs), elapsed/60, elapsed/60/60);
