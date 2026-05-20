@@ -19,10 +19,10 @@ t1_hdo = 250;  % ms
 t1_d7g = 35;   % ms
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 20;
+n_fits = 50;
 times_to_plot = [1,6,30,56];
 
-
+tic;
 fig7 = figure('Name','Paper Figure 7', 'Position',[42, 136, 1578, 726]);
 parent = tiledlayout(2,3, 'TileSpacing','compact', 'Padding','tight', 'TileIndexing','rowmajor');
 fontsize = 23;
@@ -135,7 +135,8 @@ bottom_right.Layout.Tile = 5;
 bottom_right.Layout.TileSpan = [1,2];
 
 % annotation('line', [0.035,0.985],[0.5,0.5], 'Color','k', 'LineWidth',1.5);
-
+elapsed_time = toc; 
+fprintf('Total figure-makin time: %.2f min\n', elapsed_time/60);
 
 
 

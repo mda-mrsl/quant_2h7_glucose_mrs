@@ -81,7 +81,7 @@ for i=1:4
     time_note = text(-1.75,1.075, time_note, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
 end
 nexttile(1);
-legend('FontSize',fontsize/1.5, 'Location','northwest');
+legend('FontSize',fontsize/1.5, 'Location','northwest', 'Position',[0.0150, 0.7527, 0.3737, 0.1806]);
 
 
 figure('Name','Separate - Kinetics', 'Position',[254, 34, 489, 250]);
@@ -98,7 +98,7 @@ xlim([-4,61]);
 ylim([-1,20]);
 xlabel('Time (min)', 'FontSize',fontsize);
 ylabel('Concentration (mM)', 'FontSize',fontsize);
-legend([sim_data; ampl_fit; kin_fit], 'FontSize',fontsize/1.1, 'Location','northwest');
+legend([sim_data; ampl_fit; kin_fit], 'FontSize',fontsize/1.25, 'Location','northwest');
 
 
 %% Step 3: The combined spectral-kinetic approach is the best you're going to get
@@ -120,13 +120,13 @@ for i=1:4
     ax.YTick = [];
     ylim([-0.05,1.15]);
     time_note = sprintf('%d min', ceil(taxis(idx(i))));
-    time_note = text(-1.75,1.075, time_note, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+    time_note = text(-1.75,1.075, time_note, 'FontSize',fontsize/1.1, 'FontWeight','bold', 'HorizontalAlignment','right');
 end
 nexttile(1);
-legend('FontSize',fontsize/1.5, 'Location','northwest');
+legend('FontSize',fontsize/1.5, 'Location','northwest', 'Position',[0.0150, 0.7527, 0.3737, 0.1806]);
 
 figure('Name','Combined - Kinetics', 'Position',[755, 39, 489, 250]);
-est_kin = plot(taxis, constr_fits(2,:), 'b-', 'LineWidth',1.25, 'DisplayName','Estimated Kinetics');
+est_kin = plot(taxis, constr_fits(2,:), 'b-', 'LineWidth',1.1, 'DisplayName','Constrained Kinetics');
 hold on;
 plot(taxis, constr_fits(1,:), 'g-', 'LineWidth',1);
 plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1);
@@ -137,5 +137,5 @@ xlim([-4,61]);
 ylim([-1,20]);
 xlabel('Time (min)', 'FontSize',fontsize);
 ylabel('Concentration (mM)', 'FontSize',fontsize);
-legend([sim_data; est_kin], 'FontSize',fontsize/1.1, 'Location','northwest');
+legend([sim_data; est_kin], 'FontSize',fontsize/1.25, 'Location','northwest');
 
