@@ -81,7 +81,6 @@ ax = gca;
 ax.XTickLabels = model_labels;
 text(0.02,0.95, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
 
-
 % AIC Results
 nexttile;
 fontsize = 20;
@@ -105,4 +104,44 @@ ax = gca;
 ax.XTickLabels = model_labels;
 text(0.02,0.95, 'B', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
 xlabel(t, 'Candidate Model', 'FontSize',fontsize);
+
+
+%% Perform and ANOVA test to figure out if there are any significant differences
+figure('Position',[928, 332, 560, 420]);
+model_labels = {'A','B','C','D','E'};
+[p_anova, anova_table, stats] = anova1(skewing_angles', model_labels,'off');
+fprintf('\n=========================================\n');
+fprintf('          ONE-WAY ANOVA RESULTS          \n');
+fprintf('=========================================\n');
+disp(anova_table);
+
+% 2. Perform Post-Hoc Multiple Comparisons (Tukey's HSD)
+% If the overall ANOVA is significant (p < 0.05), find out WHICH groups differ.
+if p_anova < 0.05
+    fprintf('\nThe ANOVA test is significant (p = %e).\n', p_anova);
+    fprintf('Performing post-hoc pairwise comparisons...\n\n');
+    
+    % multcompare automatically opens an interactive figure displaying the 
+    % comparison intervals for each group.
+    [comparison_results, group_means, h_multfig, gnames] = multcompare(stats);
+    
+    % Convert the numeric results matrix into a clean, readable MATLAB table
+    anova_posthoc_table = table(...
+        gnames(comparison_results(:,1)), ...
+        gnames(comparison_results(:,2)), ...
+        comparison_results(:,3), ... % Lower limit of 95% CI
+        comparison_results(:,4), ... % Estimated difference between means
+        comparison_results(:,5), ... % Upper limit of 95% CI
+        comparison_results(:,6), ... % P-value for this specific pair
+        'VariableNames', {'Group_1', 'Group_2', 'Lower_Limit', 'Difference', 'Upper_Limit', 'P_Value'});
+    
+    fprintf('=========================================\n');
+    fprintf('       PAIRWISE COMPARISON RESULTS       \n');
+    fprintf('=========================================\n');
+    disp(anova_posthoc_table);
+    
+else
+    fprintf('\nThe ANOVA test is NOT significant (p = %.4f).\n', p_anova);
+    fprintf('There is no statistically significant difference between any of the group means.\n');
+end
 

@@ -85,15 +85,16 @@ legend('FontSize',fontsize/1.5, 'Location','northwest', 'Position',[0.0150, 0.75
 
 
 figure('Name','Separate - Kinetics', 'Position',[254, 34, 489, 250]);
-ampl_fit = plot(taxis, cntl_kinetics(2,:), 'b.', 'LineWidth',1.25, 'DisplayName','Fitted Amplitudes');
+ampl_fit = plot(taxis, cntl_kinetics(2,:), 'b.', 'LineWidth',1.5, 'DisplayName','Fitted Amplitudes');
 hold on;
-plot(taxis, cntl_kinetics(1,:), 'g.', 'LineWidth',1);
-plot(taxis, cntl_fits(1,:), 'g-', 'LineWidth',1);
-kin_fit = plot(taxis, cntl_fits(2,:), 'b-', 'LineWidth',1, 'DisplayName','Kinetic Model Fit');
-plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1);
-sim_data = plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1, 'DisplayName','Sim Data');
+scatter(taxis, assumed_kinetics(1,:), 'gx', 'MarkerEdgeAlpha',0.5);
+sim_data = scatter(taxis, assumed_kinetics(2,:), 'bx', 'MarkerEdgeAlpha',0.5, 'DisplayName','Sim Data');
+plot(taxis, cntl_kinetics(1,:), 'g.', 'LineWidth',1.5);
+plot(taxis, cntl_fits(1,:), 'g-', 'LineWidth',2);
+kin_fit = plot(taxis, cntl_fits(2,:), 'b-', 'LineWidth',1.9, 'DisplayName','Kinetic Model Fit');
 hold off;
 grid on;
+box on;
 xlim([-4,61]);
 ylim([-1,20]);
 xlabel('Time (min)', 'FontSize',fontsize);
@@ -126,13 +127,15 @@ nexttile(1);
 legend('FontSize',fontsize/1.5, 'Location','northwest', 'Position',[0.0150, 0.7527, 0.3737, 0.1806]);
 
 figure('Name','Combined - Kinetics', 'Position',[755, 39, 489, 250]);
-est_kin = plot(taxis, constr_fits(2,:), 'b-', 'LineWidth',1.1, 'DisplayName','Constrained Kinetics');
 hold on;
-plot(taxis, constr_fits(1,:), 'g-', 'LineWidth',1);
-plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1);
-sim_data = plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1, 'DisplayName','Sim Data');
+scatter(taxis, assumed_kinetics(1,:), 'gx', 'MarkerEdgeAlpha',0.5);
+% plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',0.25, 'MarkerSize',5);
+sim_data = scatter(taxis, assumed_kinetics(2,:), 'bx', 'MarkerEdgeAlpha',0.5, 'DisplayName','Sim Data');
+est_kin = plot(taxis, constr_fits(2,:), 'b-', 'LineWidth',2, 'DisplayName','Constrained Kinetics');
+plot(taxis, constr_fits(1,:), 'g-', 'LineWidth',1.9);
 hold off;
 grid on;
+box on;
 xlim([-4,61]);
 ylim([-1,20]);
 xlabel('Time (min)', 'FontSize',fontsize);
