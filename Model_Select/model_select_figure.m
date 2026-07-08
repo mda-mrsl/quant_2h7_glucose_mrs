@@ -8,7 +8,7 @@ clc;
 %}
 
 %% Calculate AICs
-load('./Sim_Data_Output_1/simulation_data.mat');
+load('./Sim_Data_Output_3/simulation_data.mat');
 n = 60;
 n_spec_parms = 5; % We only want to compare the kinetic model parameters
 [n_mod, n_data_set] = size(rsses);
@@ -53,7 +53,15 @@ for j = 1:length(model_funcs)
         num = det( S'*S);
         den = prod( sum(S.^2,1) );
         skewing_angle = (num/den) ^ (1 / (2*k-2));
-        skewing_angles( j,i ) = skewing_angle;
+        if den == 0
+            fprintf('Havoc!\n');
+            skewing_angles( j,i ) = 0;
+        elseif imag(skewing_angle) > 0.0001   % Not sure why I should have to check for this
+            fprintf('Imaginary havoc!\n');
+            skewing_angles( j,i ) = real(skewing_angle);
+        else
+            skewing_angles( j,i ) = real(skewing_angle);
+        end
 
     end
 
@@ -84,16 +92,16 @@ text(0.02,0.95, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
 % AIC Results
 nexttile;
 fontsize = 20;
-model_labels = {'B','C','D','E'};
-plot_aics = zeros(4,6);
-for i=2:5
+model_labels = {'A','B','C','D','E'};
+plot_aics = zeros(5,6);
+for i=1:5
     this_aic = squeeze( del_aics(:,:,i) );
-    plot_aics(i-1,:) = this_aic(:);
+    plot_aics(i,:) = this_aic(:);
 end
 
 boxchart(plot_aics');
 hold on; 
-for g = 1:4
+for g = 1:5
     jx = g + (rand(6,1) - 0.5) * 0.3;
     scatter(jx, plot_aics(g,:), 'MarkerEdgeColor','k', 'LineWidth',1, 'MarkerFaceColor','k');
 end

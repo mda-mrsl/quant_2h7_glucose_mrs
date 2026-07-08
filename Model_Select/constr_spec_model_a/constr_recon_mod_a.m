@@ -134,8 +134,8 @@ Output:
     
     theta = {'Ampl.';'Mu';'Tmax_1';'RaL';'Vmax_3';'Vmax_4';'k5';'k56';'vb';'ven';'vef'};
     theta_guess = [ 3, 0.01, 0.001,  0,   0.001,   0.001, 0.001,0.001,0.01, 0.01, 0.5 ];
-    theta_lb    = [ 1, 0,     0,     0,     0,      0,      0,    0,   0.001,0.001, 0];
-    theta_ub    =[Inf, Inf,   Inf, Inf,    Inf,     Inf,   Inf,   Inf,  0.1, .5, 1]; 
+    theta_lb    = [ 1, 0,     0,     0,     0,      0,      0,    0,   0.001,0.0, 0];
+    theta_ub    =[Inf, Inf,   Inf, Inf,    Inf,     Inf,   Inf,   Inf,  0.1, .5,  1]; 
     
     jbopts = optimset('display', 'off');
     guess = [phi_guess, theta_guess];
@@ -157,7 +157,7 @@ Output:
     all_resids = zeros(n_fits,1);
     parfor i=1:n_fits
         p0_local = guess * 10 .* rand(size(guess));
-        [fits, resid] = lsqnonlin(@(x) spec_mod_e_obj(x, taxis, ppm_ax, acqp, t_inj, specs),...
+        [fits, resid] = lsqnonlin(@(x) spec_mod_a_obj(x, taxis, ppm_ax, acqp, t_inj, specs),...
             p0_local, lb, ub, jbopts);
         all_fits{i} = fits;
         all_resids(i) = resid;

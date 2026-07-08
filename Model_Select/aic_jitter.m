@@ -9,7 +9,7 @@ examined (modifed Tofts, model E) is the most parsimonious.
 %}
 
 %% AIC plot
-load('./Sim_Data_Output_1/simulation_data.mat');
+load('./Sim_Data_Output_2/simulation_data.mat');
 n = 60;
 n_spec_parms = 5; % We only want to compare the kinetic model parameters
 [n_mod, n_data_set] = size(rsses);

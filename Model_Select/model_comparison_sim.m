@@ -27,6 +27,7 @@ verbose = 0;
 n_fits = 10000;
 n_workers = 20;  % <-- How much parallelization do you want to use? n_workers <= n_fits 
 
+
 show_figs = 0; % Turn 'off' to save figs, 'on' to see them, or 0 to not render previews
 
 
