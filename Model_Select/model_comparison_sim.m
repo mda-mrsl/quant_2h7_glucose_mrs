@@ -24,7 +24,7 @@ nohup matlab -batch 'constr_recon_summary; exit;' >> run_log.out 2>&1 &
 n_time_avgs = 150; % About a minute of averaging
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 10000;
+n_fits = 7500;
 n_workers = 20;  % <-- How much parallelization do you want to use? n_workers <= n_fits 
 
 

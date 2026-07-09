@@ -1,0 +1,37 @@
+nohup: ignoring input
+Starting parallel pool (parpool) using the 'local' profile ...
+Connected to parallel pool with 20 workers.
+Beginning simulations with 7500 fit repeats and 20 CPUs...
+		Finished dataset 1 / 6      (70 min or 1.16 hrs)
+		Finished dataset 2 / 6      (139 min or 2.31 hrs)
+		Finished dataset 3 / 6      (207 min or 3.45 hrs)
+		Finished dataset 4 / 6      (278 min or 4.63 hrs)
+		Finished dataset 5 / 6      (349 min or 5.81 hrs)
+		Finished dataset 6 / 6      (420 min or 7.00 hrs)
+	Finished model 1 / 5
+		Finished dataset 1 / 6      (481 min or 8.01 hrs)
+		Finished dataset 2 / 6      (542 min or 9.04 hrs)
+		Finished dataset 3 / 6      (601 min or 10.02 hrs)
+		Finished dataset 4 / 6      (662 min or 11.03 hrs)
+		Finished dataset 5 / 6      (725 min or 12.08 hrs)
+		Finished dataset 6 / 6      (786 min or 13.10 hrs)
+	Finished model 2 / 5
+		Finished dataset 1 / 6      (839 min or 13.99 hrs)
+		Finished dataset 2 / 6      (888 min or 14.81 hrs)
+		Finished dataset 3 / 6      (943 min or 15.72 hrs)
+		Finished dataset 4 / 6      (1001 min or 16.69 hrs)
+		Finished dataset 5 / 6      (1056 min or 17.60 hrs)
+		Finished dataset 6 / 6      (1113 min or 18.56 hrs)
+	Finished model 3 / 5
+		Finished dataset 1 / 6      (1136 min or 18.94 hrs)
+		Finished dataset 2 / 6      (1156 min or 19.27 hrs)
+		Finished dataset 3 / 6      (1180 min or 19.67 hrs)
+		Finished dataset 4 / 6      (1203 min or 20.05 hrs)
+		Finished dataset 5 / 6      (1225 min or 20.42 hrs)
+		Finished dataset 6 / 6      (1252 min or 20.86 hrs)
+	Finished model 4 / 5
+		Finished dataset 1 / 6      (1276 min or 21.27 hrs)
+		Finished dataset 2 / 6      (1306 min or 21.76 hrs)
+		Finished dataset 3 / 6      (1331 min or 22.18 hrs)
+		Finished dataset 4 / 6      (1362 min or 22.70 hrs)
+		Finished dataset 5 / 6      (1400 min or 23.34 hrs)
