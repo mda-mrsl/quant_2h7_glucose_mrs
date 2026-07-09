@@ -35,3 +35,9 @@ Beginning simulations with 7500 fit repeats and 20 CPUs...
 		Finished dataset 3 / 6      (1331 min or 22.18 hrs)
 		Finished dataset 4 / 6      (1362 min or 22.70 hrs)
 		Finished dataset 5 / 6      (1400 min or 23.34 hrs)
+		Finished dataset 6 / 6      (1450 min or 24.17 hrs)
+	Finished model 5 / 5
+Parallel pool using the 'Processes' profile is shutting down.
+Finished! Total runtime: 24.18 hrs or 1450.53 min
+
+Saved to folder: ./Sim_Data_Output_2/simulation_data.mat
