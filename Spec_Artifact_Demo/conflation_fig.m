@@ -7,6 +7,8 @@ addpath('../BrukerIO');
 %{
     March 13, 2026
 
+OUTDATED
+
 Combining two previous figures from Draft 3 to make new figure. This should
 be figure 3 of Draft 4.
 

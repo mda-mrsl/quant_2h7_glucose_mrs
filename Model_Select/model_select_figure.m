@@ -8,7 +8,7 @@ clc;
 %}
 
 %% Calculate AICs
-load('./Sim_Data_Output_3/simulation_data.mat');
+load('./Sim_Data_Output_2/simulation_data.mat');
 n = 60;
 n_spec_parms = 5; % We only want to compare the kinetic model parameters
 [n_mod, n_data_set] = size(rsses);
@@ -50,6 +50,7 @@ for j = 1:length(model_funcs)
         J = jacobianest( kinetic_model, this_popt );
 
         S = J;
+        disp( size(J) );
         num = det( S'*S);
         den = prod( sum(S.^2,1) );
         skewing_angle = (num/den) ^ (1 / (2*k-2));
