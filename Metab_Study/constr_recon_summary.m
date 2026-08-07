@@ -3,9 +3,6 @@ clear;
 
 addpath('../BrukerIO');
 addpath('./constr_spec_model_e');
-% addpath('./constr_spec_model_d');
-
-show_figs = 'on'; % Turn 'off' or 'on' to show figures
 
 %{
     Figure 8 -- Nov. 12 2025
@@ -20,7 +17,7 @@ show_figs = 0; % Turn 'off' to save figs, 'on' to see them, or 0 to not render p
 
 n_time_avgs = 150; % About a minute of averaging
 t_inj = [3,3.5];  % Start and end of glucose infusion in minutes
-line_broad = 15; % Amount of line broadening to apply in Hz
+line_broad = 10; % Amount of line broadening to apply in Hz
 verbose = 0;
 n_fits = 1000;
 n_workers = 20;
@@ -37,13 +34,14 @@ end
 
 if isstring(show_figs) || ischar(show_figs)
     fig = figure('Name','Constrained recon summary', 'Position',[1038, 312, 748, 603], 'visible',show_figs);
-    fig3 = tiledlayout(3,2, 'TileSpacing','tight', 'Padding','none');
+    fig3 = tiledlayout(4,2, 'TileSpacing','tight', 'Padding','none');
 end
 fontsize = 15;
 
 data_dirs = {'InVivo_Control_1', 'InVivo_DAOY_1',...
              'InVivo_Control_2', 'InVivo_DAOY_2',...
-             'InVivo_Control_3', 'InVivo_DAOY_3'}; 
+             'InVivo_Control_3', 'InVivo_DAOY_3',...
+             'InVivo_DAOY_4',    'InVivo_DAOY_5'}; 
 
 tic;
 fprintf('Starting analysis with n_fits=%d...\n', n_fits);
