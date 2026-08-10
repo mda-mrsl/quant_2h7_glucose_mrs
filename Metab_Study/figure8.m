@@ -21,10 +21,10 @@ glycolysis.
 
 %% Plot fitted time curves
 figure('Name','Kinetic Curves', 'Position',[305, 338, 602, 477]);
-t = tiledlayout(4,2, 'TileSpacing','tight', 'Padding','tight');
+t = tiledlayout(5,2, 'TileSpacing','tight', 'Padding','tight');
 fontsize = 15;
-t_intersects = zeros(6,1);
-for i=1:8
+t_intersects = zeros(10,1);
+for i=1:10
     nexttile; 
     model_curves = all_curves{i};
     plot( taxis, model_curves(1,:), 'g-', 'LineWidth',2 );
@@ -32,7 +32,7 @@ for i=1:8
     plot( taxis, model_curves(2,:), 'b-', 'LineWidth',2 );
     hold off;
     grid on; 
-    ylim([0, max(model_curves(1,:)*5)]);
+    % ylim([0, max(model_curves(1,:)*5)]);
     % ylim([0,27]);
     xlim([-5,63]);
 
@@ -52,8 +52,8 @@ xlabel(t, 'Time (min)', 'FontSize',fontsize);
 
 
 %% Check kinetic parameters and model free metric for significant difference
-daoys = [2,4,6,7,8];             % Indices of directories containing data
-cntls = [1,3,5];                 % !!! Update this with data
+daoys = [2,4,6,8,10];             % Indices of directories containing data
+cntls = [1,3,5,7];                 % !!! Update this with data
 
 figure('Name','Kinetic POPT Summary', 'Position',[10, 148, 281, 794]);
 fontsize = 15;
@@ -70,16 +70,16 @@ plot(ones(1,length(cntls)), cntl_kgs, 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,length(daoys)), daoy_kgs, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-ylim([1.4,5]);
+% ylim([1.4,5]);
 y_sig = max(kgs, [], 'all') * 1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 % [h,p] = ttest2(cntl_kgs,daoy_kgs);
 [p,h] = ranksum(cntl_kgs,daoy_kgs);
 if h
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
@@ -103,10 +103,10 @@ plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 % [h,p] = ttest2(cntl_kves,daoy_kves);
 [p,h] = ranksum(cntl_kves,daoy_kves);
 if h
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
@@ -129,15 +129,15 @@ plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 % [h,p] = ttest2(cntl_vps,daoy_vps);
 [p,h] = ranksum(cntl_vps,daoy_vps);
 if h
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('v_{p}', 'FontSize',fontsize, 'FontWeight','bold');
-ylim([0.4,0.8]);
+% ylim([0.4,0.8]);
 grid on;
 ax = gca;
 ax.XTick = 0:4;
@@ -177,16 +177,16 @@ plot(ones(1,length(cntls)), cntl_tx, 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,length(daoys)), daoy_tx, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-ylim([5,35]);
+% ylim([5,35]);
 y_sig = max(t_intersects, [], 'all') * 1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 % [h,p] = ttest2(cntl_tx,daoy_tx);
 [p,h] = ranksum(cntl_tx,daoy_tx);
 if h
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end

@@ -1,0 +1,12 @@
+##TITLE=Parameter List, ParaVision 7.0.0
+##JCAMPDX=4.24
+##DATATYPE=Parameter Values
+##ORIGIN=Bruker BioSpin MRI GmbH
+##OWNER=nmr
+$$ 2026-08-09 21:55:45.747 -0500  nmr@CZC43771JV
+$$ /opt/PV-7.0.0/data/nmr/20260809_214707_Bankson_Boyce_2H_dms_paper_redo_5_1_47/6/pdata/1/id
+$$ process /opt/PV-7.0.0/prog/bin/parxserver
+##$DATASET_KEY=( 65 )
+<2.16.756.5.5.100.8323328.45490.1786330545.661>
+##END=
+$$ File finished by PARX at 2026-08-09 21:55:45.747 -0500
