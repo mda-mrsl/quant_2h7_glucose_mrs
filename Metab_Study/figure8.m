@@ -52,8 +52,8 @@ xlabel(t, 'Time (min)', 'FontSize',fontsize);
 
 
 %% Check kinetic parameters and model free metric for significant difference
-daoys = [2,4,6,8,10];             % Indices of directories containing data
-cntls = [1,3,5,7];                 % !!! Update this with data
+daoys = [2,4,6];             % Indices of directories containing data --> 8 seems to be outlier
+cntls = [1,3,5];                 % !!! Update this with data
 
 figure('Name','Kinetic POPT Summary', 'Position',[10, 148, 281, 794]);
 fontsize = 15;
@@ -70,8 +70,8 @@ plot(ones(1,length(cntls)), cntl_kgs, 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,length(daoys)), daoy_kgs, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-% ylim([1.4,5]);
-y_sig = max(kgs, [], 'all') * 1.1;
+ylim([0.75,5]);
+y_sig = max(daoy_kgs, [], 'all') * 1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 % [h,p] = ttest2(cntl_kgs,daoy_kgs);
 [p,h] = ranksum(cntl_kgs,daoy_kgs);
@@ -98,7 +98,7 @@ plot(ones(1,length(cntls)), cntl_kves, 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,length(daoys)), daoy_kves, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-y_sig = max(kves, [], 'all')*1.1;
+y_sig = max(daoy_kves, [], 'all')*1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 % [h,p] = ttest2(cntl_kves,daoy_kves);
 [p,h] = ranksum(cntl_kves,daoy_kves);
@@ -111,7 +111,7 @@ else
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('K_{ve} (Hr^{-1})', 'FontSize',fontsize, 'FontWeight','bold');
-% ylim([0.2,1.3]);
+ylim([0.75,5]);
 set(gca, 'XTickLabels', '');
 grid on;
 
@@ -124,7 +124,7 @@ plot(ones(1,length(cntls)), cntl_vps, 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,length(daoys)), daoy_vps, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-y_sig = max(vps, [], 'all') * 1.1;
+y_sig = max(cntl_vps, [], 'all') * 1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 % [h,p] = ttest2(cntl_vps,daoy_vps);
 [p,h] = ranksum(cntl_vps,daoy_vps);
@@ -137,7 +137,7 @@ else
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('v_{p}', 'FontSize',fontsize, 'FontWeight','bold');
-% ylim([0.4,0.8]);
+ylim([0.4,0.8]);
 grid on;
 ax = gca;
 ax.XTick = 0:4;
@@ -177,8 +177,8 @@ plot(ones(1,length(cntls)), cntl_tx, 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,length(daoys)), daoy_tx, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-% ylim([5,35]);
-y_sig = max(t_intersects, [], 'all') * 1.1;
+ylim([5,45]);
+y_sig = max(cntl_tx, [], 'all') * 1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 % [h,p] = ttest2(cntl_tx,daoy_tx);
 [p,h] = ranksum(cntl_tx,daoy_tx);
@@ -191,6 +191,5 @@ else
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('Crossing Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
-% ylim([0.05,0.3]);
 set(gca, 'XTickLabels', '');
 grid on;
