@@ -3,8 +3,8 @@
 ##DATATYPE=Parameter Values
 ##ORIGIN=Bruker BioSpin MRI GmbH
 ##OWNER=nmr
-$$ 2026-08-09 23:11:11.048 -0500  nmr@CZC43771JV
-$$ /opt/PV-7.0.0/data/nmr/20260809_214707_Bankson_Boyce_2H_dms_paper_redo_5_1_47/6/acqp
+$$ 2026-08-13 14:40:59.844 -0500  nmr@CZC43771JV
+$$ /opt/PV-7.0.0/data/nmr/20260813_130409_Bankson_Boyce_2H_dms_paper_redo_6_1_49/11/acqp
 $$ process /opt/PV-7.0.0/prog/mod/acq_out
 ##$PULPROG=( 32 )
 <SINGLEPULSE.ppg>
@@ -103,7 +103,7 @@ $$ @vis= ACQ_ns_list_size ACQ_ns ACQ_ns_list ACQ_phase_factor ACQ_scan_size
 0, 0.5, 0, 0 0 0 0 0 0 0 0, 0 0 0 0 0 0 0 0) (<>, 0, 0, 0.5, 0, 0 0 0 0 0 0 0 
 0, 0 0 0 0 0 0 0 0)
 ##$SW_h=645.661157024793
-##$SW=14.0066211027214
+##$SW=14.0066321388558
 ##$FW=0
 ##$RG=64
 ##$AQ_mod=qdig
@@ -111,9 +111,9 @@ $$ @vis= ACQ_ns_list_size ACQ_ns ACQ_ns_list ACQ_phase_factor ACQ_scan_size
 ##$PAPS=QP
 ##$PH_ref=0
 $$ @vis= NI NA NAE NR DS D P PLW ACQ_RfShapes SW_h SW RG AQ_mod DR PAPS
-##$BF1=46.0968532160369
-##$SFO1=46.0968532160369
-##$SF0ppm=46.0965342160369
+##$BF1=46.0968168953096
+##$SFO1=46.0968168953096
+##$SF0ppm=46.0965678953096
 ##$O1=0
 ##$ACQ_O1_list_size=1
 ##$ACQ_O1_list=( 1 )
@@ -181,7 +181,7 @@ $$ @vis= NUC6 NUC7 NUC8 NUCLEUS ACQ_vd_list_size ACQ_vd_list ACQ_vp_list_size
 ##$ACQ_protocol_name=( 64 )
 <SINGLEPULSE>
 ##$ACQ_scan_name=( 64 )
-<MRS Experiment (E6)>
+<MRS Experiment (E11)>
 ##$ACQ_method=( 40 )
 <Bruker:SINGLEPULSE>
 ##$ACQ_completed=Yes
@@ -229,8 +229,8 @@ $$ @vis= ACQ_flip_angle ACQ_echo_time ACQ_inter_echo_time ACQ_recov_time
 ##$ACQ_scan_time=0
 ##$ACQ_inversion_time=( 1 )
 0
-##$ACQ_time=<2026-08-09T22:06:58,675-0500>
-##$ACQ_abs_time=(1786331218, 675, -300)
+##$ACQ_time=<2026-08-13T13:36:43,370-0500>
+##$ACQ_abs_time=(1786646203, 370, -300)
 $$ @vis= ACQ_repetition_time ACQ_scan_time ACQ_inversion_time ACQ_time
 ##$ACQ_operator=( 16 )
 <nmr>
@@ -501,4 +501,4 @@ $$ @vis= ACQ_MPI_base_frequency ACQ_MPI_drive_field_strength ACQ_MPI_div
 ##$ACQ_AtsOffsetsSize=0
 $$ @vis= ACQ_MPI_frequency_select MPI ACQ_AtsOffsetsSize ACQ_ATS ACQP
 ##END=
-$$ File finished by PARX at 2026-08-09 23:11:11.049 -0500
+$$ File finished by PARX at 2026-08-13 14:40:59.845 -0500

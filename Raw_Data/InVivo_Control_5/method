@@ -3,8 +3,8 @@
 ##DATATYPE=Parameter Values
 ##ORIGIN=Bruker BioSpin MRI GmbH
 ##OWNER=nmr
-$$ 2026-08-09 23:11:11.047 -0500  nmr@CZC43771JV
-$$ /opt/PV-7.0.0/data/nmr/20260809_214707_Bankson_Boyce_2H_dms_paper_redo_5_1_47/6/method
+$$ 2026-08-13 14:40:59.843 -0500  nmr@CZC43771JV
+$$ /opt/PV-7.0.0/data/nmr/20260813_130409_Bankson_Boyce_2H_dms_paper_redo_6_1_49/11/method
 $$ process /opt/PV-7.0.0/prog/mod/acq_out
 ##$Method=<Bruker:SINGLEPULSE>
 ##$PVM_RepetitionTime=209
@@ -40,20 +40,20 @@ $$ @vis= PVM_GradCalConst PVM_Nucleus1Enum PVM_Nucleus1 PVM_RefPowMod1
 ##$PVM_Nucleus7Enum=<1H>
 ##$PVM_Nucleus8Enum=<1H>
 ##$PVM_FrqRef=( 8 )
-46.0965342160369 0 0 0 0 0 0 0
+46.0965678953096 0 0 0 0 0 0 0
 ##$PVM_FrqWorkOffset=( 8 )
-319 0 0 0 0 0 0 0
+249 0 0 0 0 0 0 0
 ##$PVM_FrqWork=( 8 )
-46.0968532160369 0 0 0 0 0 0 0
+46.0968168953096 0 0 0 0 0 0 0
 $$ @vis= PVM_RefPowCh1 PVM_RefPowStat1 PVM_FrqRef PVM_FrqWorkOffset
 ##$PVM_FrqRefPpm=( 8 )
 0 0 0 0 0 0 0 0
 ##$PVM_FrqWorkOffsetPpm=( 8 )
-6.92025995934897 0 0 0 0 0 0 0
+5.40170367055323 0 0 0 0 0 0 0
 ##$PVM_FrqWorkPpm=( 8 )
-6.92025995934897 0 0 0 0 0 0 0
+5.40170367055323 0 0 0 0 0 0 0
 ##$PVM_NucleiPpmWork=( 20 )
-(<1H>, 4.7) (<2H>, 6.92025995934897) (<none>, 0) (<none>, 0) (<none>, 0) 
+(<1H>, 4.7) (<2H>, 5.40170367055323) (<none>, 0) (<none>, 0) (<none>, 0) 
 (<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) 
 (<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) (<none>, 0) 
 (<none>, 0) (<none>, 0) (<none>, 0)
@@ -129,4 +129,4 @@ $$ @vis= PVM_MapShimReady PVM_MapShimStatus PVM_MapShimNSets PVM_MapShimSets
 $$ @vis= PVM_MapShimNVolumes PVM_ReqShimEnum MapShim MethodClass PVM_GeoObj
 $$ @vis= StandardMethodGroup
 ##END=
-$$ File finished by PARX at 2026-08-09 23:11:11.047 -0500
+$$ File finished by PARX at 2026-08-13 14:40:59.844 -0500

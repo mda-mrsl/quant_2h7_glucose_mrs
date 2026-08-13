@@ -6,6 +6,8 @@ addpath('./constr_spec_model_e');
 % load('./kinetic_parms_20260203.mat');
 % load('./kinetic_parms_20260504.mat');
 % load('./kinetic_parms_20260518.mat');
+% load('./kinetic_parms_20260810.mat');
+% load('./kinetic_parms_20260811.mat');
 load('./kinetic_parms.mat');
 
 %{
@@ -17,6 +19,7 @@ parameters.
 The point: the kinetic model gives us quantitative metrics of tumor
 glycolysis.
 %}
+
 
 
 %% Plot fitted time curves
@@ -52,8 +55,8 @@ xlabel(t, 'Time (min)', 'FontSize',fontsize);
 
 
 %% Check kinetic parameters and model free metric for significant difference
-daoys = [2,4,6];             % Indices of directories containing data --> 8 seems to be outlier
-cntls = [1,3,5];                 % !!! Update this with data
+daoys = [2,4,6,8,10];             % Indices of directories containing data --> 8 seems to be outlier
+cntls = [1,3,5,7,9];               
 
 figure('Name','Kinetic POPT Summary', 'Position',[10, 148, 281, 794]);
 fontsize = 15;
@@ -90,7 +93,7 @@ grid on;
 
 % kve
 nexttile(3);
-kves = popts(:,4);
+kves = popts(:,3);
 kves = kves * 60; % hr-1
 daoy_kves = kves( daoys );
 cntl_kves = kves( cntls );
@@ -111,7 +114,7 @@ else
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('K_{ve} (Hr^{-1})', 'FontSize',fontsize, 'FontWeight','bold');
-ylim([0.75,5]);
+ylim([0.5,15]);
 set(gca, 'XTickLabels', '');
 grid on;
 
@@ -137,7 +140,7 @@ else
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('v_{p}', 'FontSize',fontsize, 'FontWeight','bold');
-ylim([0.4,0.8]);
+ylim([0.2,0.8]);
 grid on;
 ax = gca;
 ax.XTick = 0:4;

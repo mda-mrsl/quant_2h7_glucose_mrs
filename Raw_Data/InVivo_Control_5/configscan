@@ -3,8 +3,8 @@
 ##DATATYPE=Parameter Values
 ##ORIGIN=Bruker BioSpin MRI GmbH
 ##OWNER=nmr
-$$ 2026-08-09 22:06:57.329 -0500  nmr@CZC43771JV
-$$ /opt/PV-7.0.0/data/nmr/20260809_214707_Bankson_Boyce_2H_dms_paper_redo_5_1_47/6/configscan
+$$ 2026-08-13 13:36:42.420 -0500  nmr@CZC43771JV
+$$ /opt/PV-7.0.0/data/nmr/20260813_130409_Bankson_Boyce_2H_dms_paper_redo_6_1_49/11/configscan
 $$ process /opt/PV-7.0.0/prog/bin/parxserver
 ##$CONFIG_SCAN_version=1
 ##$CONFIG_SCAN_coil_configuration=( 65 )
@@ -130,4 +130,4 @@ $$ @vis= AdjPerScanOrder AdjListPerScan AdjListOnDemand ADJUSTMENT_GROUP
 ##$SHIM_status_check_sum=305253
 $$ @vis= ACQ_status SHIM_status_check_sum CONFIG_SCAN
 ##END=
-$$ File finished by PARX at 2026-08-09 22:06:57.330 -0500
+$$ File finished by PARX at 2026-08-13 13:36:42.421 -0500
