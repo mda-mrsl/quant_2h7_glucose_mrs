@@ -1,0 +1,17 @@
+nohup: ignoring input
+Starting parallel pool (parpool) using the 'local' profile ...
+Connected to parallel pool with 20 workers.
+Starting analysis with n_fits=1000...
+	Finished dataset 1 / 10 after 3 min or 0.05 hrs
+	Finished dataset 2 / 10 after 7 min or 0.12 hrs
+	Finished dataset 3 / 10 after 10 min or 0.17 hrs
+	Finished dataset 4 / 10 after 13 min or 0.22 hrs
+	Finished dataset 5 / 10 after 16 min or 0.27 hrs
+	Finished dataset 6 / 10 after 20 min or 0.34 hrs
+	Finished dataset 7 / 10 after 24 min or 0.40 hrs
+	Finished dataset 8 / 10 after 27 min or 0.46 hrs
+	Finished dataset 9 / 10 after 33 min or 0.54 hrs
+	Finished dataset 10 / 10 after 36 min or 0.60 hrs
+Successfully wrote simulation data to disk!
+Total runtime: 36 min or 0.60 hrs
+Parallel pool using the 'Processes' profile is shutting down.
