@@ -1,6 +1,8 @@
 close all;
 clear; 
 
+addpath('C:\Users\rboyce\OneDrive - Inside MD Anderson\Documents\Scientific_Projects\h2_spectr_modeling\Expmts\AMARES_Prelim\OXSA');
+startup;
 addpath('../BrukerIO');
 
 %{
@@ -24,13 +26,6 @@ concs = concs / 5;
 tr = 360; % ms
 lb = 55;
 
-% Measurement 2: Low spectral resolution
-% data_dir = '..\Raw_Data\NMR_Conc_Exp_Atmpt2\';  % Redid experiment out of fear of having messed up dillution
-% scans = {'8','7','6','5','4','9'};
-% concs = [ 0,  3,  6,  9,  12, 15];  % mM -- measured
-% tr = 1000; % ms <-- this is an underestimate
-% lb = 20;
-
 
 %% Read in and transform raw data
 first_method = readBrukerHeader( fullfile(data_dir,scans{1},'acqu') );
@@ -39,6 +34,8 @@ fid_size = floor(first_method.TD / 2);
 n_conc = length(concs);
 nmr_specs = zeros(n_conc, fid_size);
 specs = zeros(n_conc, fid_size);
+fids = zeros(n_conc, fid_size);
+% nmr_fids = zeros(n_conc, fid_size);
 n_conc = length(scans);
 for i=1:n_conc
     scan_dir = scans{i};
@@ -50,50 +47,87 @@ for i=1:n_conc
     taxis = linspace(0, meth.TE, fid_size);  % ms
     ppm_ax = linspace(-meth.SW/2, meth.SW/2, fid_size);
 
+    dig_shift = 77;
+    raw = [raw(dig_shift:end); zeros(dig_shift-1,1)];
+
     % Apply line broadening
     taxis = taxis / 1000;
     decay = exp( -taxis * lb * pi / 2 );
-    fid = raw .* decay';
+    fid = raw .* decay.';
+    fids(i,:) = fid;
 
     nmr_spec = fftshift( fft(raw) );
     nmr_specs(i,:) = abs(nmr_spec);
     spec = fftshift( fft(fid) );
     specs(i,:) = abs(spec);
 end
-specs = specs / max(specs, [], 'all');
+norm_fac = max(specs, [], 'all');
+specs = specs / norm_fac;
 nmr_specs = nmr_specs / max(nmr_specs, [], 'all');
 
 [~,max_loc] = max( nmr_specs(1,:) );
-ppm_ax = ppm_ax - ppm_ax(max_loc) + 4.7;   % Shift HDO peak to 4.7 PPM
+dppm = ppm_ax(max_loc);
+% ppm_ax = ppm_ax - ppm_ax(max_loc) + 4.7;   % Shift HDO peak to 4.7 PPM
 
 
-%% Spectral fitting
-n_fits = 20;
-jbopts = optimset('display','off');
-guess = [4.7,10,  3.8,0.5];
-lb    = [4.6,5,   3.5,0.05]; 
-ub    = [4.8,200, 3.9,50];
-guess = [guess(:)', 15*ones(1,n_conc*2)];
-lb    = [lb(:)',      zeros(1,n_conc*2)];
-ub    = [ub(:)',   999*ones(1,n_conc*2)];
-bestresid = Inf; 
-fprintf('Beginning spectral fitting...\n');
-for i=1:n_fits
-    fprintf('\t%d / %d\n', i,n_fits);
-    p0 = guess*10 .* rand(size(guess));
-    [fits, resid] = lsqnonlin(@(x) hdo_glc_spec(x, ppm_ax, concs, abs(specs)),...
-        p0, lb, ub, jbopts);
-    if resid < bestresid
-        bestresid = resid;
-        bestfits = fits;
-    end
+%% Time-domain fitting -- updated with AMARES on October 12, 2026
+pk = AMARES.priorKnowledge.PK_GlcMod;
+parms.imagingFrequency = meth.BF1;
+parms.dwellTime = 1/(meth.SW*parms.imagingFrequency);
+parms.samples = fid_size;
+parms.beginTime = 0; %0.044321;
+parms.timeAxis = taxis.';
+parms.ppmAxis = ppm_ax.';
+fit_specs = zeros( n_conc,fid_size ); 
+ind_specs = zeros( n_conc,2,fid_size );
+for i = 1:n_conc
+    
+    temp_ppm = ppm_ax - 4.7; % + ppm_ax(max_loc) - 4.7;
+    this_fid = fids(i,:).';
+
+    % What are we feeding to AMARES?
+    [fitResults, fitStatus, figureHandle, CRBResults] = AMARES.amaresFit(this_fid, parms, pk, 0);
+    xFit = fitStatus.xFit;
+    [modelFid,~,modelFids]= AMARES.makeModelFidAndJacobianReIm(fitStatus.xFit, fitStatus.constraintsCellArray,...
+        parms.beginTime, parms.dwellTime, parms.imagingFrequency, parms.samples, 'complexOutput',true);
+
+    fit_specs(i,:) = abs( fftshift(fft(modelFid)) );
+    modelFids = [modelFids(:,1), sum(modelFids(:,2:end),2)];
+    ind_fits = abs( fftshift(fft(modelFids,[],1),1) );
+    ind_specs(i,:,:) = ind_fits.';
+    
+    % % Visualize the fitting
+    % figure('Position',[528,389, 810, 420]); 
+    % tiledlayout(1,2, 'TileSpacing','tight', 'Padding','tight');
+    % nexttile;
+    % % plot( real(this_fid)/max(real(this_fid)), 'r-', 'LineWidth',0.75 );
+    % plot( taxis, real(this_fid)/max(real(this_fid)), 'k-', 'LineWidth',1 );
+    % hold on;
+    % plot( taxis, real(modelFid)/max(real(modelFid)), 'r-', 'LineWidth',0.75 );
+    % xlabel('Time Domain (sec)');
+    % 
+    % nexttile;
+    % these_specs = [modelFids(:,1), sum(modelFids(:,2:end),2)];
+    % these_specs = abs( fftshift(fft(these_specs,[],1),1) );
+    % this_spec = abs( fftshift(fft(this_fid)) );
+    % norm_fac = max(this_spec);
+    % this_spec = this_spec / norm_fac;
+    % these_specs = these_specs / norm_fac;
+    % plot( ppm_ax, this_spec, 'k-', 'LineWidth',0.75 );
+    % hold on;
+    % plot( ppm_ax, fit_specs(i,:)/norm_fac, 'r-', 'LineWidth',0.75);
+    % plot( ppm_ax, these_specs(:,1)/2, 'b-', 'LineWidth',0.5 );
+    % plot( ppm_ax, these_specs(:,2)/2, 'g-', 'LineWidth',0.5 );
+    % xlabel('PPM Offset');
+    % 
+    % drawnow;
+
 end
-popt = bestfits;
-hdos = popt(5:2:end);
-d7gs = popt(6:2:end);
-
-[fit_specs, ~,~] = hdo_glc_spec(popt, ppm_ax, concs);
-
+fit_specs = fit_specs / norm_fac;
+ind_specs = ind_specs / norm_fac;
+aucs = sum(ind_specs, 3);
+hdos = squeeze( aucs(:,1) );
+d7gs = squeeze( aucs(:,2) );
 
 
 % Account for steady state magnetization
@@ -132,12 +166,13 @@ text(0.05,0.75,na_annotation, 'FontSize',fontsize, 'Units','normalized');
 
 na_conc = na;
 % na_conc = 13.2; % Assuming fresh water 0.0115% abundance (a la de Graaf, Brindle)
-% na_conc = 15.3; % Fitted value from Measurement #1
+% na_conc = 14.7; % Fitted value from Measurement #1
 % na_conc = 17.2; % Assumming ocean water 0.0156% abundance (a la Bowtell, Chen)
 
 % Normalize to NA spectrum
 d7g_concs = d7gs * (na_conc/hdos(1)) * (sf_hdo/sf_d7g) / 7;
-hdo_concs = hdos * (na_conc/hdos(1)); 
+% hdo_concs = hdos * (na_conc/hdos(1)); 
+hdo_concs = hdos * na_conc/mean(hdos);
 
 
 %% Plotting
@@ -201,33 +236,3 @@ grid on;
 t1_right.Layout.Tile = 2;
 fit_na_anot = sprintf('Fitted C_{NA}: %.1f mM', na_conc);
 text(.05,.9, fit_na_anot, 'Units','normalized', 'FontSize',fontsize*0.8)
-
-
-%% Demonstrate what the spectral fitting is doing
-r2s = 1;
-% r2s = 2.983;
-beta_frac = 0;
-x = [4.7,10, 3.6,1];
-ampl = [1,1.5];
-[~, ind_peaks] = hdo_glc_spec([x,ampl], ppm_ax, 0);
-
-figure('Position',[200, 538, 667, 298]);
-fontsize = 12;
-% plot(ppm_ax, ind_peaks(1,:)*sf_d7g, 'g-');
-plot(ppm_ax, abs(ind_peaks(1,:)), 'g-', 'DisplayName','Four Lorentzian Basis Shape');
-hold on;
-% plot(ppm_ax, ind_peaks(2,:)*sf_hdo, 'b-');
-plot(ppm_ax, abs(ind_peaks(2,:)), 'b-', 'DisplayName','Single Lorentzian Shape');
-hold off;
-set(gca, 'XDir','reverse');
-xlabel('PPM', 'FontSize',15);
-xlim([0,10]);
-grid on;
-legend('FontSize',fontsize, 'Location','NorthWest');
-
-d7g_auc = sum(ind_peaks(1,:));
-hdo_auc = sum(ind_peaks(2,:));
-
-% fprintf('Glc. AUC: %.2f\nHDO  AUC: %.2f\nRatio: %.2f\n', d7g_auc, hdo_auc, d7g_auc/hdo_auc);
-
-fprintf('\nFitted [NA]: %.2f\nLinear fit R2: %.3f\n\n', na, lin_mod.Rsquared.Adjusted);
