@@ -71,7 +71,7 @@ dppm = ppm_ax(max_loc);
 
 
 %% Time-domain fitting -- updated with AMARES on October 12, 2026
-pk = AMARES.priorKnowledge.PK_GlcMod;
+pk = NMR_GlcMod;
 parms.imagingFrequency = meth.BF1;
 parms.dwellTime = 1/(meth.SW*parms.imagingFrequency);
 parms.samples = fid_size;
