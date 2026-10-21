@@ -1,7 +1,8 @@
 close all;
 clear; 
+clc;
 
-addpath('C:\Users\rboyce\OneDrive - Inside MD Anderson\Documents\Scientific_Projects\h2_spectr_modeling\Expmts\AMARES_Prelim\OXSA');
+addpath('../OXSA');
 startup;
 addpath('../BrukerIO');
 
@@ -93,7 +94,7 @@ for i = 1:n_conc
 
     fit_specs(i,:) = abs( fftshift(fft(modelFid)) );
     modelFids = [modelFids(:,1), sum(modelFids(:,2:end),2)];
-    ind_fits = abs( fftshift(fft(modelFids,[],1),1) );
+    ind_fits = real( fftshift(fft(modelFids,[],1),1) );
     ind_specs(i,:,:) = ind_fits.';
     
     % % Visualize the fitting
