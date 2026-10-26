@@ -1,0 +1,11 @@
+
+
+Starting simulation at 10:41 with following parameters...
+	n_noise = 3
+	n_fits = 1
+	n_workers = 2
+	n_linewidths = 2
+	Finished linewidth # 1 / 2 after 0 min or 0.00 hrs
+	Finished linewidth # 2 / 2 after 0 min or 0.01 hrs
+Successfully saved data.
+Total runtime: 0 min or 0.01 hrs

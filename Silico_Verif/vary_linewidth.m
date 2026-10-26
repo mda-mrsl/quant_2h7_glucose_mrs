@@ -1,6 +1,5 @@
 close all;
 clear; 
-clc; 
 
 addpath('../OXSA');
 startup;
@@ -13,14 +12,37 @@ problems distinguishing these things with some noise, but if you include
 kinetic information then you can do better. 
 %}
 
+
 % Base simulation parameters
-linewidths = [25,50];
+% linewidths = [25, 50];
+linewidths = [10, 20, 30, 40, 50];
 n_noise = 3;
 snr = 35;
 fontsize = 15;
-verbose = 3;
+verbose = 0;
 save_vars = 1;
-n_fits = 1;
+n_fits = 1000;
+n_workers = 25;
+
+% Set up text file logging
+tic;
+start_time = char(datetime('now', 'Format', 'HH:mm'));
+time_tag = char(datetime('now', 'Format', 'yyyMMdd_HHmmss'));
+save_file = ['lineVaryResult_' time_tag '.mat'];
+log_file = fopen('runlog_linewidth.txt', 'w');
+fprintf(log_file, '\n\nStarting simulation at %s with following parameters...\n\tn_noise = %.0f\n\tn_fits = %.0f\n\tn_workers = %.0f\n\tn_linewidths = %.0f\n',...
+    start_time, n_noise, n_fits, n_workers, length(linewidths));
+
+% Set up parallelization
+poolObj = gcp('nocreate');
+if isempty(poolObj)
+    parpool('local', n_workers);
+else
+    if poolObj.NumWorkers ~= n_workers
+        delete(poolObj); 
+        parpool('local', n_workers);
+    end
+end
 
 % Draw out the assumed concentration kinetics
 taxis = (0: 1 :59).';
@@ -50,25 +72,6 @@ parms.samples = fid_size;
 parms.beginTime = 0;
 parms.timeAxis = taxis; 
 parms.ppmAxis = ppm_ax;
-
-%{
-PSEUDO-CODE
-===========
-
-for a given linewidth:
-    
-    GENERATE TIME-SERIES OF SPECTRA
-    for n=50 sets of random noise:
-    
-        USE AMARES TO FIT AT EACH TIME POINT
-    
-        USE THE MODEL-INFORMED SPECTRAL FITTING TO FIT ACROSS ALL POINTS
-    
-    FIND THE MEAN AND STANDARD DEVIATION OF THE FITTED PARAMETERS
-    - show that AMARES introduces a bias into quantitative analysis
-    - show that residual between fitted spectra is similarly low between groups 
-    - plot quantitative error across linewidths
-%}
 
 % Loop through the linewidths -- save interesting sim results
 out_true_specs = zeros(   length(linewidths),         length(taxis),fid_size );
@@ -104,7 +107,7 @@ for i=1:length(linewidths)
     % Loop through the noise conditions
     mu = 0; 
     sigma = max(abs(sim_fids),[],'all') / snr;
-    for j=1:n_noise
+    parfor j=1:n_noise
 
         % Add Noise to synthetic spectra
         real_noise = normrnd( mu, sigma/sqrt(2), size(sim_fids));
@@ -122,7 +125,7 @@ for i=1:length(linewidths)
         oxsa_amps = zeros( length(taxis),2 );
         oxsa_concs = zeros( length(taxis),2 );
         for t=1:length(taxis)
-            [fitResults, fitStatus, figureHandle, CRBResults] = AMARES.amaresFit(noise_fids(t,:).', parms, pk, 0);
+            [fitResults, fitStatus, figureHandle, CRBResults] = AMARES.amaresFit(noise_fids(t,:).', parms, pk, 0, 'quiet',true);
             xFit = fitStatus.xFit;
             [modelFid,~,~]= AMARES.makeModelFidAndJacobianReIm(fitStatus.xFit, fitStatus.constraintsCellArray,...
                 parms.beginTime, parms.dwellTime, parms.imagingFrequency, parms.samples, 'complexOutput',true, 'sumMultiplets',true);
@@ -141,7 +144,7 @@ for i=1:length(linewidths)
 
         % Fit constrained spectral kinetic model to simulated data
         t_inj = 0.5;
-        [~,constr_specs, constr_kinetics,~,ppm_ax, constr_popt,constr_popt_key] = ...
+        [~,constr_specs, constr_kinetics,~,~, constr_popt,constr_popt_key] = ...
             constr_recon_dummy(noise_specs, taxis, ppm_ax, 0, t_inj, n_fits);
         if verbose > 2
             fig5 = figure('Name','Perform spectral-kinetic fitting', 'Position',[617.8, 49.8, 560, 419.2]);
@@ -169,12 +172,11 @@ for i=1:length(linewidths)
         end
     end
 
-   
+    cur_time = toc; 
+    fprintf(log_file, '\tFinished linewidth # %d / %d after %.0f min or %.2f hrs\n',...
+        i,length(linewidths), cur_time/60, cur_time/60/60);
+
 end
-
-
-time_tag = char(datetime('now', 'Format', 'yyyMMdd_HHmmss'));
-save_file = ['lineVaryResult_' time_tag '.mat'];
 
 save(save_file,...
     'taxis','kinetics','linewidths','n_noise','snr',...
@@ -182,3 +184,7 @@ save(save_file,...
     'out_oxsa_fits','out_oxsa_concs',...
     'out_constr_fits','out_constr_popts','out_constr_concs');
 
+total_time = toc; 
+fprintf(log_file, 'Successfully saved data.\nTotal runtime: %.0f min or %.2f hrs\n',...
+    total_time/60, total_time/60/60);
+fclose(log_file);
