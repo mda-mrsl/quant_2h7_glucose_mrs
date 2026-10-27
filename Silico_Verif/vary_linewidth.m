@@ -16,13 +16,13 @@ kinetic information then you can do better.
 % Base simulation parameters
 % linewidths = [25, 50];
 linewidths = [10, 20, 30, 40, 50];
-n_noise = 3;
+n_noise = 50;
 snr = 35;
 fontsize = 15;
 verbose = 0;
 save_vars = 1;
 n_fits = 1000;
-n_workers = 25;
+n_workers = 20;
 
 % Set up text file logging
 tic;
