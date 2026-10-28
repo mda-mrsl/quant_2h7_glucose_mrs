@@ -15,7 +15,7 @@ kinetic information then you can do better.
 % Base simulation parameters
 width = 30;  % Linewidth
 n_noise = 50;
-snrs = [5, 10, 25, 35, 50];
+snrs = [15, 20, 30, 35, 50];
 fontsize = 15;
 verbose = 0;
 save_vars = 1;
