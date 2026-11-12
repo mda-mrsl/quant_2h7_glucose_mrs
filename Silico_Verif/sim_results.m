@@ -5,12 +5,13 @@ clc;
 %{
 October 27, 2026
 
-Script to analyze simulations from varying linewidth.
+Script to analyze simulations from varying linewidth and noise.
 
 %}
 
 line_result = load('./lineVaryResult_20261026_122806.mat');
-noise_result = load('./noiseVaryResult_20261027_120314.mat');
+% noise_result = load('./noiseVaryResult_20261027_120314.mat');
+noise_result = load('./noiseVaryResult_20261028_160408.mat');
 
 
 %% Plot results of the linewidth simulation
@@ -117,3 +118,124 @@ nexttile(1);
 title('Spec-Kin Reconstruction', 'FontSize',fontsize);
 nexttile(2);
 title('OXSA Reconstruction', 'FontSize',fontsize);
+
+
+%% Figure that shows that RSS remains comparably low in both cases. 
+SW = 20; % ppm
+fid_size = 128;
+ppm_ax = linspace(-SW/2, SW/2, fid_size) + 4.7;
+idx = [1, 6, 50, length(line_result.taxis)];  % Which time points to plot?
+noiseI = 10;                 % Which set of random noise to plot?
+lineI = 3;
+
+
+figure('Name','Spec-Kin Residuals', 'Position',[-955, 591, 380, 310]);
+t = tiledlayout(2,2, 'TileSpacing','tight', 'Padding','none');
+noisy_specs = squeeze( line_result.out_noise_specs(lineI,noiseI, :,:) );  % Index 3 corresponds to SNR = 30
+cntl_specs = squeeze( line_result.out_constr_fits(lineI,noiseI, :,:) );
+taxis = line_result.taxis;
+norm_factor = max(abs(noisy_specs), [], 'all');
+noisy_specs = noisy_specs ./ norm_factor;
+cntl_specs = cntl_specs ./ norm_factor;
+for i=1:4
+    nexttile;
+    residual = abs(noisy_specs(idx(i),:)) - abs(cntl_specs(idx(i),:));
+    plot( ppm_ax, abs(noisy_specs(idx(i),:)), 'k-', 'LineWidth',2, 'DisplayName','Sim. Data');
+    hold on;
+    plot( ppm_ax, abs(cntl_specs(idx(i),:)), 'r-', 'LineWidth',1, 'DisplayName','Spectral Fit' );
+    plot( ppm_ax, residual, 'g-', 'LineWidth',0.75, 'DisplayName','Residual' );
+    hold off;
+    ax = gca;
+    xlim([-2,10]);
+    set(ax, 'XDir','reverse');
+    ax.XTick = [];
+    ax.YTick = [];
+    ylim([-0.1,1.15]);
+    time_note = sprintf('%d min', ceil(taxis(idx(i))));
+    time_note = text(-1.75,1.075, time_note, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+end
+nexttile(1);
+legend('FontSize',fontsize/1.5, 'Location','northwest', 'Position',[0.0150, 0.7527, 0.3737, 0.1806]);
+
+
+figure('Name','OXSA Residuals', 'Position',[-566, 592, 380, 310]);
+t = tiledlayout(2,2, 'TileSpacing','tight', 'Padding','none');
+noisy_specs = squeeze( line_result.out_noise_specs(lineI,noiseI, :,:) );  % Index 3 corresponds to SNR = 30
+cntl_specs = squeeze( line_result.out_oxsa_fits(lineI,noiseI, :,:) );
+cntl_specs = fftshift(fft(cntl_specs,[],2),2);
+taxis = line_result.taxis;
+norm_factor = max(abs(noisy_specs), [], 'all');
+noisy_specs = noisy_specs ./ norm_factor;
+cntl_specs = cntl_specs ./ norm_factor;
+for i=1:4
+    nexttile;
+    residual = abs(noisy_specs(idx(i),:)) - abs(cntl_specs(idx(i),:));
+    plot( ppm_ax, abs(noisy_specs(idx(i),:)), 'k-', 'LineWidth',2, 'DisplayName','Sim. Data');
+    hold on;
+    plot( ppm_ax, abs(cntl_specs(idx(i),:)), 'r-', 'LineWidth',1, 'DisplayName','Spectral Fit' );
+    plot( ppm_ax, residual, 'g-', 'LineWidth',0.75, 'DisplayName','Residual' );
+    hold off;
+    ax = gca;
+    xlim([-2,10]);
+    set(ax, 'XDir','reverse');
+    ax.XTick = [];
+    ax.YTick = [];
+    ylim([-0.1,1.15]);
+    time_note = sprintf('%d min', ceil(taxis(idx(i))));
+    time_note = text(-1.75,1.075, time_note, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+end
+nexttile(1);
+legend('FontSize',fontsize/1.5, 'Location','northwest', 'Position',[0.0150, 0.7527, 0.3737, 0.1806]);
+
+
+% 
+figure('Name','Noise Distributions', 'Position',[-920, 121, 692, 376]);
+t = tiledlayout(1,2, 'TileSpacing','tight', 'Padding','tight');
+fontsize = 16;
+fit_labels = {'Spec-Kin Recon', 'OXSA Recon'};
+
+nexttile;
+tss = squeeze( abs( line_result.out_noise_specs(lineI,:, :,:) ) );
+tss = sum( tss.^2, [2,3] );
+constr30_resids = squeeze( abs( line_result.out_noise_specs(lineI,:, :,:) ) - abs( line_result.out_constr_fits(lineI,:, :,:) ) );
+constr30_rss = sum( constr30_resids.^2, [2,3] );
+oxsa_fits = fftshift(fft( line_result.out_oxsa_fits ,[],4 ), 4);
+oxsa30_resids = squeeze( abs( line_result.out_noise_specs(lineI,:, :,:) ) - abs( oxsa_fits(lineI,:, :,:) ) );
+oxsa30_rss = sum( oxsa30_resids.^2, [2,3] );
+line30_resids = [constr30_rss./tss, oxsa30_rss./tss];
+boxchart(line30_resids*100);
+box on;
+grid on; 
+ax = gca;
+ylim([1.4,2.6]);
+ax.XTickLabels = fit_labels;
+ylabel('Normalized RSS (%)', 'FontSize',fontsize);
+ax.FontSize = fontsize/1.25;
+ax.XTickLabelRotation = 20;
+sub_title = sprintf('R_2* = %d', line_result.linewidths(lineI));
+title(sub_title, 'FontSize',fontsize);
+
+nexttile;
+tss = squeeze( abs( line_result.out_noise_specs(lineI+2,:, :,:) ) );
+tss = sum( tss.^2, [2,3] );
+constr50_resids = squeeze( abs( line_result.out_noise_specs(lineI+2,:, :,:) ) - abs( line_result.out_constr_fits(lineI+2,:, :,:) ) );
+constr50_rss = sum( constr50_resids.^2, [2,3] );
+oxsa_fits = fftshift(fft( line_result.out_oxsa_fits ,[],4 ), 4);
+oxsa50_resids = squeeze( abs( line_result.out_noise_specs(lineI+2,:, :,:) ) - abs( oxsa_fits(lineI+2,:, :,:) ) );
+oxsa50_rss = sum( oxsa50_resids.^2, [2,3] );
+line50_resids = [constr50_rss./tss, oxsa50_rss./tss];
+boxchart(line50_resids*100);
+box on; 
+grid on;
+ax = gca;
+ylim([1.4,2.6]);
+ax.XTickLabels = fit_labels;
+ax.FontSize = fontsize/1.25;
+ax.XTickLabelRotation = 20;
+sub_title = sprintf('R_2* = %d', line_result.linewidths(lineI+2));
+title(sub_title, 'FontSize',fontsize);
+
+
+
+
+

@@ -92,6 +92,7 @@ for i = 1:n_conc
     [modelFid,~,modelFids]= AMARES.makeModelFidAndJacobianReIm(fitStatus.xFit, fitStatus.constraintsCellArray,...
         parms.beginTime, parms.dwellTime, parms.imagingFrequency, parms.samples, 'complexOutput',true);
 
+
     fit_specs(i,:) = abs( fftshift(fft(modelFid)) );
     modelFids = [modelFids(:,1), sum(modelFids(:,2:end),2)];
     ind_fits = real( fftshift(fft(modelFids,[],1),1) );

@@ -50,7 +50,7 @@ for j = 1:length(model_funcs)
         J = jacobianest( kinetic_model, this_popt );
 
         S = J;
-        disp( size(J) );
+        % disp( size(J) );
         num = det( S'*S);
         den = prod( sum(S.^2,1) );
         skewing_angle = (num/den) ^ (1 / (2*k-2));

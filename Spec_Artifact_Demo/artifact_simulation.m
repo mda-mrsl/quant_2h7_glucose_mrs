@@ -90,7 +90,7 @@ fit_hdo = fit_hdo - na_conc;
 cntl_kinetics = [fit_d7g; fit_hdo];
 
 % Fit a kinetic model to the data to see what happens
-n_fits = 10;
+n_fits = 1;
 jbopts = optimset('display','off');
 guess = [3, .006, 0.2];
 lb    = [0,    0,   0]; 
