@@ -1,4 +1,4 @@
-function [resid] = hdo_glc_spec(fitvars, ppm_ax, taxis, data)
+function [resid] = single_spec(fitvars, ppm_ax, taxis, data)
 %{
     Objective function for spectral fitting.
     
