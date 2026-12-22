@@ -76,8 +76,8 @@ xlim([0,3]);
 ylim([0.75,8]);
 y_sig = max(daoy_kgs, [], 'all') * 1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-% [h,p] = ttest2(cntl_kgs,daoy_kgs);
-[p,h] = ranksum(cntl_kgs,daoy_kgs);
+[h,p] = ttest2(cntl_kgs,daoy_kgs);
+% [p,h] = ranksum(cntl_kgs,daoy_kgs);
 if h
     p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
@@ -103,8 +103,8 @@ plot(2*ones(1,length(daoys)), daoy_kves, 'k^', 'MarkerSize',8);
 xlim([0,3]);
 y_sig = max(daoy_kves, [], 'all')*1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-% [h,p] = ttest2(cntl_kves,daoy_kves);
-[p,h] = ranksum(cntl_kves,daoy_kves);
+[h,p] = ttest2(cntl_kves,daoy_kves);
+% [p,h] = ranksum(cntl_kves,daoy_kves);
 if h
     p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
@@ -129,8 +129,8 @@ plot(2*ones(1,length(daoys)), daoy_vps, 'k^', 'MarkerSize',8);
 xlim([0,3]);
 y_sig = max(cntl_vps, [], 'all') * 1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-% [h,p] = ttest2(cntl_vps,daoy_vps);
-[p,h] = ranksum(cntl_vps,daoy_vps);
+[h,p] = ttest2(cntl_vps,daoy_vps);
+% [p,h] = ranksum(cntl_vps,daoy_vps);
 if h
     p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
@@ -150,9 +150,9 @@ ax.XAxis.FontWeight = 'bold';
 
 
 %% Print some data for a prospective study with 80% power
-kglyc_means = mean(kgs, 2);
-kve_means = mean(kves, 2);
-vp_means = mean(vps, 2); 
+kglyc_means = mean(reshape(kgs,2,5)', 1);
+kve_means = mean(reshape(kves,2,5)', 1);
+vp_means = mean(reshape(vps,2,5)', 1); 
 
 % Source: Sample size, power and effect size revisited: simplified and
 % practical approaches in pre-clinical, clinical and laboratory studies
@@ -183,8 +183,8 @@ xlim([0,3]);
 ylim([5,55]);
 y_sig = max(cntl_tx, [], 'all') * 1.1;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-% [h,p] = ttest2(cntl_tx,daoy_tx);
-[p,h] = ranksum(cntl_tx,daoy_tx);
+[h,p] = ttest2(cntl_tx,daoy_tx);
+% [p,h] = ranksum(cntl_tx,daoy_tx);
 if h
     p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
@@ -196,3 +196,8 @@ end
 ylabel('Crossing Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
 set(gca, 'XTickLabels', '');
 grid on;
+
+tcross_means = mean(t_intersects, 2);
+fprintf('t_cross:            %.2f        %.2f\n', tcross_means(1), tcross_means(2));
+
+

@@ -25,7 +25,8 @@ scans = {'8','7','6','5','4','3'};
 concs = [ 0,  3,  6,  9,  12, 15];  % mM -- measured
 concs = concs / 5;
 tr = 360; % ms
-lb = 55;
+% lb = 55;
+lb = 5;
 
 
 %% Read in and transform raw data
@@ -134,7 +135,7 @@ d7gs = squeeze( aucs(:,2) );
 
 % Account for steady state magnetization
 fa = 85;
-t1_d7g = 75; % ms
+t1_d7g = 35; % ms
 t1_hdo = 360; %ms
 sf_d7g = (1-exp(-tr/t1_d7g)) / (1-exp(-tr/t1_d7g)*cosd(fa));
 sf_hdo = (1-exp(-tr/t1_hdo)) / (1-exp(-tr/t1_hdo)*cosd(fa));
@@ -189,9 +190,9 @@ xlabel('\delta (^2H PPM)', 'FontSize',fontsize, 'FontWeight','bold');
 t1_left = tiledlayout(parent, 3,2, 'TileSpacing','tight', 'Padding','none');
 for i=1:n_conc
     nexttile(t1_left);
-    plot(ppm_ax,nmr_specs(i,:), 'k-', 'LineWidth',0.75);
+    % plot(ppm_ax,nmr_specs(i,:), 'k-', 'LineWidth',0.75);
     hold on;
-    plot(ppm_ax,specs(i,:), 'k-', 'LineWidth',2);
+    plot(ppm_ax,specs(i,:), 'k-', 'LineWidth',1.5);
     plot(ppm_ax,abs(fit_specs(i,:)), 'r-', 'LineWidth',1);
     hold off;
     xlim([-2,10])
@@ -204,6 +205,7 @@ for i=1:n_conc
     conc_anot = sprintf('%.1f mM', concs(i));
     text(-1.7,0.9, conc_anot,...
         'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','right');
+    box on;
 end
 nexttile(t1_left, 1);
 text(0.02,0.9, 'A', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');
@@ -221,7 +223,7 @@ plot(concs, hdo_concs, 'k.-', 'MarkerSize',20, 'DisplayName','Recovered');
 hold off;
 ylabel('Fit [HDO] (mM)', 'FontSize',fontsize, 'FontWeight','bold');
 axis square;
-ylim([0,25]);
+ylim([0,28]);
 grid on;
 legend('FontSize',fontsize/1.25, 'Location','northeast');
 text(0.02,0.9, 'B', 'FontSize',32, 'FontWeight','bold', 'Units','normalized');

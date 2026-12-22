@@ -10,8 +10,8 @@ values.boundsCellArray = {
 %%
 fields.IV = {'peakName',     'chemShift', 'linewidth', 'amplitude', 'phase'};
 values.IVCellArray = {
-                'HDO',            4.7,          50,          1,          0;
-      {'G1','G2','G3','G4'},      3.2,          50,          1,          0
+                'HDO',            4.7,          10,          1,          0;
+      {'G1','G2','G3','G4'},      3.2,          10,          1,          0
 };
 
 
