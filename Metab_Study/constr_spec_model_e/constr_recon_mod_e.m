@@ -132,9 +132,9 @@ Output:
     phi_ub    = [100, 4.9,200, 3.9,50  ];
     
     theta     = {'Ampl.';'Mu'; 'kve';'kglyc';'vb'};
-    theta_guess = [ 50, 0.01,   0.1,  0.01, 0.01];
+    theta_guess = [ 50, 0.01,   0.1,  0.01, 0.03];
     theta_lb    = [  0, 0.001, 0.001,  0.01,  0.001];
-    theta_ub    = [Inf, 10,    0.2,    1,    1]; 
+    theta_ub    = [Inf, 10,    0.2,    1,    0.1]; 
     
     jbopts = optimset('display', 'off');
     guess = [phi_guess, theta_guess];

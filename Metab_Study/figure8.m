@@ -8,7 +8,7 @@ addpath('./constr_spec_model_e');
 % load('./kinetic_parms_20260518.mat');
 % load('./kinetic_parms_20260810.mat');
 % load('./kinetic_parms_20260811.mat');
-load('./kinetic_parms.mat');
+% load('./kinetic_parms_20260813.mat');
 
 %{
     Figure 8 -- Nov. 13 2025
