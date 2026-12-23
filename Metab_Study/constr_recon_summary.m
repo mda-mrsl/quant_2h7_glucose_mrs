@@ -19,7 +19,8 @@ n_time_avgs = 150; % About a minute of averaging
 t_inj = [3,3.5];  % Start and end of glucose infusion in minutes
 line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
-n_fits = 1000;
+% n_fits = 1000;
+n_fits = 2000; 
 n_workers = 20;
 
 poolObj = gcp('nocreate');
