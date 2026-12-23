@@ -17,7 +17,7 @@ show_figs = 0; % Turn 'off' to save figs, 'on' to see them, or 0 to not render p
 
 n_time_avgs = 150; % About a minute of averaging
 t_inj = [3,3.5];  % Start and end of glucose infusion in minutes
-line_broad = 10; % Amount of line broadening to apply in Hz
+line_broad = 15; % Amount of line broadening to apply in Hz
 verbose = 0;
 n_fits = 1000;
 n_workers = 20;
