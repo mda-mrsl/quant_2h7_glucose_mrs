@@ -1,6 +1,0 @@
-History of directory:
-
-Model 2: 2CM model that includes Michaelis-Menten terms.
-
-10/23/2025
-RB

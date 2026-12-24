@@ -1,12 +1,16 @@
-close all;
+% close all;
 clear;
 
 addpath('./constr_spec_model_e');
 % load('./kinetic_parms_20260109.mat');
 % load('./kinetic_parms_20260203.mat');
 % load('./kinetic_parms_20260504.mat');
-load('./kinetic_parms_20260518.mat');
-% load('./kinetic_parms.mat');
+% load('./kinetic_parms_20260518.mat');
+% load('./kinetic_parms_20260810.mat');
+% load('./kinetic_parms_20260811.mat');
+% load('./kinetic_parms_20260813.mat');
+% load('./kinetic_parms1000.mat');
+load('./kinetic_parms.mat');
 
 %{
     Figure 8 -- Nov. 13 2025
@@ -19,12 +23,13 @@ glycolysis.
 %}
 
 
-%% Check to see if there are model-free metrics that can help us out
+
+%% Plot fitted time curves
 figure('Name','Kinetic Curves', 'Position',[305, 338, 602, 477]);
-t = tiledlayout(3,2, 'TileSpacing','tight', 'Padding','tight');
+t = tiledlayout(5,2, 'TileSpacing','tight', 'Padding','tight');
 fontsize = 15;
-t_intersects = zeros(6,1);
-for i=1:6
+t_intersects = zeros(10,1);
+for i=1:10
     nexttile; 
     model_curves = all_curves{i};
     plot( taxis, model_curves(1,:), 'g-', 'LineWidth',2 );
@@ -32,7 +37,7 @@ for i=1:6
     plot( taxis, model_curves(2,:), 'b-', 'LineWidth',2 );
     hold off;
     grid on; 
-    ylim([0, max(model_curves(1,:)*5)]);
+    % ylim([0, max(model_curves(1,:)*5)]);
     % ylim([0,27]);
     xlim([-5,63]);
 
@@ -52,6 +57,9 @@ xlabel(t, 'Time (min)', 'FontSize',fontsize);
 
 
 %% Check kinetic parameters and model free metric for significant difference
+daoys = [2,4,6,8,10];             % Indices of directories containing data --> 8 seems to be outlier
+cntls = [1,3,5,7,9];               
+
 figure('Name','Kinetic POPT Summary', 'Position',[10, 148, 281, 794]);
 fontsize = 15;
 tiledlayout(4,1, 'TileSpacing','tight', 'Padding','compact'); 
@@ -61,23 +69,24 @@ labels = {'', 'Healthy', 'Tumor', ''};
 nexttile(2);
 kgs = popts(:,4);
 kgs = kgs * 60; % hr-1
-kgs = reshape(kgs, 2,[]);
-plot(ones(1,3), kgs(1,:), 'k^', 'MarkerSize',8);
+daoy_kgs = kgs( daoys );
+cntl_kgs = kgs( cntls );
+plot(ones(1,length(cntls)), cntl_kgs, 'k^', 'MarkerSize',8);
 hold on;
-plot(2*ones(1,3), kgs(2,:), 'k^', 'MarkerSize',8);
+plot(2*ones(1,length(daoys)), daoy_kgs, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-ylim([1.5,5]);
-y_sig = max(kgs, [], 'all') * 1.1;
+ylim([0.0,6]);
+y_sig = max(daoy_kgs, [], 'all') * 1.15;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-% [h,p] = ttest2(kgs(1,:),kgs(2,:));
-[p,h] = ranksum(kgs(1,:),kgs(2,:));
+[h,p] = ttest2(cntl_kgs,daoy_kgs, 'Tail','left');
+% [p,h] = ranksum(cntl_kgs,daoy_kgs);
 if h
-    p_val = sprintf('p = %.1f',p);
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    p_val = sprintf('p = %.3f',p);
+    text(1.5,y_sig*1.1, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.1, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('K_{glyc} (Hr^{-1})', 'FontSize',fontsize, 'FontWeight','bold');
 % ylim([0.05,0.3]);
@@ -88,50 +97,53 @@ grid on;
 nexttile(3);
 kves = popts(:,3);
 kves = kves * 60; % hr-1
-kves = reshape(kves, 2,[]);
-plot(ones(1,3), kves(1,:), 'k^', 'MarkerSize',8);
+daoy_kves = kves( daoys );
+cntl_kves = kves( cntls );
+plot(ones(1,length(cntls)), cntl_kves, 'k^', 'MarkerSize',8);
 hold on;
-plot(2*ones(1,3), kves(2,:), 'k^', 'MarkerSize',8);
+plot(2*ones(1,length(daoys)), daoy_kves, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-y_sig = max(kves, [], 'all')*1.1;
+y_sig = max(daoy_kves, [], 'all')*1.15;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-% [h,p] = ttest2(kves(1,:),kves(2,:), 'Tail','Left');
-[p,h] = ranksum(kves(1,:),kves(2,:));
+[h,p] = ttest2(cntl_kves,daoy_kves, 'Tail','left');
+% [p,h] = ranksum(cntl_kves,daoy_kves);
 if h
-    p_val = sprintf('p = %.1f',p);
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    p_val = sprintf('p = %.3f',p);
+    text(1.5,y_sig*1.15, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.15, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('K_{ve} (Hr^{-1})', 'FontSize',fontsize, 'FontWeight','bold');
-% ylim([0.2,1.3]);
+% ylim([0.5,15]);
+ylim([0.025, 0.225]);
 set(gca, 'XTickLabels', '');
 grid on;
 
 % vp
 nexttile(4);
 vps = popts(:,5);
-vps = reshape(vps, 2,[]);
-plot(ones(1,3), vps(1,:), 'k^', 'MarkerSize',8);
+daoy_vps = vps(daoys);
+cntl_vps = vps(cntls);
+plot(ones(1,length(cntls)), cntl_vps, 'k^', 'MarkerSize',8);
 hold on;
-plot(2*ones(1,3), vps(2,:), 'k^', 'MarkerSize',8);
+plot(2*ones(1,length(daoys)), daoy_vps, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-y_sig = max(vps, [], 'all') * 1.1;
+y_sig = max(cntl_vps, [], 'all') * 1.15;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-% [h,p] = ttest2(vps(1,:),vps(2,:));
-[p,h] = ranksum(vps(1,:),vps(2,:));
+[h,p] = ttest2(cntl_vps,daoy_vps);
+% [p,h] = ranksum(cntl_vps,daoy_vps);
 if h
-    p_val = sprintf('p = %.1f',p);
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    p_val = sprintf('p = %.3f',p);
+    text(1.5,y_sig*1.15, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.15, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('v_{p}', 'FontSize',fontsize, 'FontWeight','bold');
-ylim([0.3,0.8]);
+ylim([-0.005,0.045]);
 grid on;
 ax = gca;
 ax.XTick = 0:4;
@@ -141,9 +153,9 @@ ax.XAxis.FontWeight = 'bold';
 
 
 %% Print some data for a prospective study with 80% power
-kglyc_means = mean(kgs, 2);
-kve_means = mean(kves, 2);
-vp_means = mean(vps, 2); 
+kglyc_means = mean(reshape(kgs,2,5)', 1);
+kve_means = mean(reshape(kves,2,5)', 1);
+vp_means = mean(reshape(vps,2,5)', 1); 
 
 % Source: Sample size, power and effect size revisited: simplified and
 % practical approaches in pre-clinical, clinical and laboratory studies
@@ -164,25 +176,31 @@ fprintf('Samples needed for 80%% power on Kglc difference: %d\n', ceil(n_animals
 % Plot the t_intersect
 % figure('Name','Model-Free Metrics', 'Position',[912, 358, 386, 420]);
 t_intersects = reshape(t_intersects, 2,[]);
+cntl_tx = t_intersects(cntls);
+daoy_tx = t_intersects(daoys);
 nexttile(1);
-plot(ones(1,3), t_intersects(1,:), 'k^', 'MarkerSize',8);
+plot(ones(1,length(cntls)), cntl_tx, 'k^', 'MarkerSize',8);
 hold on;
-plot(2*ones(1,3), t_intersects(2,:), 'k^', 'MarkerSize',8);
+plot(2*ones(1,length(daoys)), daoy_tx, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-ylim([5,35]);
-y_sig = max(t_intersects, [], 'all') * 1.1;
+ylim([10,60]);
+y_sig = max(cntl_tx, [], 'all') * 1.07;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-% [h,p] = ttest2(t_intersects(1,:),t_intersects(2,:));
-[p,h] = ranksum(t_intersects(1,:),t_intersects(2,:));
+[h,p] = ttest2(cntl_tx,daoy_tx, 'Tail','right');
+% [p,h] = ranksum(cntl_tx,daoy_tx);
 if h
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
-    p_val = sprintf('p = %.1f',p);
+    p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
     text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('Crossing Time (min)', 'FontSize',fontsize, 'FontWeight','bold');
-% ylim([0.05,0.3]);
 set(gca, 'XTickLabels', '');
 grid on;
+
+tcross_means = mean(t_intersects, 2);
+fprintf('t_cross:            %.2f        %.2f\n', tcross_means(1), tcross_means(2));
+
+

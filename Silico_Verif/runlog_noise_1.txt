@@ -1,0 +1,14 @@
+
+
+Starting simulation at 12:03 with following parameters...
+	n_noise = 50
+	n_fits = 1000
+	n_workers = 20
+	n_snrs = 5
+	Finished SNR # 1 / 5 after 177 min or 2.95 hrs
+	Finished SNR # 2 / 5 after 350 min or 5.84 hrs
+	Finished SNR # 3 / 5 after 564 min or 9.40 hrs
+	Finished SNR # 4 / 5 after 764 min or 12.73 hrs
+	Finished SNR # 5 / 5 after 1025 min or 17.08 hrs
+Successfully saved data.
+Total runtime: 1025 min or 17.08 hrs

@@ -1,0 +1,14 @@
+
+
+Starting simulation at 12:28 with following parameters...
+	n_noise = 50
+	n_fits = 1000
+	n_workers = 20
+	n_linewidths = 5
+	Finished linewidth # 1 / 5 after 172 min or 2.86 hrs
+	Finished linewidth # 2 / 5 after 350 min or 5.83 hrs
+	Finished linewidth # 3 / 5 after 531 min or 8.86 hrs
+	Finished linewidth # 4 / 5 after 711 min or 11.85 hrs
+	Finished linewidth # 5 / 5 after 890 min or 14.84 hrs
+Successfully saved data.
+Total runtime: 890 min or 14.84 hrs

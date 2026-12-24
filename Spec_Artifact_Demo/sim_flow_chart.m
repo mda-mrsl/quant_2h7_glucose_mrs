@@ -1,5 +1,5 @@
 close all;
-% clc; 
+clc; 
 clear;
 
 addpath('./constr_spec_dummy');
@@ -18,18 +18,20 @@ HDO peak. We can reproduce the effect in simulation.
 %}
 
 fontsize = 15;
-load('./artifact_sim_20260515.mat');
+% load('./artifact_sim_20260515.mat');
+% load('./artifact_sim_20261112.mat');
+load('./artifact_sim_20261112_best.mat');  % width = 50, SNR = 60
 
 
 %% Step 1: Show the simulation ground truth
 figure('Name','Ground Truth - Kinetics', 'Position',[287, 664, 489, 250]);
-plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1.25, 'DisplayName','[HDO]');
+plot(taxis, assumed_kinetics(2,:), 'bx', 'LineWidth',1.25, 'DisplayName','\Delta[HDO]');
 hold on;
 plot(taxis, assumed_kinetics(1,:), 'gx', 'LineWidth',1, 'DisplayName','[Glc.]');
 hold off;
 grid on;
-xlim([-4,61]);
-ylim([-1,20]);
+xlim([taxis(1),taxis(end)]);
+ylim([-1,25]);
 xlabel('Time (min)', 'FontSize',fontsize);
 ylabel('Concentration (mM)', 'FontSize',fontsize);
 legend('FontSize',fontsize/1.1, 'Location','northwest');
@@ -39,7 +41,7 @@ t = tiledlayout(2,2, 'TileSpacing','tight', 'Padding','none');
 norm_factor = max( abs(assumed_specs), [], 'all' );
 assumed_specs = assumed_specs / norm_factor;
 noisy_specs = noisy_specs / norm_factor;
-ind_assumed_specs = ind_assumed_specs / norm_factor / 1.5;
+ind_assumed_specs = ind_assumed_specs / norm_factor / 2.5;
 idx = [1, 6, 50, length(taxis)];
 for i=1:4
     nexttile;
@@ -51,7 +53,9 @@ for i=1:4
     ax = gca;
     xlim([-2,10]);
     set(ax, 'XDir','reverse');
-    ax.XTick = [];
+    ax.XTick = [0, 2.5, 5, 7.5, 10];
+    ax.TickDir = 'out';
+    % ax.Box = 'off'; 
     ax.YTick = [];
     ylim([0,1.15]);
     time_note = sprintf('%d min', ceil(taxis(idx(i))));
@@ -74,7 +78,8 @@ for i=1:4
     ax = gca;
     xlim([-2,10]);
     set(ax, 'XDir','reverse');
-    ax.XTick = [];
+    ax.XTick = [0, 2.5, 5, 7.5, 10];
+    ax.TickDir = 'out';
     ax.YTick = [];
     ylim([-0.05,1.15]);
     time_note = sprintf('%d min', ceil(taxis(idx(i))));
@@ -95,8 +100,8 @@ kin_fit = plot(taxis, cntl_fits(2,:), 'b-', 'LineWidth',1.9, 'DisplayName','Kine
 hold off;
 grid on;
 box on;
-xlim([-4,61]);
-ylim([-1,20]);
+xlim([taxis(1),taxis(end)]);
+ylim([-1,25]);
 xlabel('Time (min)', 'FontSize',fontsize);
 ylabel('Concentration (mM)', 'FontSize',fontsize);
 legend([sim_data; ampl_fit; kin_fit], 'FontSize',fontsize/1.25, 'Location','northwest');
@@ -117,7 +122,8 @@ for i=1:4
     ax = gca;
     xlim([-2,10]);
     set(ax, 'XDir','reverse');
-    ax.XTick = [];
+    ax.XTick = [0, 2.5, 5, 7.5, 10];
+    ax.TickDir = 'out';
     ax.YTick = [];
     ylim([-0.05,1.15]);
     time_note = sprintf('%d min', ceil(taxis(idx(i))));
@@ -136,8 +142,8 @@ plot(taxis, constr_fits(1,:), 'g-', 'LineWidth',1.9);
 hold off;
 grid on;
 box on;
-xlim([-4,61]);
-ylim([-1,20]);
+xlim([taxis(1),taxis(end)]);
+ylim([-1,25]);
 xlabel('Time (min)', 'FontSize',fontsize);
 ylabel('Concentration (mM)', 'FontSize',fontsize);
 legend([sim_data; est_kin], 'FontSize',fontsize/1.25, 'Location','northwest');

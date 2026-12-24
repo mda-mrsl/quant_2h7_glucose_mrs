@@ -1,0 +1,120 @@
+# 1 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/SINGLEPULSE.ppg"
+;****************************************************************
+;
+; Copyright (c) 2002 - 2003
+; Bruker BioSpin MRI GmbH
+; D-76275 Ettlingen, Germany
+;
+; All Rights Reserved
+; 
+; SINGLEPULSE - non-selective spectroscopy (pulse + acquire)
+;
+;****************************************************************
+;
+; d0 - TR padding
+; d8 - SCON / BLKTR_MAN (Amplifier preblanking)
+
+# 1 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/MRI.include" 1
+;****************************************************************
+;
+; $Source$
+;
+; Copyright (c) 2006
+; Bruker BioSpin MRI GmbH
+; D-76275 Ettlingen, Germany
+;
+; All Rights Reserved
+;
+;;****************************************************************
+;MRI.include
+
+# 1 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/Avance.incl" 1
+;Avance3aqs.incl
+;   for AV III with AQS IPSO
+;
+;avance-version (13/06/17)
+;
+;$CLASS=HighRes Incl
+;$COMMENT=
+# 170 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/Avance.incl"
+;$Id: Avance3aqs.incl,v 1.1.6.3 2015/03/05 16:37:14 uhei Exp $
+# 14 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/MRI.include" 2
+
+define delay aqq
+define delay deparx
+define delay derxadc
+define delay rdepa
+
+# 21 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/MRI.include"
+"aqq=dw*td"
+"rdepa=de-depa"
+"deparx=depa-derx"
+"derxadc=derx-deadc"
+
+
+; contents of De2.incl - usage for different hardware versions to 
+; be checked - intermediate solution to support Jobs
+define delay rde1
+# 31 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/MRI.include"
+"rde1=de-de1"
+
+
+# 44 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/MRI.include"
+; end of contents of De2.incl
+
+
+# 65 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/MRI.include"
+	
+	
+
+
+# 74 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/MRI.include"
+	
+
+
+# 128 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/MRI.include"
+# 129 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/MRI.include"
+   
+
+
+# 141 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/MRI.include"
+	
+
+
+# 16 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/SINGLEPULSE.ppg" 2
+
+define delay dur1
+"dur1=d1-de"
+define loopcounter lds={$DS}
+preset off
+
+dccorr                                             \n                           \n if (CONFIG_preemp_type == GREAT_60)               \n {                                                 \n if (CONFIG_instrument_type != Avance_III)      \n {                                              \n 500m setnmr0|34|33|32                          \n }                                              \n else                                           \n {                                              \n 200u setnmr0|34|33|32                          \n }                                              \n }                                                 \n if (CONFIG_preemp_type == DPP_with_SW_Blanking)   \n {\n 10u ctrlgrad 0  \n 10u grad{(0)|(0)|(0) }	  \n 200u setnmr0|34|33|32     \n }\n if (CONFIG_preemp_type == DPP)  \n {    \n 10u groff \n }
+        5u	rpp0
+;----------------------------------start of the main loop ----------
+start, 	20u     reload B0 
+# 27 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/SINGLEPULSE.ppg"
+;----------------------------------preparation modules -------------
+	d0      
+ 	d8	gatepulse 1
+	(p0:sp0 ph0):f1
+	dur1
+        rdepa						 \n deparx     adc ph1  syrec	          \n derxadc     ph0:r  			  \n deadc        
+        aqq	cpdngs17:f1
+        5m
+        10u     eoscnp
+	"lds = lds - 1"		; this makes
+	if "lds>=0" goto start	; dummy scans 
+	1m	ipp0
+lo to start times NA
+        0u	rpp0
+lo to start times NR
+if (ACQ_scan_type != Scan_Experiment) \n{ \n goto start \n}
+
+exit
+
+ph0 = 0 2 1 3
+ph1 = 0 
+# 51 "/opt/PV-7.0.0/exp/stan/nmr/lists/pp/SINGLEPULSE.ppg"
+	
+
+
