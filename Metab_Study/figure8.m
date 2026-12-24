@@ -1,4 +1,4 @@
-close all;
+% close all;
 clear;
 
 addpath('./constr_spec_model_e');
@@ -9,6 +9,8 @@ addpath('./constr_spec_model_e');
 % load('./kinetic_parms_20260810.mat');
 % load('./kinetic_parms_20260811.mat');
 % load('./kinetic_parms_20260813.mat');
+% load('./kinetic_parms1000.mat');
+load('./kinetic_parms.mat');
 
 %{
     Figure 8 -- Nov. 13 2025
@@ -73,18 +75,18 @@ plot(ones(1,length(cntls)), cntl_kgs, 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,length(daoys)), daoy_kgs, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-ylim([0.75,8]);
-y_sig = max(daoy_kgs, [], 'all') * 1.1;
+ylim([0.0,6]);
+y_sig = max(daoy_kgs, [], 'all') * 1.15;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-[h,p] = ttest2(cntl_kgs,daoy_kgs);
+[h,p] = ttest2(cntl_kgs,daoy_kgs, 'Tail','left');
 % [p,h] = ranksum(cntl_kgs,daoy_kgs);
 if h
     p_val = sprintf('p = %.3f',p);
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.1, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
     p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.1, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('K_{glyc} (Hr^{-1})', 'FontSize',fontsize, 'FontWeight','bold');
 % ylim([0.05,0.3]);
@@ -101,20 +103,21 @@ plot(ones(1,length(cntls)), cntl_kves, 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,length(daoys)), daoy_kves, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-y_sig = max(daoy_kves, [], 'all')*1.1;
+y_sig = max(daoy_kves, [], 'all')*1.15;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-[h,p] = ttest2(cntl_kves,daoy_kves);
+[h,p] = ttest2(cntl_kves,daoy_kves, 'Tail','left');
 % [p,h] = ranksum(cntl_kves,daoy_kves);
 if h
     p_val = sprintf('p = %.3f',p);
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.15, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
     p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.15, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('K_{ve} (Hr^{-1})', 'FontSize',fontsize, 'FontWeight','bold');
-ylim([0.5,15]);
+% ylim([0.5,15]);
+ylim([0.025, 0.225]);
 set(gca, 'XTickLabels', '');
 grid on;
 
@@ -127,20 +130,20 @@ plot(ones(1,length(cntls)), cntl_vps, 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,length(daoys)), daoy_vps, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-y_sig = max(cntl_vps, [], 'all') * 1.1;
+y_sig = max(cntl_vps, [], 'all') * 1.15;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
 [h,p] = ttest2(cntl_vps,daoy_vps);
 % [p,h] = ranksum(cntl_vps,daoy_vps);
 if h
     p_val = sprintf('p = %.3f',p);
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.15, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 else
     p_val = sprintf('p = %.3f',p);
     % text(1.5,y_sig*1.07, 'n.s.', 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
-    text(1.5,y_sig*1.07, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
+    text(1.5,y_sig*1.15, p_val, 'FontSize',fontsize/1.25, 'FontWeight','bold', 'HorizontalAlignment','center');
 end
 ylabel('v_{p}', 'FontSize',fontsize, 'FontWeight','bold');
-ylim([0.2,0.8]);
+ylim([-0.005,0.045]);
 grid on;
 ax = gca;
 ax.XTick = 0:4;
@@ -180,10 +183,10 @@ plot(ones(1,length(cntls)), cntl_tx, 'k^', 'MarkerSize',8);
 hold on;
 plot(2*ones(1,length(daoys)), daoy_tx, 'k^', 'MarkerSize',8);
 xlim([0,3]);
-ylim([5,55]);
-y_sig = max(cntl_tx, [], 'all') * 1.1;
+ylim([10,60]);
+y_sig = max(cntl_tx, [], 'all') * 1.07;
 plot([1,2],[y_sig,y_sig], 'r-', 'LineWidth',2);
-[h,p] = ttest2(cntl_tx,daoy_tx);
+[h,p] = ttest2(cntl_tx,daoy_tx, 'Tail','right');
 % [p,h] = ranksum(cntl_tx,daoy_tx);
 if h
     p_val = sprintf('p = %.3f',p);
